@@ -196,6 +196,15 @@ ${renderProjectHealth(data, entriesByCategory)}
 
 The canonical metadata lives in [data/index.json](data/index.json) and is documented by [data/schema.json](data/schema.json). The README, curation report, and export files are generated from that file so contributors only maintain one source of truth.
 
+Use Node.js 22 in a clone or an extracted GitHub archive. Run the local checks from the repository root.
+
+\`\`\`bash
+npm ci
+npm run check
+\`\`\`
+
+After editing the index, run \`npm run generate\` before repeating the checks. The following commands run individual tasks.
+
 \`\`\`bash
 npm run generate
 npm run validate
