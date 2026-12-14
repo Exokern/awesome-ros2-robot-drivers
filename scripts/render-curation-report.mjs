@@ -113,7 +113,9 @@ It is not an endorsement, compatibility claim, or hardware test report.
 - Entries: ${data.entries.length}
 - Categories: ${data.categories.length}
 
-## Snapshot
+## Snapshot as of ${data.reviewed_at}
+
+Run \`npm run audit:freshness\` for the current review age. This report uses the stored index date.
 
 - Entries with visible SPDX-like license signal: ${data.entries.length - licenseFollowUps.length}
 - Entries needing license follow-up: ${licenseFollowUps.length}

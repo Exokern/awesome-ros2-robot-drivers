@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { evidenceProblem } from "./quality-gates.mjs";
 
 const indexPath = new URL("../data/index.json", import.meta.url);
 const data = JSON.parse(readFileSync(indexPath, "utf8"));
@@ -220,15 +221,24 @@ async function auditItem(item) {
       item.requestKind === "web" ? webHeaders() : apiHeaders(),
     );
     if (response.ok) {
-      return {
-        ...baseResult,
-        status: response.status,
-        ok: true,
-        error: "",
-      };
+      let error = "";
+      if (item.requestKind === "contents") {
+        const file = await response.json();
+        if (file.type !== "file" || file.size === 0) {
+          error = "expected a nonempty upstream file";
+        } else if (["manifest", "license"].includes(item.evidence.type)) {
+          error = file.encoding === "base64" && file.content
+            ? evidenceProblem(item.evidence.type, Buffer.from(file.content, "base64").toString("utf8"))
+            : "file content unavailable for verification";
+        }
+      } else {
+        await response.body?.cancel();
+      }
+      return { ...baseResult, status: response.status, ok: !error, error };
     }
 
-    if (response.status === 404 && item.fallbackUrl) {
+    // A rendered HTML page cannot establish the contents of a missing file.
+    if (response.status === 404 && item.fallbackUrl && item.requestKind !== "contents") {
       const fallbackResponse = await fetchWithRetry(item.fallbackUrl, webHeaders());
       return {
         ...baseResult,

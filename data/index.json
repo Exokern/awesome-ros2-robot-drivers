@@ -1,6 +1,6 @@
 {
   "schema_version": "0.3",
-  "reviewed_at": "2026-10-04",
+  "reviewed_at": "2026-12-14",
   "categories": [
     {
       "id": "industrial-manipulators",
@@ -20,7 +20,7 @@
     {
       "id": "lidar",
       "name": "LiDAR",
-      "description": "2D and 3D LiDAR drivers and sensor wrappers."
+      "description": "Optical range sensors, including 2D and 3D LiDAR and single-point rangefinders."
     },
     {
       "id": "imu-and-positioning",
@@ -49,17 +49,20 @@
       "repo": "UniversalRobots/Universal_Robots_ROS2_Driver",
       "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver",
       "category": "industrial-manipulators",
-      "description": "Official ROS 2 driver for Universal Robots CB3 and e-Series arms, including controller communication and bringup packages.",
+      "description": "Official Universal Robots driver for CB3, PolyScope 5 and PolyScope X controllers.",
       "hardware": [
         "Universal Robots CB3",
-        "Universal Robots e-Series"
+        "Universal Robots e-Series",
+        "UR5e",
+        "UR10e",
+        "Universal Robots PolyScope X"
       ],
       "ros2_native": true,
       "source_status": "official",
       "review_status": "curated",
       "license": "BSD-3-Clause",
-      "last_checked": "2026-06-02",
-      "notes": "Verify exact PolyScope, external-control, and ROS distro support upstream before deployment.",
+      "last_checked": "2026-12-14",
+      "notes": "Match the controller generation and PolyScope version to the selected ROS 2 branch. Check the robot-side prerequisites for that configuration.",
       "evidence": [
         {
           "type": "repository",
@@ -84,6 +87,10 @@
         {
           "type": "manifest",
           "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/blob/main/ur_robot_driver/package.xml"
+        },
+        {
+          "type": "documentation",
+          "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/blob/main/ur_robot_driver/launch/ur_control.launch.py"
         }
       ]
     },
@@ -94,14 +101,15 @@
       "category": "industrial-manipulators",
       "description": "ROS 2 integration packages for Franka research robots.",
       "hardware": [
-        "Franka research robots"
+        "Franka research robots",
+        "Franka Research 3 (FR3)"
       ],
       "ros2_native": true,
       "source_status": "official",
       "review_status": "curated",
       "license": "Apache-2.0",
-      "last_checked": "2026-06-02",
-      "notes": "Confirm exact arm generation, libfranka version, and supported ROS distro upstream.",
+      "last_checked": "2026-12-14",
+      "notes": "The cited Jazzy configuration includes FR3. Match the robot generation, system version and libfranka release before choosing a branch.",
       "evidence": [
         {
           "type": "repository",
@@ -109,23 +117,27 @@
         },
         {
           "type": "readme",
-          "url": "https://github.com/frankarobotics/franka_ros2/blob/humble/README.md"
+          "url": "https://github.com/frankarobotics/franka_ros2/blob/jazzy/README.md"
         },
         {
           "type": "license",
-          "url": "https://github.com/frankarobotics/franka_ros2/blob/humble/LICENSE"
+          "url": "https://github.com/frankarobotics/franka_ros2/blob/jazzy/LICENSE"
         },
         {
           "type": "manifest",
-          "url": "https://github.com/frankarobotics/franka_ros2/blob/humble/franka_bringup/package.xml"
+          "url": "https://github.com/frankarobotics/franka_ros2/blob/jazzy/franka_bringup/package.xml"
         },
         {
           "type": "manifest",
-          "url": "https://github.com/frankarobotics/franka_ros2/blob/humble/franka_example_controllers/package.xml"
+          "url": "https://github.com/frankarobotics/franka_ros2/blob/jazzy/franka_example_controllers/package.xml"
         },
         {
           "type": "manifest",
-          "url": "https://github.com/frankarobotics/franka_ros2/blob/humble/franka_gazebo/franka_gazebo_bringup/package.xml"
+          "url": "https://github.com/frankarobotics/franka_ros2/blob/jazzy/franka_gazebo/franka_gazebo_bringup/package.xml"
+        },
+        {
+          "type": "documentation",
+          "url": "https://github.com/frankarobotics/franka_ros2/blob/jazzy/franka_bringup/launch/franka.launch.py"
         }
       ]
     },
@@ -134,7 +146,7 @@
       "repo": "FANUC-CORPORATION/fanuc_driver",
       "url": "https://github.com/FANUC-CORPORATION/fanuc_driver",
       "category": "industrial-manipulators",
-      "description": "FANUC-maintained ROS 2 driver project for FANUC robot controllers.",
+      "description": "FANUC ros2_control streaming driver for real and virtual robots.",
       "hardware": [
         "FANUC robots"
       ],
@@ -142,8 +154,8 @@
       "source_status": "official",
       "review_status": "curated",
       "license": "Apache-2.0",
-      "last_checked": "2026-06-02",
-      "notes": "Package manifests expose Apache-2.0; confirm controller options, supported robot models, and ROS distro support upstream.",
+      "last_checked": "2026-12-14",
+      "notes": "The main branch targets Jazzy. Use the separate humble branch for Humble and check controller options for the exact arm.",
       "evidence": [
         {
           "type": "repository",
@@ -180,8 +192,8 @@
       "source_status": "official",
       "review_status": "curated",
       "license": "BSD-3-Clause",
-      "last_checked": "2026-06-02",
-      "notes": "Repository license and package manifests indicate BSD/BSD-3-Clause licensing; confirm firmware, API version, and supported distros upstream.",
+      "last_checked": "2026-12-14",
+      "notes": "Match ROS 2 and Kortex firmware versions. Check the distro branch if the application depends on Gazebo Classic, which was removed from main.",
       "evidence": [
         {
           "type": "repository",
@@ -222,8 +234,8 @@
       "source_status": "official",
       "review_status": "curated",
       "license": "BSD-3-Clause",
-      "last_checked": "2026-06-02",
-      "notes": "Confirm model coverage, controller firmware, and branch/distro mapping upstream.",
+      "last_checked": "2026-12-14",
+      "notes": "Check the UFACTORY model and firmware against the selected branch. The mbot_demo manifest still has a license placeholder.",
       "evidence": [
         {
           "type": "repository",
@@ -263,9 +275,9 @@
       "ros2_native": true,
       "source_status": "official",
       "review_status": "curated",
-      "license": "BSD-3-Clause",
-      "last_checked": "2026-06-02",
-      "notes": "Confirm controller software requirements and model coverage upstream.",
+      "license": "Apache-2.0",
+      "last_checked": "2026-12-14",
+      "notes": "Jazzy uses Apache-2.0. The Humble root license is BSD-3-Clause, but its dsr_controller2 package declares Apache 2.0. Check the selected package and branch.",
       "evidence": [
         {
           "type": "repository",
@@ -273,7 +285,19 @@
         },
         {
           "type": "readme",
-          "url": "https://github.com/DoosanRobotics/doosan-robot2/blob/humble/README.md"
+          "url": "https://github.com/DoosanRobotics/doosan-robot2/blob/jazzy/README.md"
+        },
+        {
+          "type": "license",
+          "url": "https://github.com/DoosanRobotics/doosan-robot2/blob/jazzy/LICENSE"
+        },
+        {
+          "type": "manifest",
+          "url": "https://github.com/DoosanRobotics/doosan-robot2/blob/jazzy/dsr_bringup2/package.xml"
+        },
+        {
+          "type": "manifest",
+          "url": "https://github.com/DoosanRobotics/doosan-robot2/blob/jazzy/dsr_controller2/package.xml"
         },
         {
           "type": "license",
@@ -281,15 +305,7 @@
         },
         {
           "type": "manifest",
-          "url": "https://github.com/DoosanRobotics/doosan-robot2/blob/humble/dsr_bringup2/package.xml"
-        },
-        {
-          "type": "manifest",
           "url": "https://github.com/DoosanRobotics/doosan-robot2/blob/humble/dsr_controller2/package.xml"
-        },
-        {
-          "type": "manifest",
-          "url": "https://github.com/DoosanRobotics/doosan-robot2/blob/humble/dsr_example2/dsr_realtime_control/package.xml"
         }
       ]
     },
@@ -306,8 +322,8 @@
       "source_status": "official",
       "review_status": "curated",
       "license": "NOASSERTION",
-      "last_checked": "2026-06-02",
-      "notes": "GitHub API did not expose an SPDX license and no package.xml files were found in the default branch; confirm license, controller generation, and MotoPlus requirements upstream.",
+      "last_checked": "2026-12-14",
+      "notes": "Check controller generation and MotoPlus requirements. The README identifies Apache-2.0 for MotoROS2 itself. The LICENSES directory covers additional components and documentation.",
       "evidence": [
         {
           "type": "repository",
@@ -316,6 +332,10 @@
         {
           "type": "readme",
           "url": "https://github.com/Yaskawa-Global/motoros2/blob/main/README.md"
+        },
+        {
+          "type": "license",
+          "url": "https://github.com/Yaskawa-Global/motoros2/blob/main/LICENSES/Apache-2.0.txt"
         }
       ]
     },
@@ -332,8 +352,8 @@
       "source_status": "community",
       "review_status": "curated",
       "license": "BSD-3-Clause",
-      "last_checked": "2026-06-02",
-      "notes": "Hardware use depends on KUKA RSI availability and controller configuration.",
+      "last_checked": "2026-12-14",
+      "notes": "FZI describes this driver as experimental and reports limited robot coverage. Check the tested models and availability of the KUKA RSI option.",
       "evidence": [
         {
           "type": "repository",
@@ -366,16 +386,16 @@
       "repo": "TechmanRobotInc/tmr_ros2",
       "url": "https://github.com/TechmanRobotInc/tmr_ros2",
       "category": "industrial-manipulators",
-      "description": "Experimental ROS 2 driver packages for Techman robots.",
+      "description": "Techman ROS 2 driver and vision integration for TMflow.",
       "hardware": [
-        "Techman robots"
+        "Techman TM robots"
       ],
       "ros2_native": true,
       "source_status": "official",
       "review_status": "curated",
       "license": "BSD-3-Clause",
-      "last_checked": "2026-06-02",
-      "notes": "Repository license and package manifests expose BSD-3-Clause; verify current branch, distro support, and model coverage upstream.",
+      "last_checked": "2026-12-14",
+      "notes": "This Humble branch covers TMflow with TM robots. For TMflow 2 and S-Series, consult the separate tm2_ros2 project and its support matrix.",
       "evidence": [
         {
           "type": "repository",
@@ -383,23 +403,23 @@
         },
         {
           "type": "readme",
-          "url": "https://github.com/TechmanRobotInc/tmr_ros2/blob/foxy/README.md"
+          "url": "https://github.com/TechmanRobotInc/tmr_ros2/blob/humble/README.md"
         },
         {
           "type": "license",
-          "url": "https://github.com/TechmanRobotInc/tmr_ros2/blob/foxy/LICENSE"
+          "url": "https://github.com/TechmanRobotInc/tmr_ros2/blob/humble/LICENSE"
         },
         {
           "type": "manifest",
-          "url": "https://github.com/TechmanRobotInc/tmr_ros2/blob/foxy/techman_robot_msgs/package.xml"
+          "url": "https://github.com/TechmanRobotInc/tmr_ros2/blob/humble/techman_robot_msgs/package.xml"
         },
         {
           "type": "manifest",
-          "url": "https://github.com/TechmanRobotInc/tmr_ros2/blob/foxy/tm_driver/package.xml"
+          "url": "https://github.com/TechmanRobotInc/tmr_ros2/blob/humble/tm_driver/package.xml"
         },
         {
           "type": "manifest",
-          "url": "https://github.com/TechmanRobotInc/tmr_ros2/blob/foxy/tm_msgs/package.xml"
+          "url": "https://github.com/TechmanRobotInc/tmr_ros2/blob/humble/tm_msgs/package.xml"
         }
       ]
     },
@@ -416,8 +436,8 @@
       "source_status": "official",
       "review_status": "curated",
       "license": "NOASSERTION",
-      "last_checked": "2026-06-02",
-      "notes": "Most package manifests indicate BSD/BSD-3-Clause, but one manifest still reports TODO; confirm complete licensing, controller versions, models, and distro branches upstream.",
+      "last_checked": "2026-12-14",
+      "notes": "Check the model submodule and controller profile. The three cited driver and message packages declare BSD-3-Clause, while ros_joints_plan has a license placeholder.",
       "evidence": [
         {
           "type": "repository",
@@ -442,6 +462,10 @@
         {
           "type": "manifest",
           "url": "https://github.com/AuboRobot/aubo_ros2_driver/blob/main/aubo_ros2_driver/package.xml"
+        },
+        {
+          "type": "manifest",
+          "url": "https://github.com/AuboRobot/aubo_ros2_driver/blob/main/ros_joints_plan/package.xml"
         }
       ]
     },
@@ -458,8 +482,8 @@
       "source_status": "official",
       "review_status": "curated",
       "license": "Apache-2.0",
-      "last_checked": "2026-06-02",
-      "notes": "Check branch and distro documentation before use because ROS 1 and ROS 2 material coexist upstream.",
+      "last_checked": "2026-12-14",
+      "notes": "Match the TurtleBot3 model, OpenCR firmware and installed LiDAR to the packages for your ROS 2 distribution.",
       "evidence": [
         {
           "type": "repository",
@@ -500,8 +524,8 @@
       "source_status": "official",
       "review_status": "curated",
       "license": "BSD-3-Clause",
-      "last_checked": "2026-06-02",
-      "notes": "Use upstream platform docs to map this common package stack to a specific Clearpath robot.",
+      "last_checked": "2026-12-14",
+      "notes": "Map the generated platform configuration to the robot. The repository uses BSD-3-Clause, while clearpath_bms_broadcaster declares Apache 2.0.",
       "evidence": [
         {
           "type": "repository",
@@ -542,8 +566,8 @@
       "source_status": "official",
       "review_status": "curated",
       "license": "BSD-3-Clause",
-      "last_checked": "2026-06-02",
-      "notes": "Confirm exact robot model, generated configuration, firmware, and distro branch upstream.",
+      "last_checked": "2026-12-14",
+      "notes": "Check which motor driver the platform configuration selects. Clearpath distinguishes current Lynx hardware from the legacy Puma driver.",
       "evidence": [
         {
           "type": "repository",
@@ -584,8 +608,8 @@
       "source_status": "official",
       "review_status": "curated",
       "license": "Apache-2.0",
-      "last_checked": "2026-06-02",
-      "notes": "Confirm robot image, create3/base firmware, sensor configuration, and ROS distro branch upstream.",
+      "last_checked": "2026-12-14",
+      "notes": "Match the TurtleBot 4 robot image and Create 3 firmware to the ROS 2 release. This entry covers the robot-side packages.",
       "evidence": [
         {
           "type": "repository",
@@ -628,8 +652,8 @@
       "source_status": "community",
       "review_status": "curated",
       "license": "Apache-2.0",
-      "last_checked": "2026-06-02",
-      "notes": "Confirm base electronics, motor driver, firmware, and branch/distro mapping upstream.",
+      "last_checked": "2026-12-14",
+      "notes": "Check wheel geometry and sensor positions against the provided robot model. Select the branch for the target ROS 2 distribution.",
       "evidence": [
         {
           "type": "repository",
@@ -672,8 +696,8 @@
       "source_status": "official",
       "review_status": "curated",
       "license": "Apache-2.0",
-      "last_checked": "2026-06-02",
-      "notes": "Confirm exact ROSbot model, OS image, firmware, and ROS distro branch upstream.",
+      "last_checked": "2026-12-14",
+      "notes": "On Jazzy, Husarion switched the MCU link to MAVLink with firmware v2.2.0-jazzy. Older micro-ROS configurations require a matching release.",
       "evidence": [
         {
           "type": "repository",
@@ -714,8 +738,8 @@
       "source_status": "official",
       "review_status": "curated",
       "license": "Apache-2.0",
-      "last_checked": "2026-06-02",
-      "notes": "Confirm CAN interface, SDK requirements, model variant, and ROS distro branch upstream.",
+      "last_checked": "2026-12-14",
+      "notes": "Check the CAN connection and Scout protocol generation. The repository uses Apache-2.0, while the three linked ROS packages declare BSD.",
       "evidence": [
         {
           "type": "repository",
@@ -756,8 +780,8 @@
       "source_status": "official",
       "review_status": "curated",
       "license": "Apache-2.0",
-      "last_checked": "2026-06-02",
-      "notes": "Confirm CAN interface, SDK requirements, model variant, and ROS distro branch upstream.",
+      "last_checked": "2026-12-14",
+      "notes": "Match the Hunter variant and ugv_sdk version. The repository uses Apache-2.0, while both linked ROS packages declare BSD.",
       "evidence": [
         {
           "type": "repository",
@@ -786,16 +810,18 @@
       "repo": "realsenseai/realsense-ros",
       "url": "https://github.com/realsenseai/realsense-ros",
       "category": "cameras-and-rgb-d",
-      "description": "ROS wrapper for Intel RealSense cameras.",
+      "description": "ROS 2 wrapper for RealSense cameras.",
       "hardware": [
-        "Intel RealSense cameras"
+        "RealSense cameras",
+        "RealSense D435",
+        "RealSense D455"
       ],
       "ros2_native": true,
       "source_status": "official",
       "review_status": "curated",
       "license": "Apache-2.0",
-      "last_checked": "2026-06-02",
-      "notes": "Confirm supported camera models, librealsense version, and ROS distro branch upstream.",
+      "last_checked": "2026-12-14",
+      "notes": "Check the camera firmware, librealsense version and stream profiles. D435 and D455 have different calibration and sensing characteristics.",
       "evidence": [
         {
           "type": "repository",
@@ -820,6 +846,10 @@
         {
           "type": "manifest",
           "url": "https://github.com/realsenseai/realsense-ros/blob/ros2-master/realsense2_description/package.xml"
+        },
+        {
+          "type": "documentation",
+          "url": "https://github.com/realsenseai/realsense-ros/blob/6159ed62011e34b0edf48fcb4dd7f0a466de4daa/realsense2_camera/src/realsense_node_factory.cpp"
         }
       ]
     },
@@ -836,8 +866,8 @@
       "source_status": "official",
       "review_status": "curated",
       "license": "Apache-2.0",
-      "last_checked": "2026-06-02",
-      "notes": "Confirm ZED SDK version, CUDA/platform requirements, camera model coverage, and ROS distro support upstream.",
+      "last_checked": "2026-12-14",
+      "notes": "Check the ZED SDK and CUDA requirements for your camera and host. The zed_msgs interfaces are a separate dependency.",
       "evidence": [
         {
           "type": "repository",
@@ -879,8 +909,8 @@
       "source_status": "official",
       "review_status": "curated",
       "license": "MIT",
-      "last_checked": "2026-06-02",
-      "notes": "Confirm device model, firmware, DepthAI library version, and branch/distro mapping upstream.",
+      "last_checked": "2026-12-14",
+      "notes": "Choose a release for the target OAK device and DepthAI generation. Check the upstream telemetry settings before use on a restricted network.",
       "evidence": [
         {
           "type": "repository",
@@ -888,23 +918,19 @@
         },
         {
           "type": "readme",
-          "url": "https://github.com/luxonis/depthai-ros/blob/kilted/README.md"
+          "url": "https://github.com/luxonis/depthai-ros/blob/develop/README.md"
         },
         {
           "type": "license",
-          "url": "https://github.com/luxonis/depthai-ros/blob/kilted/LICENSE"
+          "url": "https://github.com/luxonis/depthai-ros/blob/develop/LICENSE"
         },
         {
           "type": "manifest",
-          "url": "https://github.com/luxonis/depthai-ros/blob/kilted/depthai_ros_driver/package.xml"
+          "url": "https://github.com/luxonis/depthai-ros/blob/develop/depthai_ros_driver/package.xml"
         },
         {
           "type": "manifest",
-          "url": "https://github.com/luxonis/depthai-ros/blob/kilted/depthai_ros_msgs/package.xml"
-        },
-        {
-          "type": "manifest",
-          "url": "https://github.com/luxonis/depthai-ros/blob/kilted/depthai-ros/package.xml"
+          "url": "https://github.com/luxonis/depthai-ros/blob/develop/depthai_bridge/package.xml"
         }
       ]
     },
@@ -921,8 +947,8 @@
       "source_status": "official",
       "review_status": "curated",
       "license": "BSD-3-Clause",
-      "last_checked": "2026-06-02",
-      "notes": "Confirm supported Zivid SDK version, camera model, and ROS distro support upstream.",
+      "last_checked": "2026-12-14",
+      "notes": "Check the Zivid SDK and operating system requirements alongside the supported camera model and ROS 2 distribution.",
       "evidence": [
         {
           "type": "repository",
@@ -963,8 +989,8 @@
       "source_status": "official",
       "review_status": "curated",
       "license": "Apache-2.0",
-      "last_checked": "2026-06-02",
-      "notes": "Confirm supported camera models, SDK version, USB requirements, and distro branches upstream.",
+      "last_checked": "2026-12-14",
+      "notes": "Use v2-main as the starting point for current devices. Orbbec directs legacy OpenNI devices to main instead.",
       "evidence": [
         {
           "type": "repository",
@@ -1005,8 +1031,8 @@
       "source_status": "community",
       "review_status": "curated",
       "license": "BSD-3-Clause",
-      "last_checked": "2026-06-02",
-      "notes": "Repository license and package manifest indicate BSD-style licensing; inspect camera-specific V4L2 behavior upstream.",
+      "last_checked": "2026-12-14",
+      "notes": "Check which V4L2 formats, resolutions and frame rates the camera actually exposes on the target Linux host.",
       "evidence": [
         {
           "type": "repository",
@@ -1031,16 +1057,16 @@
       "repo": "ros-perception/image_pipeline",
       "url": "https://github.com/ros-perception/image_pipeline",
       "category": "cameras-and-rgb-d",
-      "description": "ROS image processing pipeline packages used by many camera stacks.",
+      "description": "ROS 2 pipeline for calibration and image processing downstream of camera drivers.",
       "hardware": [
         "camera pipelines"
       ],
       "ros2_native": true,
       "source_status": "community",
       "review_status": "curated",
-      "license": "BSD-3-Clause OR Apache-2.0",
-      "last_checked": "2026-06-02",
-      "notes": "Package manifests indicate BSD licensing for most packages and Apache 2.0 for tracetools_image_pipeline; inspect package-level licenses and distro docs upstream.",
+      "license": "NOASSERTION",
+      "last_checked": "2026-12-14",
+      "notes": "These packages process camera data. Check image encodings and calibration inputs. Licensing varies by component, including BSD and Apache-2.0 for tracetools_image_pipeline.",
       "evidence": [
         {
           "type": "repository",
@@ -1065,6 +1091,10 @@
         {
           "type": "manifest",
           "url": "https://github.com/ros-perception/image_pipeline/blob/rolling/image_pipeline/package.xml"
+        },
+        {
+          "type": "manifest",
+          "url": "https://github.com/ros-perception/image_pipeline/blob/rolling/tracetools_image_pipeline/package.xml"
         }
       ]
     },
@@ -1081,8 +1111,8 @@
       "source_status": "community",
       "review_status": "curated",
       "license": "BSD-3-Clause",
-      "last_checked": "2026-06-02",
-      "notes": "Repository license and package manifests indicate BSD-style licensing; confirm ROS 2 branch status and model coverage upstream.",
+      "last_checked": "2026-12-14",
+      "notes": "Check the model-specific calibration and packet format against the selected ROS 2 release tag.",
       "evidence": [
         {
           "type": "repository",
@@ -1123,8 +1153,8 @@
       "source_status": "community",
       "review_status": "curated",
       "license": "BSD-3-Clause",
-      "last_checked": "2026-06-02",
-      "notes": "Repository license and package manifest indicate BSD-style licensing; confirm ROS 2 branch, urg_c dependency, and model coverage upstream.",
+      "last_checked": "2026-12-14",
+      "notes": "The ros2-devel branch points Humble and Jazzy users to the jazzy branch. Check the urg_c dependency and the laser frame for your sensor.",
       "evidence": [
         {
           "type": "repository",
@@ -1157,8 +1187,8 @@
       "source_status": "official",
       "review_status": "curated",
       "license": "MIT",
-      "last_checked": "2026-06-02",
-      "notes": "Package manifest exposes MIT; confirm exact sensor model, SDK version, and serial/USB setup upstream.",
+      "last_checked": "2026-12-14",
+      "notes": "The package manifest declares MIT. The upstream LICENSE.txt file was empty at review. Check the required YDLidar SDK version and the sensor model.",
       "evidence": [
         {
           "type": "repository",
@@ -1167,10 +1197,6 @@
         {
           "type": "readme",
           "url": "https://github.com/YDLIDAR/ydlidar_ros2_driver/blob/master/README.md"
-        },
-        {
-          "type": "license",
-          "url": "https://github.com/YDLIDAR/ydlidar_ros2_driver/blob/master/LICENSE.txt"
         },
         {
           "type": "manifest",
@@ -1192,8 +1218,8 @@
       "source_status": "official",
       "review_status": "curated",
       "license": "Apache-2.0",
-      "last_checked": "2026-06-02",
-      "notes": "Confirm exact sensor family, launch configuration, fieldbus/network setup, and ROS 2 support notes upstream.",
+      "last_checked": "2026-12-14",
+      "notes": "SICK ended maintenance after v3.9 for several product lines, including TiM5xx and LMS1xx. Check the full device list before selecting a sensor.",
       "evidence": [
         {
           "type": "repository",
@@ -1231,8 +1257,8 @@
       "source_status": "official",
       "review_status": "curated",
       "license": "BSD-2-Clause",
-      "last_checked": "2026-06-02",
-      "notes": "Check upstream model coverage, serial/USB setup, and maintenance status before deployment.",
+      "last_checked": "2026-12-14",
+      "notes": "Choose the launch file for the exact model and confirm whether the sensor requires a serial or network interface.",
       "evidence": [
         {
           "type": "repository",
@@ -1265,8 +1291,8 @@
       "source_status": "official",
       "review_status": "curated",
       "license": "MIT",
-      "last_checked": "2026-06-02",
-      "notes": "Repository license text indicates MIT for livox_ros_driver2; confirm device model, Livox SDK version, and ROS 2 branch instructions upstream.",
+      "last_checked": "2026-12-14",
+      "notes": "Livox limits its recommendation to testing and debugging and advises against use in mass production. Check the matching SDK and device model.",
       "evidence": [
         {
           "type": "repository",
@@ -1279,6 +1305,10 @@
         {
           "type": "license",
           "url": "https://github.com/Livox-SDK/livox_ros_driver2/blob/master/LICENSE.txt"
+        },
+        {
+          "type": "manifest",
+          "url": "https://github.com/Livox-SDK/livox_ros_driver2/blob/master/package_ROS2.xml"
         }
       ]
     },
@@ -1297,9 +1327,9 @@
       "ros2_native": true,
       "source_status": "official",
       "review_status": "curated",
-      "license": "BSD-3-Clause OR BSL-1.0",
-      "last_checked": "2026-06-02",
-      "notes": "Repository license file indicates BSD-3-Clause with BSL-1.0 for bundled optional-lite code; confirm firmware, sensor generation, and ROS 2 package support upstream.",
+      "license": "BSD-3-Clause",
+      "last_checked": "2026-12-14",
+      "notes": "Use the ros2 branch for current ROS 2 packages. The root license assigns BSD-3-Clause to the main code and BSL-1.0 to optional-lite. Check sensor firmware.",
       "evidence": [
         {
           "type": "repository",
@@ -1307,15 +1337,15 @@
         },
         {
           "type": "readme",
-          "url": "https://github.com/ouster-lidar/ouster-ros/blob/master/README.md"
+          "url": "https://github.com/ouster-lidar/ouster-ros/blob/ros2/README.md"
         },
         {
           "type": "license",
-          "url": "https://github.com/ouster-lidar/ouster-ros/blob/master/LICENSE"
+          "url": "https://github.com/ouster-lidar/ouster-ros/blob/ros2/LICENSE"
         },
         {
           "type": "manifest",
-          "url": "https://github.com/ouster-lidar/ouster-ros/blob/master/package.xml"
+          "url": "https://github.com/ouster-lidar/ouster-ros/blob/ros2/ouster-ros/package.xml"
         }
       ]
     },
@@ -1332,8 +1362,8 @@
       "source_status": "official",
       "review_status": "curated",
       "license": "BSD-3-Clause",
-      "last_checked": "2026-06-02",
-      "notes": "Repository license file indicates BSD-3-Clause; confirm sensor family, SDK mode, packet source, and ROS 2 instructions upstream.",
+      "last_checked": "2026-12-14",
+      "notes": "The manifest selects dependencies by ROS version. Check the ROS 2 message package, device model and packet source before choosing a build.",
       "evidence": [
         {
           "type": "repository",
@@ -1358,16 +1388,16 @@
       "repo": "ros-drivers/ros2_ouster_drivers",
       "url": "https://github.com/ros-drivers/ros2_ouster_drivers",
       "category": "lidar",
-      "description": "ROS 2 drivers for Ouster OS-series LiDAR sensors.",
+      "description": "Legacy community driver for Ouster OS-series LiDAR sensors.",
       "hardware": [
         "Ouster OS-series LiDAR"
       ],
       "ros2_native": true,
       "source_status": "community",
-      "review_status": "curated",
+      "review_status": "legacy",
       "license": "Apache-2.0",
-      "last_checked": "2026-06-02",
-      "notes": "Check upstream activity and model/firmware support before use.",
+      "last_checked": "2026-12-14",
+      "notes": "The maintainers describe this as a legacy driver for firmware 2.2–2.4 and recommend the official ouster-lidar/ouster-ros project for new applications.",
       "evidence": [
         {
           "type": "repository",
@@ -1392,21 +1422,63 @@
       ]
     },
     {
+      "name": "ERDI ROS 2 Rangefinder",
+      "repo": "ErdiTech/erdi_lrf_driver",
+      "url": "https://github.com/ErdiTech/erdi_lrf_driver",
+      "category": "lidar",
+      "description": "Standalone ROS 2 package publishing single-point measurements as sensor_msgs/msg/Range.",
+      "hardware": [
+        "ERDI rangefinder modules"
+      ],
+      "ros2_native": true,
+      "source_status": "official",
+      "review_status": "curated",
+      "license": "MIT",
+      "last_checked": "2026-12-14",
+      "notes": "The standalone package supersedes erdi_lrf_ros2. Upstream CI passed on Humble and Jazzy using simulated serial input. EXOKERN has not verified physical hardware.",
+      "evidence": [
+        {
+          "type": "repository",
+          "url": "https://github.com/ErdiTech/erdi_lrf_driver"
+        },
+        {
+          "type": "readme",
+          "url": "https://github.com/ErdiTech/erdi_lrf_driver/blob/main/README.md"
+        },
+        {
+          "type": "license",
+          "url": "https://github.com/ErdiTech/erdi_lrf_driver/blob/main/LICENSE"
+        },
+        {
+          "type": "manifest",
+          "url": "https://github.com/ErdiTech/erdi_lrf_driver/blob/main/package.xml"
+        },
+        {
+          "type": "documentation",
+          "url": "https://github.com/ErdiTech/erdi_lrf_driver/blob/main/CHANGELOG.rst"
+        },
+        {
+          "type": "documentation",
+          "url": "https://github.com/ErdiTech/erdi_lrf_driver/blob/main/test/test_node_fake_serial.py"
+        }
+      ]
+    },
+    {
       "name": "MicroStrain Inertial",
       "repo": "LORD-MicroStrain/microstrain_inertial",
       "url": "https://github.com/LORD-MicroStrain/microstrain_inertial",
       "category": "imu-and-positioning",
       "description": "ROS driver for MicroStrain inertial and positioning products.",
       "hardware": [
-        "MicroStrain G-series sensors",
-        "MicroStrain C-series sensors"
+        "MicroStrain inertial sensors",
+        "MicroStrain GQ7"
       ],
       "ros2_native": true,
       "source_status": "official",
       "review_status": "curated",
-      "license": "MIT OR BSD-2-Clause",
-      "last_checked": "2026-06-02",
-      "notes": "Package license files indicate MIT for the driver/messages/examples and BSD-2-Clause for the RQT package; confirm exact product family, transport, firmware, and ROS 2 branch support upstream.",
+      "license": "MIT",
+      "last_checked": "2026-12-14",
+      "notes": "Use the ros2 branch. The driver and message packages use MIT, while the RQT plugin has its own BSD license. Check the device model and required ports.",
       "evidence": [
         {
           "type": "repository",
@@ -1414,23 +1486,27 @@
         },
         {
           "type": "readme",
-          "url": "https://github.com/LORD-MicroStrain/microstrain_inertial/blob/ros/README.md"
+          "url": "https://github.com/LORD-MicroStrain/microstrain_inertial/blob/ros2/README.md"
         },
         {
           "type": "license",
-          "url": "https://github.com/LORD-MicroStrain/microstrain_inertial/blob/ros/microstrain_inertial_driver/LICENSE"
+          "url": "https://github.com/LORD-MicroStrain/microstrain_inertial/blob/ros2/microstrain_inertial_driver/LICENSE"
         },
         {
           "type": "manifest",
-          "url": "https://github.com/LORD-MicroStrain/microstrain_inertial/blob/ros/microstrain_inertial_driver/package.xml"
+          "url": "https://github.com/LORD-MicroStrain/microstrain_inertial/blob/ros2/microstrain_inertial_driver/package.xml"
         },
         {
           "type": "manifest",
-          "url": "https://github.com/LORD-MicroStrain/microstrain_inertial/blob/ros/microstrain_inertial_msgs/package.xml"
+          "url": "https://github.com/LORD-MicroStrain/microstrain_inertial/blob/ros2/microstrain_inertial_msgs/package.xml"
         },
         {
           "type": "manifest",
-          "url": "https://github.com/LORD-MicroStrain/microstrain_inertial/blob/ros/microstrain_inertial_description/package.xml"
+          "url": "https://github.com/LORD-MicroStrain/microstrain_inertial/blob/ros2/microstrain_inertial_description/package.xml"
+        },
+        {
+          "type": "license",
+          "url": "https://github.com/LORD-MicroStrain/microstrain_inertial/blob/ros2/microstrain_inertial_rqt/LICENSE"
         }
       ]
     },
@@ -1448,8 +1524,8 @@
       "source_status": "community",
       "review_status": "curated",
       "license": "BSD-3-Clause",
-      "last_checked": "2026-06-02",
-      "notes": "Confirm receiver sentence support, serial/network transport, frame IDs, and ROS distro branch upstream.",
+      "last_checked": "2026-12-14",
+      "notes": "Choose the ros2 branch for the ament_python package and check the receiver sentences. BSD-3-Clause is the repository signal on master. The ROS 2 manifest declares BSD.",
       "evidence": [
         {
           "type": "repository",
@@ -1457,7 +1533,7 @@
         },
         {
           "type": "readme",
-          "url": "https://github.com/ros-drivers/nmea_navsat_driver/blob/master/README.rst"
+          "url": "https://github.com/ros-drivers/nmea_navsat_driver/blob/ros2/README.rst"
         },
         {
           "type": "license",
@@ -1465,7 +1541,7 @@
         },
         {
           "type": "manifest",
-          "url": "https://github.com/ros-drivers/nmea_navsat_driver/blob/master/package.xml"
+          "url": "https://github.com/ros-drivers/nmea_navsat_driver/blob/ros2/package.xml"
         }
       ]
     },
@@ -1484,8 +1560,8 @@
       "source_status": "official",
       "review_status": "curated",
       "license": "MIT",
-      "last_checked": "2026-06-02",
-      "notes": "Confirm exact sensor family, firmware, interface transport, and supported ROS distro upstream.",
+      "last_checked": "2026-12-14",
+      "notes": "Available configuration options vary by SBG product. Confirm which outputs and transport the selected sensor supports.",
       "evidence": [
         {
           "type": "repository",
@@ -1518,8 +1594,8 @@
       "source_status": "official",
       "review_status": "curated",
       "license": "MIT",
-      "last_checked": "2026-06-02",
-      "notes": "Confirm exact sensor generation, Linux driver requirements, coordinate frames, and ROS 2 package support upstream.",
+      "last_checked": "2026-12-14",
+      "notes": "Use fixposition_driver_ros2 for Vision-RTK 2 on Linux. The same repository also contains a separate ROS 1 node.",
       "evidence": [
         {
           "type": "repository",
@@ -1543,25 +1619,70 @@
         },
         {
           "type": "manifest",
-          "url": "https://github.com/fixposition/fixposition_driver/blob/main/fixposition_driver_ros1/package.xml"
+          "url": "https://github.com/fixposition/fixposition_driver/blob/main/fixposition_driver_ros2/package.xml"
         }
       ]
     },
     {
-      "name": "ROS 2 Robotiq Gripper",
+      "name": "Robotiq ROS 2 Grippers",
+      "repo": "robotiq/robotiq-ros",
+      "url": "https://github.com/robotiq/robotiq-ros",
+      "category": "grippers-and-end-effectors",
+      "description": "Official ros2_control integration for Robotiq adaptive grippers.",
+      "hardware": [
+        "Robotiq 2F-85",
+        "Robotiq 2F-140",
+        "Robotiq Hand-E",
+        "Robotiq Hand-E C10"
+      ],
+      "ros2_native": true,
+      "source_status": "official",
+      "review_status": "curated",
+      "license": "BSD-3-Clause",
+      "last_checked": "2026-12-14",
+      "notes": "The gripper action type differs between Humble and Jazzy or Lyrical. Check the upstream migration guide when replacing the PickNik packages.",
+      "evidence": [
+        {
+          "type": "repository",
+          "url": "https://github.com/robotiq/robotiq-ros"
+        },
+        {
+          "type": "readme",
+          "url": "https://github.com/robotiq/robotiq-ros/blob/main/README.md"
+        },
+        {
+          "type": "license",
+          "url": "https://github.com/robotiq/robotiq-ros/blob/main/LICENSE"
+        },
+        {
+          "type": "license",
+          "url": "https://github.com/robotiq/robotiq-ros/blob/main/grippers/LICENSE"
+        },
+        {
+          "type": "manifest",
+          "url": "https://github.com/robotiq/robotiq-ros/blob/main/grippers/robotiq_driver/package.xml"
+        },
+        {
+          "type": "manifest",
+          "url": "https://github.com/robotiq/robotiq-ros/blob/main/grippers/robotiq_controllers/package.xml"
+        }
+      ]
+    },
+    {
+      "name": "PickNik Robotiq Gripper",
       "repo": "PickNikRobotics/ros2_robotiq_gripper",
       "url": "https://github.com/PickNikRobotics/ros2_robotiq_gripper",
       "category": "grippers-and-end-effectors",
-      "description": "ROS 2 integration for Robotiq grippers.",
+      "description": "Legacy community integration for Robotiq grippers.",
       "hardware": [
         "Robotiq grippers"
       ],
       "ros2_native": true,
       "source_status": "community",
-      "review_status": "curated",
+      "review_status": "legacy",
       "license": "BSD-3-Clause",
-      "last_checked": "2026-06-02",
-      "notes": "Confirm exact gripper model, transport, and controller integration upstream.",
+      "last_checked": "2026-12-14",
+      "notes": "PickNik has stopped maintaining this driver. Check the migration guide in robotiq/robotiq-ros before moving an existing installation.",
       "evidence": [
         {
           "type": "repository",
@@ -1602,8 +1723,8 @@
       "source_status": "community",
       "review_status": "curated",
       "license": "Apache-2.0",
-      "last_checked": "2026-06-02",
-      "notes": "Confirm hardware transport, firmware assumptions, and ROS distro support upstream.",
+      "last_checked": "2026-12-14",
+      "notes": "Check the Hand-E serial connection and the separate description package. The upstream example targets Humble with a Universal Robots e-Series arm.",
       "evidence": [
         {
           "type": "repository",
@@ -1636,8 +1757,8 @@
       "source_status": "community",
       "review_status": "curated",
       "license": "MIT",
-      "last_checked": "2026-06-02",
-      "notes": "Community-maintained entry; confirm AG95 hardware revision, transport wiring, ros2_control integration, and ROS distro support upstream.",
+      "last_checked": "2026-12-14",
+      "notes": "The repository license is MIT, while both linked ROS packages declare Apache-2.0. Check package terms and hardware revision before reuse.",
       "evidence": [
         {
           "type": "repository",
@@ -1674,8 +1795,8 @@
       "source_status": "official",
       "review_status": "curated",
       "license": "Apache-2.0",
-      "last_checked": "2026-06-02",
-      "notes": "Confirm supported actuator models, serial or controller transport, ros2_control plugin configuration, and ROS distro branch upstream.",
+      "last_checked": "2026-12-14",
+      "notes": "Check actuator control tables and transport for the exact DYNAMIXEL series. This interface is designed for ros2_control.",
       "evidence": [
         {
           "type": "repository",
@@ -1708,8 +1829,8 @@
       "source_status": "official",
       "review_status": "curated",
       "license": "Apache-2.0",
-      "last_checked": "2026-10-04",
-      "notes": "Lower-level ROS 2 SDK wrapper, not a drop-in Workbench controller replacement. Confirm actuator protocol, transport, and distro branch; use dynamixel_hardware_interface for ros2_control integration.",
+      "last_checked": "2026-12-14",
+      "notes": "The SDK exposes packet communication. For ros2_control integration check dynamixel_hardware_interface. Confirm your actuator protocol and transport.",
       "evidence": [
         {
           "type": "repository",
@@ -1742,8 +1863,8 @@
       "source_status": "community",
       "review_status": "curated",
       "license": "Apache-2.0",
-      "last_checked": "2026-06-02",
-      "notes": "Confirm supported ODrive firmware version, control mode, wiring, and ROS distro branch upstream before using it in a robot.",
+      "last_checked": "2026-12-14",
+      "notes": "The upstream branch matrix pairs ROS distributions with specific firmware versions, including v0.5.1 and v0.5.3. Verify the exact pair.",
       "evidence": [
         {
           "type": "repository",
@@ -1784,8 +1905,8 @@
       "source_status": "community",
       "review_status": "curated",
       "license": "Apache-2.0",
-      "last_checked": "2026-06-02",
-      "notes": "Framework entry, not a device-specific driver; use it to evaluate hardware-interface architecture.",
+      "last_checked": "2026-12-14",
+      "notes": "Select a hardware plugin and framework release compatible with your ROS distribution. The controller_manager_msgs manifest declares BSD alongside the Apache-2.0 repository license.",
       "evidence": [
         {
           "type": "repository",
@@ -1826,8 +1947,8 @@
       "source_status": "community",
       "review_status": "curated",
       "license": "Apache-2.0",
-      "last_checked": "2026-06-02",
-      "notes": "Framework entry, not a device-specific driver; verify controller availability for the target ROS distro.",
+      "last_checked": "2026-12-14",
+      "notes": "Match the controller to the command and state interfaces exported by the hardware plugin and to the installed ros2_control release.",
       "evidence": [
         {
           "type": "repository",
@@ -1868,8 +1989,8 @@
       "source_status": "community",
       "review_status": "curated",
       "license": "Apache-2.0",
-      "last_checked": "2026-06-02",
-      "notes": "Simulation bridge, not a physical device driver; use it to validate ros2_control hardware-interface behavior before hardware bringup.",
+      "last_checked": "2026-12-14",
+      "notes": "This is a simulation bridge. Confirm the ROS and Gazebo pairing, such as Jazzy with Harmonic. Physical bringup needs a separate hardware interface.",
       "evidence": [
         {
           "type": "repository",
@@ -1910,9 +2031,9 @@
       "ros2_native": true,
       "source_status": "community",
       "review_status": "curated",
-      "license": "Apache-2.0 OR LGPL-3.0-only",
-      "last_checked": "2026-06-02",
-      "notes": "Package license files indicate Apache-2.0 for most packages and LGPL-3.0-only for canopen_402_driver; confirm supported CiA profiles, bus configuration, device EDS/DCF files, and ROS distro branch upstream.",
+      "license": "NOASSERTION",
+      "last_checked": "2026-12-14",
+      "notes": "ROS-Industrial describes the stack as still under development and unsuitable for production. Check the selected packages. The core uses Apache-2.0 and canopen_402_driver declares LGPL-v3.",
       "evidence": [
         {
           "type": "repository",
@@ -1937,6 +2058,10 @@
         {
           "type": "manifest",
           "url": "https://github.com/ros-industrial/ros2_canopen/blob/master/canopen_interfaces/package.xml"
+        },
+        {
+          "type": "license",
+          "url": "https://github.com/ros-industrial/ros2_canopen/blob/master/canopen_402_driver/LICENSE"
         }
       ]
     }

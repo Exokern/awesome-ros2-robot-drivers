@@ -139,7 +139,9 @@ function findEntries(state) {
       && (!state.license || entry.license === state.license)
     ))
     .sort((left, right) => (
-      right.score - left.score
+      Number(left.entry.review_status === "legacy") - Number(right.entry.review_status === "legacy")
+      || right.score - left.score
+      || (terms.length && Number(right.entry.source_status === "official") - Number(left.entry.source_status === "official"))
       || categoryNames.get(left.entry.category).localeCompare(categoryNames.get(right.entry.category))
       || left.entry.name.localeCompare(right.entry.name)
     ))
@@ -163,11 +165,43 @@ function externalLink(label, href, className = "") {
   return link;
 }
 
+const reviewWindowDays = Number(document.querySelector("#review-alert").dataset.days);
+function isOverdue(entry) {
+  const now = new Date().toISOString().slice(0, 10);
+  return (Date.parse(now) - Date.parse(entry.last_checked)) / 86_400_000 > reviewWindowDays;
+}
+
+const replacements = new Map([
+  ["PickNikRobotics/ros2_robotiq_gripper", "https://github.com/robotiq/robotiq-ros#migrating-from-pickniks-ros2_robotiq_gripper"],
+  ["ros-drivers/ros2_ouster_drivers", "https://github.com/ouster-lidar/ouster-ros/tree/ros2"],
+]);
+
+const skillExamples = new Map([
+  ["UniversalRobots/Universal_Robots_ROS2_Driver", "universal-robots-ros2-driver"],
+  ["realsenseai/realsense-ros", "realsense-ros2-camera"],
+]);
+
+function createSources(entry) {
+  const sources = document.createElement("details");
+  sources.className = "result-sources";
+  const items = entry.evidence.filter((item) => item.type !== "repository");
+  sources.append(textNode("summary", "", `Sources (${items.length})`));
+  const list = document.createElement("ul");
+  for (const item of items) {
+    const row = document.createElement("li");
+    const path = new URL(item.url).pathname.split("/blob/")[1]?.replace(/^([a-f0-9]{8})[a-f0-9]{32}\//, "$1/");
+    row.append(externalLink(`${item.type} · ${path || item.url} ↗`, item.url));
+    list.append(row);
+  }
+  sources.append(list);
+  return sources;
+}
+
 function createMetadata(entry) {
   const list = document.createElement("dl");
   const pairs = [
     ["License", entry.license],
-    ["Review", entry.review_status.replaceAll("-", " ")],
+    ["Review", isOverdue(entry) ? "review due" : entry.review_status.replaceAll("-", " ")],
     ["Checked", entry.last_checked],
   ];
   for (const [term, value] of pairs) {
@@ -190,6 +224,7 @@ function createResult(entry, index) {
   kicker.append(textNode("span", "", categoryNames.get(entry.category)));
   kicker.append(textNode("span", `source-badge ${entry.source_status}`, entry.source_status.replaceAll("-", " ")));
 
+  if (entry.review_status === "legacy") kicker.append(textNode("span", "source-badge legacy", "legacy"));
   const heading = document.createElement("h3");
   heading.append(externalLink(entry.name, entry.url));
   body.append(kicker, heading, textNode("p", "result-description", entry.description));
@@ -199,6 +234,17 @@ function createResult(entry, index) {
   hardware.setAttribute("aria-label", "Hardware targets");
   for (const target of entry.hardware) hardware.append(textNode("li", "", target));
   body.append(hardware);
+  const links = document.createElement("div");
+  links.className = "result-links";
+  links.append(createSources(entry));
+  const replacement = replacements.get(entry.repo);
+  if (replacement) links.append(externalLink("Maintained alternative ↗", replacement));
+  const example = skillExamples.get(entry.repo);
+  if (example) {
+    links.append(externalLink("Review skill manifest ↗",
+      `https://exokern.github.io/robot-skill-spec/?example=${example}#manifest-explorer`));
+  }
+  body.append(links);
   article.append(body);
 
   const side = document.createElement("div");
@@ -230,6 +276,7 @@ function render() {
   const state = getControlState();
   const entries = findEntries(state);
   elements.count.textContent = String(entries.length);
+  document.querySelector("#result-label").textContent = entries.length === 1 ? "matching driver" : "matching drivers";
   elements.results.setAttribute("aria-busy", "false");
   updateUrl(state);
   if (!entries.length) return renderEmpty();
@@ -268,6 +315,10 @@ function setStats(data) {
   elements.categoryStat.textContent = String(data.categories.length);
   elements.officialStat.textContent = String(data.entries.filter((entry) => entry.source_status === "official").length);
   elements.reviewStat.textContent = data.reviewed_at;
+  const overdue = data.entries.filter(isOverdue).length;
+  const alert = document.querySelector("#review-alert");
+  alert.hidden = overdue === 0;
+  alert.textContent = `${overdue} of ${data.entries.length} entries were last checked more than ${reviewWindowDays} days ago. Confirm current support upstream.`;
 }
 
 async function start() {
@@ -296,12 +347,16 @@ async function start() {
 document.querySelectorAll("[data-theme-option]").forEach((button) => {
   button.addEventListener("click", () => {
     const preference = button.dataset.themeOption;
-    localStorage.setItem("exokern-theme", preference);
+    try {
+      window.localStorage.setItem("exokern-theme", preference);
+    } catch {
+      // Keep the selection in this document when the browser blocks persistence.
+    }
     applyTheme(preference);
   });
 });
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
-  if ((localStorage.getItem("exokern-theme") || "system") === "system") applyTheme("system");
+  if (document.documentElement.dataset.themePreference === "system") applyTheme("system");
 });
-applyTheme(localStorage.getItem("exokern-theme") || "system");
+applyTheme(document.documentElement.dataset.themePreference || "system");
 start();

@@ -31,7 +31,7 @@ Choose the narrowest category that describes the hardware bringup role:
 - `industrial-manipulators` - robot-arm drivers, controller bridges, and ros2_control integrations.
 - `mobile-bases-and-robots` - mobile robot platform stacks and base drivers.
 - `cameras-and-rgb-d` - camera, RGB-D, and image pipeline packages.
-- `lidar` - 2D and 3D LiDAR drivers and sensor wrappers.
+- `lidar` - 2D and 3D LiDAR drivers and single-point optical range sensors.
 - `imu-and-positioning` - IMU, GNSS, inertial, and positioning drivers.
 - `grippers-and-end-effectors` - grippers, end effectors, and related actuator interfaces.
 - `actuators-and-motor-controllers` - smart-servo, actuator, and motor-controller packages.
@@ -50,7 +50,7 @@ Use `source_status` to describe upstream ownership:
 
 Use `review_status` to describe this index's review state:
 
-- `curated` - manually reviewed against this policy.
+- `curated` - reviewed against this policy.
 - `candidate` - plausible, but evidence is incomplete.
 - `needs-review` - useful entry whose metadata or upstream state needs attention.
 - `legacy` - retained for historical or still-useful reasons despite weak activity.
@@ -65,7 +65,7 @@ Use the smallest useful set of links. A strong entry usually has repository, REA
 
 Prefer the SPDX value exposed by GitHub when it exists. If GitHub reports `NOASSERTION`, inspect upstream `LICENSE`, `COPYING`, and `package.xml` files.
 
-Use compound expressions such as `BSD-3-Clause OR Apache-2.0` when package-level evidence is mixed. Keep `NOASSERTION` only when evidence is missing, contradictory, or incomplete, and make the remaining uncertainty explicit in `notes`.
+Record the repository license or the clearly identified primary package license. Describe other component terms in the entry notes and cite the relevant files. SPDX `OR` means the user can choose a license for the same material. Different packages carrying different licenses do not establish that choice. Use `NOASSERTION` when a single signal would mislead or evidence is incomplete.
 
 ## Writing Caveats
 
@@ -98,6 +98,8 @@ Do not delete a useful but old entry without replacing it or explaining why it n
 
 Run `npm run audit:github` to check that indexed upstream repositories are still reachable, unarchived, not disabled, and aligned with GitHub repository-level license metadata when GitHub exposes it.
 
+Run `npm run audit:freshness` to compare entry dates to today in UTC. A passing network audit does not refresh these dates. Review the hardware, package metadata, branch, maintenance status, license evidence and caveats before changing `last_checked`.
+
 Run `GITHUB_TOKEN="$(gh auth token)" npm run audit:evidence` to check that every structured evidence URL still resolves through GitHub. This catches stale README, license, manifest, branch, and repository links that schema validation cannot prove.
 
 Run `npm run audit:github:artifacts` and `npm run audit:evidence:artifacts` when you need auditable snapshots. They write JSON and CSV files under `audit-results/`. The scheduled GitHub Action uploads those files as workflow artifacts instead of committing time-dependent audit output.
@@ -114,6 +116,16 @@ Every pull request that changes curation data should:
 
 The generated README, curation report, and `dist/` exports should not be edited by hand.
 
+## Review history
+
+On 2026-12-14 the review covered hardware targets, upstream maintenance notes, package manifests and license files. The index now distinguishes legacy drivers from current integrations. The official Robotiq project and the standalone ERDI ROS 2 package were added. Ouster, MicroStrain, NMEA and Fixposition now cite ROS 2 manifests. This was a source review without device testing.
+
 ## Retired Entries
 
 - 2026-10-04: Removed [DYNAMIXEL Workbench](https://github.com/ROBOTIS-GIT/dynamixel-workbench) from the active index after upstream archived it. The actuator category now includes the vendor's [DYNAMIXEL SDK ROS 2 wrapper](https://github.com/ROBOTIS-GIT/DynamixelSDK/blob/main/ros/dynamixel_sdk/package.xml). This is a lower-level integration option, not a drop-in controller replacement; the existing DYNAMIXEL Hardware Interface entry covers ros2_control integration. Workbench remains available upstream for historical reference.
+
+## Audit cadence
+
+The GitHub metadata workflow runs after relevant changes to main, on relevant pull requests and on Mondays at 12:53 UTC. On pushes, manual runs and scheduled runs it also warns if the last successful scheduled audit was more than eight days ago. This check can report a gap only when a workflow runs. If GitHub disables the schedule during inactivity, re-enable the workflow in Actions.
+
+The freshness, metadata and evidence checks run independently. A repository-level license mismatch must not prevent the remaining sources from being checked. A manifest that only declares catkin is a reason to recheck the selected branch. A successful network check alone provides no evidence of runtime behavior.

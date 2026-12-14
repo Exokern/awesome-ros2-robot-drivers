@@ -21,15 +21,28 @@ function categoryCounts(data, includeEntry = () => true) {
   );
 }
 
-function oldestReviewAgeDaysByCategory(data) {
+function oldestReviewAgeDaysByCategory(data, asOf) {
   return Object.fromEntries(
     (data.categories || []).map((category) => {
       const entries = (data.entries || []).filter((entry) => entry.category === category.id);
-      const ages = entries.map((entry) => daysBetween(entry.last_checked, data.reviewed_at));
+      const ages = entries.map((entry) => daysBetween(entry.last_checked, asOf));
       const oldest = Math.max(...ages);
       return [category.id, Number.isFinite(oldest) ? oldest : null];
     }),
   );
+}
+
+// A narrow check for accidental ROS 1 links. Mixed manifests are valid evidence.
+// The presence of ament does not prove buildability or hardware support.
+export function evidenceProblem(type, text) {
+  if (!text.trim()) return "empty upstream file";
+  if (type !== "manifest") return "";
+  const xml = text.replace(/<!--[\s\S]*?-->/g, "");
+  if (!/<package(?:\s|>)/.test(xml)) return "expected a package manifest";
+  if (/>\s*catkin\s*</.test(xml) && !/>\s*ament(?:_[\w-]+)?\s*</.test(xml)) {
+    return "catkin-only manifest. Check for a ROS 2 branch or package";
+  }
+  return "";
 }
 
 function hasRequiredEvidence(entry) {
@@ -41,13 +54,13 @@ function hasRequiredEvidence(entry) {
     && entry.evidence.some((evidence) => evidence.type !== "repository");
 }
 
-export function buildQualityMetrics(data) {
+export function buildQualityMetrics(data, asOf = data.reviewed_at) {
   const countsByCategory = categoryCounts(data);
   const curatedCountsByCategory = categoryCounts(data, (entry) => entry.review_status === "curated");
   const licenseFollowUps = (data.entries || []).filter((entry) => entry.license === "NOASSERTION");
   const evidenceFollowUps = (data.entries || []).filter((entry) => !hasRequiredEvidence(entry));
   const staleEntries = (data.entries || []).filter((entry) => (
-    daysBetween(entry.last_checked, data.reviewed_at) > QUALITY_GATE_THRESHOLDS.maximumLastCheckedAgeDays
+    daysBetween(entry.last_checked, asOf) > QUALITY_GATE_THRESHOLDS.maximumLastCheckedAgeDays
   ));
   const lowCoverageCategories = (data.categories || []).filter((category) => (
     curatedCountsByCategory[category.id] < QUALITY_GATE_THRESHOLDS.minimumEntriesPerCategory
@@ -62,12 +75,12 @@ export function buildQualityMetrics(data) {
     evidence_follow_up_repos: evidenceFollowUps.map((entry) => entry.repo).sort((a, b) => a.localeCompare(b)),
     stale_entry_repos: staleEntries.map((entry) => entry.repo).sort((a, b) => a.localeCompare(b)),
     low_coverage_categories: lowCoverageCategories.map((category) => category.id).sort((a, b) => a.localeCompare(b)),
-    oldest_review_age_days_by_category: oldestReviewAgeDaysByCategory(data),
+    oldest_review_age_days_by_category: oldestReviewAgeDaysByCategory(data, asOf),
   };
 }
 
-export function evaluateQualityGates(data) {
-  const metrics = buildQualityMetrics(data);
+export function evaluateQualityGates(data, asOf = data.reviewed_at) {
+  const metrics = buildQualityMetrics(data, asOf);
   const gates = [
     {
       id: "minimum-category-coverage",

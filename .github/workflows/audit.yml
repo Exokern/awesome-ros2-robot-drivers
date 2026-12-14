@@ -1,29 +1,59 @@
 name: GitHub Metadata Audit
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "data/index.json"
+      - "scripts/audit-*.mjs"
+      - "scripts/quality-gates.mjs"
+      - ".github/workflows/audit.yml"
   pull_request:
     paths:
       - "data/index.json"
       - "scripts/audit-*.mjs"
+      - "scripts/quality-gates.mjs"
       - ".github/workflows/audit.yml"
   workflow_dispatch:
   schedule:
-    - cron: "17 7 * * 1"
+    - cron: "53 12 * * 1"
+
+permissions:
+  contents: read
+  actions: read
 
 jobs:
   audit:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: "22"
-      - run: npm run audit:github:artifacts
+      - name: Check the previous weekly run
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          previous=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/audit.yml/runs?event=schedule&status=success&per_page=1" --jq '.workflow_runs[0].created_at // empty')
+          echo "Previous successful scheduled run — ${previous:-none}" >> "$GITHUB_STEP_SUMMARY"
+          if [[ -z "$previous" ]] || (( $(date -u +%s) - $(date -ud "$previous" +%s) > 8 * 86400 )); then
+            echo "::warning::No successful weekly audit in the preceding eight days. Check scheduled runs in Actions."
+          fi
+      - name: Check review dates against today
+        if: "!cancelled()"
+        run: npm run audit:freshness
+      - name: Check upstream repositories
+        if: "!cancelled()"
+        run: npm run audit:github:artifacts
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - run: npm run audit:evidence:artifacts
+      - name: Check evidence and package manifests
+        if: "!cancelled()"
+        run: npm run audit:evidence:artifacts
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - uses: actions/upload-artifact@v7

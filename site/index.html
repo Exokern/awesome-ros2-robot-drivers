@@ -22,7 +22,13 @@
     <link rel="preload" href="exokern-wordmark.png" as="image">
     <script>
       (() => {
-        const stored = localStorage.getItem("exokern-theme") || "system";
+        let stored = "system";
+        try {
+          const choice = window.localStorage.getItem("exokern-theme");
+          if (choice === "dark" || choice === "light") stored = choice;
+        } catch {
+          // A blocked storage area should not prevent the directory from loading.
+        }
         const dark = stored === "dark" || (stored === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
         document.documentElement.dataset.theme = dark ? "dark" : "light";
         document.documentElement.dataset.themePreference = stored;
@@ -57,10 +63,10 @@
             <p class="hero-copy">Search upstream repositories by hardware, category, ownership, license, and review status. Every result includes the first bringup risk to verify.</p>
           </div>
           <dl class="stats" aria-label="Index summary">
-            <div><dt id="entry-stat">—</dt><dd>curated repositories</dd></div>
+            <div><dt id="entry-stat">—</dt><dd>indexed repositories</dd></div>
             <div><dt id="category-stat">—</dt><dd>hardware categories</dd></div>
             <div><dt id="official-stat">—</dt><dd>official sources</dd></div>
-            <div><dt id="review-stat">—</dt><dd>last full review</dd></div>
+            <div><dt id="review-stat">—</dt><dd>latest index review</dd></div>
           </dl>
         </div>
       </section>
@@ -84,19 +90,20 @@
         </div>
 
         <div class="results-heading">
-          <h2 id="directory-title"><span id="result-count">—</span> matching drivers</h2>
-          <p>Indexed means reviewed for discovery, not tested or guaranteed compatible.</p>
+          <h2 id="directory-title"><span id="result-count">—</span> <span id="result-label">matching drivers</span></h2>
+          <p>Model matches are starting points. Confirm support in the linked sources.</p>
         </div>
+        <p id="review-alert" data-days="{{reviewWindowDays}}" class="review-alert" hidden></p>
         <div class="results" id="results" aria-live="polite" aria-busy="true"></div>
       </section>
 
       <section class="method" aria-labelledby="method-title">
         <div>
           <p class="overline">Curation method</p>
-          <h2 id="method-title">Useful evidence. Visible uncertainty.</h2>
+          <h2 id="method-title">What to check before integration.</h2>
         </div>
         <div>
-          <p>The index records upstream ownership, license evidence, review freshness, and a deployment caveat for every entry. It does not claim that EXOKERN tested the driver or hardware.</p>
+          <p>Each entry links to upstream evidence. Check the branch, firmware and individual package licenses. The review date covers the documentation. It does not certify compatibility or hardware operation.</p>
           <div class="method-links">
             <a href="https://github.com/Exokern/awesome-ros2-robot-drivers/blob/main/docs/curation-policy.md">Curation policy <span aria-hidden="true">↗</span></a>
             <a href="https://github.com/Exokern/awesome-ros2-robot-drivers/issues/new?template=suggest-driver.md">Suggest a driver <span aria-hidden="true">↗</span></a>
@@ -114,7 +121,7 @@
       <div class="footer-links">
         <a href="https://github.com/Exokern/awesome-ros2-robot-drivers">Driver index repository</a>
         <a href="https://exokern.github.io/robot-skill-spec/">Robot Skill Spec</a>
-        <a href="https://skills.exokern.com">Skill registry</a>
+        <a href="https://skills.exokern.com/">Technical work</a>
         <a href="https://exokern.com">exokern.com</a>
       </div>
       <div class="footer-meta">

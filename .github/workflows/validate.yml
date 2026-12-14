@@ -5,13 +5,30 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: "22"
       - run: npm ci
       - run: npm run check
+      - name: Check out the reviewed Robot Skill Spec 0.2 validator
+        uses: actions/checkout@v7
+        with:
+          repository: Exokern/robot-skill-spec
+          ref: 3f98f9e456d0a9b3ff3eac9f7aa8c5aa66bb6893
+          path: .spec-check
+          persist-credentials: false
+      - name: Validate the shared template against the public specification
+        run: |
+          npm ci --prefix .spec-check --ignore-scripts --no-audit --no-fund
+          npm run build --prefix .spec-check
+          node .spec-check/dist/cli.js validate templates/robot_skill.yaml

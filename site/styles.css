@@ -277,6 +277,7 @@ h1 {
 }
 
 .directory {
+  scroll-margin-top: var(--nav-height);
   padding: clamp(2.5rem, 5vw, 4rem);
   background: var(--surface);
 }
@@ -362,7 +363,7 @@ kbd {
 .filters label {
   color: var(--text-3);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .filters select {
@@ -411,7 +412,7 @@ kbd {
 
 .result-row {
   display: grid;
-  grid-template-columns: 36px minmax(0, 1fr) minmax(160px, 0.25fr);
+  grid-template-columns: 36px minmax(0, 1fr) minmax(188px, 0.25fr);
   gap: 1.5rem;
   padding: 1.7rem 0;
   border-bottom: 1px solid var(--line);
@@ -423,7 +424,7 @@ kbd {
   padding-top: 3px;
   color: var(--text-3);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .result-kicker {
@@ -434,7 +435,7 @@ kbd {
   margin-bottom: 0.55rem;
   color: var(--signal-text);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .source-badge {
@@ -447,6 +448,42 @@ kbd {
 .source-badge.official {
   border-color: color-mix(in srgb, #5f8b65 55%, var(--line));
   color: color-mix(in srgb, #5f8b65 76%, var(--text));
+}
+
+.source-badge.legacy,
+.review-alert {
+  color: var(--signal-text);
+}
+
+.result-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.25rem;
+  margin-top: 0.9rem;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.result-links a,
+.result-sources summary {
+  color: var(--signal-text);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.result-sources {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.result-sources ul {
+  margin: 0.6rem 0 0;
+  list-style: none;
+  padding: 0;
+}
+
+.result-sources li + li {
+  margin-top: 0.45rem;
 }
 
 .result-row h3 {
@@ -470,7 +507,7 @@ kbd {
   max-width: 760px;
   margin-bottom: 0.8rem;
   color: var(--text-2);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -489,7 +526,7 @@ kbd {
   background: var(--surface-strong);
   color: var(--text-2);
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 10px;
 }
 
 .result-side {
@@ -507,7 +544,7 @@ kbd {
   gap: 0.75rem;
   margin-bottom: 0.4rem;
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 10px;
 }
 
 .result-side dt {
@@ -525,7 +562,7 @@ kbd {
   justify-content: space-between;
   padding-top: 0.65rem;
   border-top: 1px solid var(--line);
-  font-size: 10px;
+  font-size: 13px;
   text-decoration: none;
 }
 
@@ -547,14 +584,14 @@ kbd {
   border-left: 2px solid var(--signal);
   background: color-mix(in srgb, var(--signal) 8%, var(--paper));
   color: var(--text-2);
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.55;
 }
 
 .caveat strong {
   color: var(--signal-text);
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 600;
 }
 
@@ -693,7 +730,7 @@ footer p {
   color: var(--text-3);
   cursor: pointer;
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 10px;
   text-transform: uppercase;
 }
 

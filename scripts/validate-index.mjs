@@ -39,7 +39,7 @@ function isPlainString(value) {
 }
 
 function isDate(value) {
-  return isPlainString(value) && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(`${value}T00:00:00Z`));
+  return isPlainString(value) && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
 }
 
 function isSpdxish(value) {
@@ -108,7 +108,7 @@ for (const [index, entry] of (data.entries || []).entries()) {
         continue;
       }
       if (!evidenceTypes.has(evidence.type)) fail(`${evidenceLabel}.type must be a known evidence type`);
-      if (!isPlainString(evidence.url) || !evidence.url.startsWith(`https://github.com/${entry.repo}`)) {
+      if (!isPlainString(evidence.url) || (evidence.url !== entry.url && !evidence.url.startsWith(`${entry.url}/`))) {
         fail(`${evidenceLabel}.url must be a clean GitHub URL under ${entry.repo}`);
       }
       if (evidence.type === "repository" && evidence.url === entry.url) hasRepositoryEvidence = true;
