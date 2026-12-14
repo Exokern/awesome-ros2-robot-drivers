@@ -44,20 +44,23 @@
     "review_status_counts": {
       "curated": 7
     },
-    "license_follow_up_count": 0,
-    "license_follow_up_repos": []
+    "license_follow_up_count": 1,
+    "license_follow_up_repos": [
+      "ros-perception/image_pipeline"
+    ]
   },
   {
     "id": "lidar",
     "name": "LiDAR",
-    "description": "2D and 3D LiDAR drivers and sensor wrappers.",
-    "entry_count": 9,
+    "description": "Optical range sensors, including 2D and 3D LiDAR and single-point rangefinders.",
+    "entry_count": 10,
     "source_status_counts": {
       "community": 3,
-      "official": 6
+      "official": 7
     },
     "review_status_counts": {
-      "curated": 9
+      "curated": 9,
+      "legacy": 1
     },
     "license_follow_up_count": 0,
     "license_follow_up_repos": []
@@ -81,12 +84,14 @@
     "id": "grippers-and-end-effectors",
     "name": "Grippers And End Effectors",
     "description": "Drivers for grippers, end effectors, and related actuator interfaces.",
-    "entry_count": 3,
+    "entry_count": 4,
     "source_status_counts": {
-      "community": 3
+      "community": 3,
+      "official": 1
     },
     "review_status_counts": {
-      "curated": 3
+      "curated": 3,
+      "legacy": 1
     },
     "license_follow_up_count": 0,
     "license_follow_up_repos": []
@@ -117,7 +122,9 @@
     "review_status_counts": {
       "curated": 4
     },
-    "license_follow_up_count": 0,
-    "license_follow_up_repos": []
+    "license_follow_up_count": 1,
+    "license_follow_up_repos": [
+      "ros-industrial/ros2_canopen"
+    ]
   }
 ]

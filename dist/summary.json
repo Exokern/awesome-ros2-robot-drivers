@@ -1,15 +1,15 @@
 {
   "schema_version": "0.3",
-  "reviewed_at": "2026-10-04",
-  "entry_count": 48,
+  "reviewed_at": "2026-12-14",
+  "entry_count": 50,
   "category_count": 8,
   "counts_by_category": {
     "industrial-manipulators": 10,
     "mobile-bases-and-robots": 8,
     "cameras-and-rgb-d": 7,
-    "lidar": 9,
+    "lidar": 10,
     "imu-and-positioning": 4,
-    "grippers-and-end-effectors": 3,
+    "grippers-and-end-effectors": 4,
     "actuators-and-motor-controllers": 3,
     "control-and-hardware-interfaces": 4
   },
@@ -25,37 +25,36 @@
   },
   "counts_by_source_status": {
     "community": 16,
-    "official": 32
+    "official": 34
   },
   "counts_by_review_status": {
-    "curated": 48
+    "curated": 48,
+    "legacy": 2
   },
   "counts_by_license": {
-    "Apache-2.0": 20,
-    "Apache-2.0 OR LGPL-3.0-only": 1,
+    "Apache-2.0": 21,
     "BSD-2-Clause": 1,
-    "BSD-3-Clause": 15,
-    "BSD-3-Clause OR Apache-2.0": 1,
-    "BSD-3-Clause OR BSL-1.0": 1,
-    "MIT": 6,
-    "MIT OR BSD-2-Clause": 1,
-    "NOASSERTION": 2
+    "BSD-3-Clause": 16,
+    "MIT": 8,
+    "NOASSERTION": 4
   },
   "license_follow_up_repos": [
     "AuboRobot/aubo_ros2_driver",
+    "ros-industrial/ros2_canopen",
+    "ros-perception/image_pipeline",
     "Yaskawa-Global/motoros2"
   ],
   "low_coverage_categories": [],
   "stale_entry_repos": [],
   "oldest_review_age_days_by_category": {
-    "industrial-manipulators": 124,
-    "mobile-bases-and-robots": 124,
-    "cameras-and-rgb-d": 124,
-    "lidar": 124,
-    "imu-and-positioning": 124,
-    "grippers-and-end-effectors": 124,
-    "actuators-and-motor-controllers": 124,
-    "control-and-hardware-interfaces": 124
+    "industrial-manipulators": 0,
+    "mobile-bases-and-robots": 0,
+    "cameras-and-rgb-d": 0,
+    "lidar": 0,
+    "imu-and-positioning": 0,
+    "grippers-and-end-effectors": 0,
+    "actuators-and-motor-controllers": 0,
+    "control-and-hardware-interfaces": 0
   },
   "quality_gates": {
     "passed": true,
@@ -78,10 +77,12 @@
         "id": "license-follow-up-budget",
         "name": "License follow-up budget",
         "threshold": "<= 5 NOASSERTION entries",
-        "actual": "2 NOASSERTION entries",
+        "actual": "4 NOASSERTION entries",
         "passed": true,
         "failures": [
           "AuboRobot/aubo_ros2_driver",
+          "ros-industrial/ros2_canopen",
+          "ros-perception/image_pipeline",
           "Yaskawa-Global/motoros2"
         ]
       },

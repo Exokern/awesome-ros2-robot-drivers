@@ -1,24 +1,24 @@
-schema_version: "0.1"
-id: "org.example.driver"
-name: "Example ROS 2 Driver"
-summary: "Short factual summary of the ROS 2 driver and its hardware target."
+# Example overlay for a ROS 2 driver. Replace the example identity and package
+# information before submitting a real manifest. Add source.url and source.commit
+# for the reviewed upstream repository. Omit a commit if none is known.
+schema_version: "0.2"
+id: "org.example.ros2-driver-review"
+name: "ROS 2 Driver Review Template"
+summary: "Illustrative metadata for reviewing a ROS 2 driver. No specific hardware or working installation is claimed."
 version: "0.1.0"
 
 source:
   type: "github"
-  url: "https://github.com/owner/repository"
-  commit: ""
+  url: "https://github.com/Exokern/awesome-ros2-robot-drivers/tree/main/templates"
 
 package:
-  type: "config_pack"
-  license: "unknown"
-  languages: []
+  type: "template"
+  license: "CC0-1.0"  # This template only. Check each upstream package separately.
   frameworks: ["ros2"]
 
 task:
   categories: ["config"]
   contact_rich: false
-  objects: []
 
 compatibility:
   robots: []
@@ -26,7 +26,18 @@ compatibility:
   sensors: []
   runtimes: ["ros2"]
 
-verification:
-  level: "unverified"
-  notes: "Curated list metadata only. Not tested or certified by EXOKERN."
+simulation_support:
+  supported: false
+  status: "not_tested"
+  notes: "This template does not provide a simulation environment."
+  evidence: []
 
+hardware_tested:
+  status: "not_tested"
+  notes: "This template describes no hardware test."
+  evidence: []
+
+metadata_review:
+  level: "unverified"
+  notes: "Template only. Review the actual driver and its limitations before making any claims."
+  evidence: []

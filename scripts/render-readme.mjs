@@ -44,7 +44,7 @@ function renderEntry(entry) {
     `- [${entry.name}](${entry.url}) - ${entry.description}`,
     `  - Hardware: ${formatList(entry.hardware)}.`,
     `  - Check: ${entry.notes}`,
-    `  - Metadata: ${formatStatus(entry.source_status)}; ${entry.license}; checked ${entry.last_checked}.`,
+    `  - Metadata: ${formatStatus(entry.source_status)} · ${formatStatus(entry.review_status)} · ${entry.license} · checked ${entry.last_checked}.`,
   ].join("\n");
 }
 
@@ -52,7 +52,7 @@ function renderQuickSearch() {
   return [
     "## Quick Search",
     "",
-    "Use the GitHub Pages directory linked above for browser search and filtering, or query the canonical index locally:",
+    "Try [UR5e](https://exokern.github.io/awesome-ros2-robot-drivers/?q=UR5e#directory), [FR3](https://exokern.github.io/awesome-ros2-robot-drivers/?q=FR3#directory) or [D455](https://exokern.github.io/awesome-ros2-robot-drivers/?q=D455#directory) in the directory. For local searches, use the following commands.",
     "",
     "```bash",
     "npm run find -- --q realsense",
@@ -69,9 +69,10 @@ function renderProjectHealth(data, entriesByCategory) {
 
   const signalRows = [
     ["Curated entries", String(reviewCounts.get("curated") || 0)],
+    ["Legacy entries", String(reviewCounts.get("legacy") || 0)],
     ["Hardware categories", String(data.categories.length)],
     ["Official upstream sources", String(sourceCounts.get("official") || 0)],
-    ["Community-maintained sources", String(sourceCounts.get("community") || 0)],
+    ["Community sources", String(sourceCounts.get("community") || 0)],
     ["License follow-ups", String(licenseFollowUps)],
     ["Review freshness gate", "180 days"],
   ];
@@ -126,12 +127,12 @@ export function renderReadme(data) {
 
 An evidence-backed directory of ROS 2 drivers for real robot hardware.
 
-Search ${data.entries.length} curated upstream repositories across ${data.categories.length} hardware categories before buying hardware or planning bringup. Every entry records the target hardware, upstream ownership, license evidence, review date, and the first deployment risk to verify.
+Search ${data.entries.length} indexed upstream repositories across ${data.categories.length} hardware categories before buying hardware or planning bringup. Every entry records the target hardware, upstream ownership, license evidence, review date, and the first deployment risk to verify.
 
 **[Search the directory](https://exokern.github.io/awesome-ros2-robot-drivers/)** · [Download JSON](dist/index.json) · [Download CSV](dist/entries.csv) · [Suggest a driver](#suggest-a-driver)
 
 ${markdownTable(["Scope", "Current index"], [
-    ["Curated repositories", String(data.entries.length)],
+    ["Indexed repositories", String(data.entries.length)],
     ["Hardware categories", String(data.categories.length)],
     ["Official upstream sources", String(data.entries.filter((entry) => entry.source_status === "official").length)],
     ["Latest index review", data.reviewed_at],
@@ -147,7 +148,9 @@ ${categoryLinks}
 
 ## How To Read Entries
 
-- Open the upstream repository before choosing hardware.
+- Prefer current upstream drivers for new projects. Legacy entries help maintain existing installations.
+- Open the cited upstream branch before choosing hardware. Search matches do not establish compatibility.
+- Read the license field as a repository or primary package signal. Individual components can have different terms.
 - Use \`Hardware\` to check whether the entry matches your device family.
 - Use \`Check\` as the first bringup risk to verify upstream.
 - Use \`Metadata\` for ownership signal, license signal, and review freshness.
@@ -199,6 +202,7 @@ npm run validate
 npm run smoke
 npm run lint:awesome
 npm run find -- --q lidar
+npm run audit:freshness
 npm run audit:github
 npm run audit:evidence
 npm run audit:github:artifacts
@@ -212,9 +216,9 @@ npm run site:check
 
 The source of truth is \`data/index.json\`. The README, curation report, and \`dist/\` exports are generated from that metadata.
 
-Weekly audits check upstream repository metadata and evidence links. Every entry needs repository evidence plus at least one supporting upstream link.
+The weekly audit checks current review age, repository metadata and evidence links. It flags empty source files and catkin-only manifests. Each link still needs a review of what it actually supports. Run \`npm run audit:freshness\` to check today's UTC date locally.
 
-Caveats are part of the product: they tell a user what still needs verification before hardware work.
+The generated report describes a dated snapshot. A successful link check never updates an entry’s review date.
 
 ## Quality Gates
 

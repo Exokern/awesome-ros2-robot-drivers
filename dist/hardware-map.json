@@ -138,6 +138,18 @@
     ]
   },
   {
+    "hardware": "ERDI rangefinder modules",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "ERDI ROS 2 Rangefinder",
+        "repo": "ErdiTech/erdi_lrf_driver",
+        "url": "https://github.com/ErdiTech/erdi_lrf_driver",
+        "category": "lidar"
+      }
+    ]
+  },
+  {
     "hardware": "FANUC robots",
     "entry_count": 1,
     "entries": [
@@ -158,6 +170,18 @@
         "repo": "fixposition/fixposition_driver",
         "url": "https://github.com/fixposition/fixposition_driver",
         "category": "imu-and-positioning"
+      }
+    ]
+  },
+  {
+    "hardware": "Franka Research 3 (FR3)",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "Franka ROS 2",
+        "repo": "frankarobotics/franka_ros2",
+        "url": "https://github.com/frankarobotics/franka_ros2",
+        "category": "industrial-manipulators"
       }
     ]
   },
@@ -258,18 +282,6 @@
     ]
   },
   {
-    "hardware": "Intel RealSense cameras",
-    "entry_count": 1,
-    "entries": [
-      {
-        "name": "RealSense ROS",
-        "repo": "realsenseai/realsense-ros",
-        "url": "https://github.com/realsenseai/realsense-ros",
-        "category": "cameras-and-rgb-d"
-      }
-    ]
-  },
-  {
     "hardware": "Kinova Gen3",
     "entry_count": 1,
     "entries": [
@@ -342,7 +354,7 @@
     ]
   },
   {
-    "hardware": "MicroStrain C-series sensors",
+    "hardware": "MicroStrain GQ7",
     "entry_count": 1,
     "entries": [
       {
@@ -354,7 +366,7 @@
     ]
   },
   {
-    "hardware": "MicroStrain G-series sensors",
+    "hardware": "MicroStrain inertial sensors",
     "entry_count": 1,
     "entries": [
       {
@@ -474,6 +486,42 @@
     ]
   },
   {
+    "hardware": "RealSense cameras",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "RealSense ROS",
+        "repo": "realsenseai/realsense-ros",
+        "url": "https://github.com/realsenseai/realsense-ros",
+        "category": "cameras-and-rgb-d"
+      }
+    ]
+  },
+  {
+    "hardware": "RealSense D435",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "RealSense ROS",
+        "repo": "realsenseai/realsense-ros",
+        "url": "https://github.com/realsenseai/realsense-ros",
+        "category": "cameras-and-rgb-d"
+      }
+    ]
+  },
+  {
+    "hardware": "RealSense D455",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "RealSense ROS",
+        "repo": "realsenseai/realsense-ros",
+        "url": "https://github.com/realsenseai/realsense-ros",
+        "category": "cameras-and-rgb-d"
+      }
+    ]
+  },
+  {
     "hardware": "RoboSense LiDAR sensors",
     "entry_count": 1,
     "entries": [
@@ -486,11 +534,35 @@
     ]
   },
   {
+    "hardware": "Robotiq 2F-140",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "Robotiq ROS 2 Grippers",
+        "repo": "robotiq/robotiq-ros",
+        "url": "https://github.com/robotiq/robotiq-ros",
+        "category": "grippers-and-end-effectors"
+      }
+    ]
+  },
+  {
+    "hardware": "Robotiq 2F-85",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "Robotiq ROS 2 Grippers",
+        "repo": "robotiq/robotiq-ros",
+        "url": "https://github.com/robotiq/robotiq-ros",
+        "category": "grippers-and-end-effectors"
+      }
+    ]
+  },
+  {
     "hardware": "Robotiq grippers",
     "entry_count": 1,
     "entries": [
       {
-        "name": "ROS 2 Robotiq Gripper",
+        "name": "PickNik Robotiq Gripper",
         "repo": "PickNikRobotics/ros2_robotiq_gripper",
         "url": "https://github.com/PickNikRobotics/ros2_robotiq_gripper",
         "category": "grippers-and-end-effectors"
@@ -499,12 +571,30 @@
   },
   {
     "hardware": "Robotiq Hand-E",
-    "entry_count": 1,
+    "entry_count": 2,
     "entries": [
       {
         "name": "Robotiq Hand-E Driver",
         "repo": "AGH-CEAI/robotiq_hande_driver",
         "url": "https://github.com/AGH-CEAI/robotiq_hande_driver",
+        "category": "grippers-and-end-effectors"
+      },
+      {
+        "name": "Robotiq ROS 2 Grippers",
+        "repo": "robotiq/robotiq-ros",
+        "url": "https://github.com/robotiq/robotiq-ros",
+        "category": "grippers-and-end-effectors"
+      }
+    ]
+  },
+  {
+    "hardware": "Robotiq Hand-E C10",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "Robotiq ROS 2 Grippers",
+        "repo": "robotiq/robotiq-ros",
+        "url": "https://github.com/robotiq/robotiq-ros",
         "category": "grippers-and-end-effectors"
       }
     ]
@@ -624,7 +714,7 @@
     ]
   },
   {
-    "hardware": "Techman robots",
+    "hardware": "Techman TM robots",
     "entry_count": 1,
     "entries": [
       {
@@ -685,6 +775,42 @@
   },
   {
     "hardware": "Universal Robots e-Series",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "Universal Robots ROS 2 Driver",
+        "repo": "UniversalRobots/Universal_Robots_ROS2_Driver",
+        "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
+    "hardware": "Universal Robots PolyScope X",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "Universal Robots ROS 2 Driver",
+        "repo": "UniversalRobots/Universal_Robots_ROS2_Driver",
+        "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
+    "hardware": "UR10e",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "Universal Robots ROS 2 Driver",
+        "repo": "UniversalRobots/Universal_Robots_ROS2_Driver",
+        "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
+    "hardware": "UR5e",
     "entry_count": 1,
     "entries": [
       {

@@ -29,7 +29,7 @@ For hardware selection, start with the category that matches the physical device
 - Robot arms: `industrial-manipulators`
 - Mobile platforms: `mobile-bases-and-robots`
 - Cameras and depth sensors: `cameras-and-rgb-d`
-- 2D and 3D LiDAR: `lidar`
+- 2D and 3D LiDAR and single-point optical range sensors: `lidar`
 - IMU, GNSS, and positioning sensors: `imu-and-positioning`
 - Grippers and end effectors: `grippers-and-end-effectors`
 - Actuators and motor controllers: `actuators-and-motor-controllers`
@@ -42,7 +42,7 @@ Then compare entries on five signals:
 | Ownership | Official vendor support is useful, but strong community integrations can be better maintained for ROS workflows. |
 | ROS 2 clarity | Look for explicit distro, branch, release, and package manifest evidence. |
 | Hardware match | Confirm the exact model, controller generation, sensor family, firmware, and transport. |
-| License | Prefer visible SPDX or package-level license evidence. Treat `NOASSERTION` as follow-up work. |
+| License | Check the package and branch you plan to use. A repository license can differ from individual package declarations. Treat `NOASSERTION` as follow-up work. |
 | Caveat | The caveat is the first thing to verify before buying hardware or planning bringup. |
 
 ## Understand Status Fields
@@ -56,7 +56,7 @@ Then compare entries on five signals:
 
 `review_status` describes this index's review state:
 
-- `curated`: manually reviewed against the current curation rules.
+- `curated`: reviewed against the current curation rules.
 - `candidate`: plausible, but not fully reviewed.
 - `needs-review`: useful, but metadata or upstream state needs attention.
 - `legacy`: retained for historical or still-useful reasons despite low activity.

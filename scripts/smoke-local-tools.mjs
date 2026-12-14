@@ -49,7 +49,7 @@ assert(searchIndex.every((entry) => typeof entry.search_text === "string" && ent
 assert(hardwareMap.some((item) => item.hardware === "Universal Robots CB3" && item.entries.some((entry) => entry.repo === "UniversalRobots/Universal_Robots_ROS2_Driver")), "hardware-map must include Universal Robots CB3 lookup");
 
 const realsense = runQuery(["--q", "realsense"]);
-assert(realsense.includes("Found 1 matching entries."), "realsense query should return exactly one entry");
+assert(realsense.includes("Found 1 matching entry."), "realsense query should return exactly one entry");
 assert(realsense.includes("RealSense ROS"), "realsense query should include RealSense ROS");
 
 const lidarCount = data.entries.filter((entry) => entry.category === "lidar").length;
@@ -63,6 +63,20 @@ const jsonOutput = runQuery(["--q", "ros2_control", "--json"]);
 const jsonResults = JSON.parse(jsonOutput);
 assert(Array.isArray(jsonResults), "json query should return an array");
 assert(jsonResults.some((entry) => entry.repo === "ros-controls/ros2_control"), "json query should include ros2_control");
+
+for (const [model, expected] of [
+  ["UR5e", "UniversalRobots/Universal_Robots_ROS2_Driver"],
+  ["UR10e", "UniversalRobots/Universal_Robots_ROS2_Driver"],
+  ["FR3", "frankarobotics/franka_ros2"],
+  ["D435", "realsenseai/realsense-ros"],
+  ["D455", "realsenseai/realsense-ros"],
+  ["Robotiq", "robotiq/robotiq-ros"],
+  ["2F-85", "robotiq/robotiq-ros"],
+]) {
+  const result = JSON.parse(runQuery(["--q", model, "--json"]));
+  assert(result[0]?.repo === expected, model + " should surface " + expected);
+  assert(searchIndex.some((entry) => entry.repo === expected && entry.search_text.includes(model.toLowerCase())), model + " missing from search export");
+}
 
 const noResults = runQuery(["--q", "definitely-not-a-real-driver-name"]);
 assert(noResults.trim() === "Found 0 matching entries.", "empty query result should be explicit");

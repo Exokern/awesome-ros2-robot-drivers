@@ -34,6 +34,8 @@
     "templates/"
   ],
   "scripts": {
+    "audit:freshness": "node scripts/audit-freshness.mjs",
+    "test": "node --test scripts/*.test.mjs",
     "audit:evidence": "node scripts/audit-evidence-links.mjs",
     "audit:evidence:artifacts": "node scripts/audit-evidence-links.mjs --output-dir audit-results",
     "audit:github": "node scripts/audit-github-metadata.mjs",
@@ -47,7 +49,7 @@
     "report": "node scripts/render-curation-report.mjs",
     "smoke": "node scripts/smoke-local-tools.mjs",
     "validate": "node scripts/validate-index.mjs",
-    "check": "npm run validate && npm run smoke && npm run lint:awesome && npm run site:check"
+    "check": "npm run validate && npm test && npm run audit:freshness && npm run smoke && npm run lint:awesome && npm run site:check"
   },
   "keywords": [
     "awesome",

@@ -4,14 +4,16 @@ Generated from [data/index.json](../data/index.json). Use this report to see cov
 
 It is not an endorsement, compatibility claim, or hardware test report.
 
-- Last reviewed: 2026-10-04
-- Entries: 48
+- Last reviewed: 2026-12-14
+- Entries: 50
 - Categories: 8
 
-## Snapshot
+## Snapshot as of 2026-12-14
+
+Run `npm run audit:freshness` for the current review age. This report uses the stored index date.
 
 - Entries with visible SPDX-like license signal: 46
-- Entries needing license follow-up: 2
+- Entries needing license follow-up: 4
 - Entries older than 180 days since last check: 0
 - Categories below 3 curated entries: 0
 
@@ -20,7 +22,7 @@ It is not an endorsement, compatibility claim, or hardware test report.
 | Gate                              | Threshold                                                        | Current                             | Status |
 | --------------------------------- | ---------------------------------------------------------------- | ----------------------------------- | ------ |
 | Minimum curated category coverage | >= 3 curated entries per category                                | 0 categories below threshold        | pass   |
-| License follow-up budget          | <= 5 NOASSERTION entries                                         | 2 NOASSERTION entries               | pass   |
+| License follow-up budget          | <= 5 NOASSERTION entries                                         | 4 NOASSERTION entries               | pass   |
 | Review freshness                  | <= 180 days since last check                                     | 0 stale entries                     | pass   |
 | Evidence completeness             | >= 2 evidence links per entry, including repository plus support | 0 entries missing required evidence | pass   |
 
@@ -30,57 +32,56 @@ It is not an endorsement, compatibility claim, or hardware test report.
 | ------------------------------- | ------- | ------- | -------- | --------- | ----------------- |
 | Industrial Manipulators         | 10      | 10      | 9        | 1         | 2                 |
 | Mobile Bases And Robots         | 8       | 8       | 7        | 1         | 0                 |
-| Cameras And RGB-D               | 7       | 7       | 5        | 2         | 0                 |
-| LiDAR                           | 9       | 9       | 6        | 3         | 0                 |
+| Cameras And RGB-D               | 7       | 7       | 5        | 2         | 1                 |
+| LiDAR                           | 10      | 9       | 7        | 3         | 0                 |
 | IMU And Positioning             | 4       | 4       | 3        | 1         | 0                 |
-| Grippers And End Effectors      | 3       | 3       | 0        | 3         | 0                 |
+| Grippers And End Effectors      | 4       | 3       | 1        | 3         | 0                 |
 | Actuators And Motor Controllers | 3       | 3       | 2        | 1         | 0                 |
-| Control And Hardware Interfaces | 4       | 4       | 0        | 4         | 0                 |
+| Control And Hardware Interfaces | 4       | 4       | 0        | 4         | 1                 |
 
 ## Source Mix
 
 | Status    | Entries  |
 | --------- | -------- |
-| community | 16 (33%) |
-| official  | 32 (67%) |
+| community | 16 (32%) |
+| official  | 34 (68%) |
 
 ## Review Mix
 
-| Status  | Entries   |
-| ------- | --------- |
-| curated | 48 (100%) |
+| Status  | Entries  |
+| ------- | -------- |
+| curated | 48 (96%) |
+| legacy  | 2 (4%)   |
 
 ## License Mix
 
-| License                     | Entries  |
-| --------------------------- | -------- |
-| Apache-2.0                  | 20 (42%) |
-| Apache-2.0 OR LGPL-3.0-only | 1 (2%)   |
-| BSD-2-Clause                | 1 (2%)   |
-| BSD-3-Clause                | 15 (31%) |
-| BSD-3-Clause OR Apache-2.0  | 1 (2%)   |
-| BSD-3-Clause OR BSL-1.0     | 1 (2%)   |
-| MIT                         | 6 (13%)  |
-| MIT OR BSD-2-Clause         | 1 (2%)   |
-| NOASSERTION                 | 2 (4%)   |
+| License      | Entries  |
+| ------------ | -------- |
+| Apache-2.0   | 21 (42%) |
+| BSD-2-Clause | 1 (2%)   |
+| BSD-3-Clause | 16 (32%) |
+| MIT          | 8 (16%)  |
+| NOASSERTION  | 4 (8%)   |
 
 ## Review Age By Category
 
 | Category                        | Oldest Last-Checked Age |
 | ------------------------------- | ----------------------- |
-| Industrial Manipulators         | 124 days                |
-| Mobile Bases And Robots         | 124 days                |
-| Cameras And RGB-D               | 124 days                |
-| LiDAR                           | 124 days                |
-| IMU And Positioning             | 124 days                |
-| Grippers And End Effectors      | 124 days                |
-| Actuators And Motor Controllers | 124 days                |
-| Control And Hardware Interfaces | 124 days                |
+| Industrial Manipulators         | 0 days                  |
+| Mobile Bases And Robots         | 0 days                  |
+| Cameras And RGB-D               | 0 days                  |
+| LiDAR                           | 0 days                  |
+| IMU And Positioning             | 0 days                  |
+| Grippers And End Effectors      | 0 days                  |
+| Actuators And Motor Controllers | 0 days                  |
+| Control And Hardware Interfaces | 0 days                  |
 
 ## License Follow-Up Queue
 
-- [MotoROS2](https://github.com/Yaskawa-Global/motoros2) - industrial-manipulators; GitHub API did not expose an SPDX license and no package.xml files were found in the default branch; confirm license, controller generation, and MotoPlus requirements upstream.
-- [AUBO ROS 2 Driver](https://github.com/AuboRobot/aubo_ros2_driver) - industrial-manipulators; Most package manifests indicate BSD/BSD-3-Clause, but one manifest still reports TODO; confirm complete licensing, controller versions, models, and distro branches upstream.
+- [MotoROS2](https://github.com/Yaskawa-Global/motoros2) - industrial-manipulators; Check controller generation and MotoPlus requirements. The README identifies Apache-2.0 for MotoROS2 itself. The LICENSES directory covers additional components and documentation.
+- [AUBO ROS 2 Driver](https://github.com/AuboRobot/aubo_ros2_driver) - industrial-manipulators; Check the model submodule and controller profile. The three cited driver and message packages declare BSD-3-Clause, while ros_joints_plan has a license placeholder.
+- [Image Pipeline](https://github.com/ros-perception/image_pipeline) - cameras-and-rgb-d; These packages process camera data. Check image encodings and calibration inputs. Licensing varies by component, including BSD and Apache-2.0 for tracetools_image_pipeline.
+- [ROS 2 CANopen](https://github.com/ros-industrial/ros2_canopen) - control-and-hardware-interfaces; ROS-Industrial describes the stack as still under development and unsuitable for production. Check the selected packages. The core uses Apache-2.0 and canopen_402_driver declares LGPL-v3.
 
 ## Low-Coverage Categories
 

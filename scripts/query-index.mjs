@@ -128,7 +128,7 @@ function resultShape(entry) {
 }
 
 function formatMarkdown(results, options) {
-  const lines = [`Found ${options.total} matching entries`];
+  const lines = [`Found ${options.total} matching ${options.total === 1 ? "entry" : "entries"}`];
   if (options.total > results.length) lines[0] += ` (showing ${results.length})`;
   lines[0] += ".";
   lines.push("");
@@ -155,7 +155,13 @@ try {
   const matches = data.entries
     .map((entry) => ({ entry, score: terms.length ? scoreEntry(entry, terms) : 0 }))
     .filter(({ entry, score }) => score >= 0 && matchesFilters(entry, options))
-    .sort((a, b) => b.score - a.score || a.entry.category.localeCompare(b.entry.category) || a.entry.name.localeCompare(b.entry.name));
+    .sort((a, b) => (
+      Number(a.entry.review_status === "legacy") - Number(b.entry.review_status === "legacy")
+      || b.score - a.score
+      || (terms.length && Number(b.entry.source_status === "official") - Number(a.entry.source_status === "official"))
+      || a.entry.category.localeCompare(b.entry.category)
+      || a.entry.name.localeCompare(b.entry.name)
+    ));
 
   const results = matches
     .slice(0, options.limit)

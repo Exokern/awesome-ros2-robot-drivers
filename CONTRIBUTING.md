@@ -79,7 +79,7 @@ Use [docs/curation-policy.md](docs/curation-policy.md) for category placement, s
 Use `review_status` carefully:
 
 - `candidate` - plausible entry, but not yet fully reviewed.
-- `curated` - manually reviewed against the entry requirements.
+- `curated` - reviewed against the entry requirements.
 - `legacy` - retained for historical or still-useful reasons despite low activity.
 - `needs-review` - known useful, but current metadata or upstream state needs attention.
 
@@ -94,9 +94,11 @@ Use `source_status` to describe upstream ownership:
 
 Use upstream README files, package manifests, releases, official documentation, license files, and repository metadata as evidence. The first evidence item should be the repository URL, followed by the most relevant upstream README, license, documentation, release, or `package.xml` links.
 
+Run `npm run audit:freshness` to compare entry dates to today in UTC. A passing network audit does not refresh these dates. Review the hardware, package metadata, branch, maintenance status, license evidence and caveats before changing `last_checked`.
+
 Run `GITHUB_TOKEN="$(gh auth token)" npm run audit:evidence` after adding or changing evidence links. The audit verifies every structured evidence URL through GitHub and fails on missing files, stale branches, or unreachable repositories.
 
-For `license`, prefer the SPDX value exposed by GitHub when it exists. If GitHub reports `NOASSERTION`, inspect upstream `LICENSE`, `COPYING`, and `package.xml` files. Use a compound expression such as `BSD-3-Clause OR Apache-2.0` when package-level evidence is mixed.
+For `license`, prefer the SPDX value exposed by GitHub when it exists. If GitHub reports `NOASSERTION`, inspect upstream `LICENSE`, `COPYING`, and `package.xml` files. Record the repository license or the clearly identified primary package license. Describe other component terms in the entry notes and cite the relevant files. SPDX `OR` means the user can choose a license for the same material. Different packages carrying different licenses do not establish that choice. Use `NOASSERTION` when a single signal would mislead or evidence is incomplete.
 
 Good notes are specific:
 
@@ -116,7 +118,7 @@ Weak notes should be rewritten:
 
 - Every category needs at least 3 curated entries.
 - The index may have at most 5 `NOASSERTION` license follow-ups.
-- Every entry must have been checked within 180 days of `reviewed_at`.
+- Every entry must be within 180 days both at the stored snapshot and on the current UTC date.
 - Every entry needs repository evidence plus at least one supporting upstream link.
 - Local search/package smoke tests must pass.
 - The README must stay Awesome-list compliant.
@@ -130,3 +132,5 @@ For detailed compatibility metadata, use the EXOKERN Robot Skill Spec:
 https://github.com/Exokern/robot-skill-spec
 
 This list may link to upstream `robot_skill.yaml` files or curated overlays, but it does not redefine that schema.
+
+The Validate workflow checks the driver overlay template with a pinned commit of the public Robot Skill Spec validator. When the draft changes, review the new schema, update the pin in `.github/workflows/validate.yml` and validate the template with that revision. With a built spec checkout next to this repository, run `node ../robot-skill-spec/dist/cli.js validate templates/robot_skill.yaml`.
