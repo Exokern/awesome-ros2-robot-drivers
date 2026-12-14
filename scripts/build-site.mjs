@@ -14,6 +14,7 @@ cpSync(source, output, { recursive: true });
 const html = readFileSync(join(source, "index.html"), "utf8");
 writeFileSync(join(output, "index.html"), html.replace("{{reviewWindowDays}}", String(QUALITY_GATE_THRESHOLDS.maximumLastCheckedAgeDays)));
 writeFileSync(join(output, "data", "index.json"), `${JSON.stringify(data, null, 2)}\n`);
+cpSync(join(root, "dist/entries.csv"), join(output, "data/entries.csv"));
 writeFileSync(join(output, ".nojekyll"), "");
 
 console.log(`Built GitHub Pages directory with ${data.entries.length} entries in _site/`);

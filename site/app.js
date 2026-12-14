@@ -1,3 +1,67 @@
+const themeButtons = document.querySelectorAll("[data-theme-option]");
+const scheme = matchMedia("(prefers-color-scheme: dark)");
+
+function applyTheme(choice) {
+  const dark = choice === "system" ? scheme.matches : choice === "dark";
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  document.documentElement.dataset.themePreference = choice;
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#171717" : "#ffffff";
+  for (const button of themeButtons) {
+    button.setAttribute("aria-pressed", String(button.dataset.themeOption === choice));
+  }
+}
+
+for (const button of themeButtons) {
+  button.addEventListener("click", () => {
+    const choice = button.dataset.themeOption;
+    applyTheme(choice);
+    try {
+      localStorage.setItem("exokern-theme", choice);
+    } catch {
+      // The selection still works for this page.
+    }
+  });
+}
+scheme.addEventListener("change", () => {
+  if (document.documentElement.dataset.themePreference === "system") applyTheme("system");
+});
+applyTheme(document.documentElement.dataset.themePreference || "system");
+
+const menu = document.querySelector(".menu-toggle");
+const projects = document.querySelector("#projects");
+function setMenu(open) {
+  projects.classList.toggle("is-open", open);
+  menu.setAttribute("aria-expanded", String(open));
+}
+menu.addEventListener("click", () => {
+  setMenu(!projects.classList.contains("is-open"));
+  if (projects.classList.contains("is-open")) projects.querySelector("a").focus();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && projects.classList.contains("is-open")) {
+    setMenu(false);
+    menu.focus();
+  }
+});
+for (const type of ["click", "focusin"]) {
+  document.addEventListener(type, (event) => {
+    if (!menu.contains(event.target) && !projects.contains(event.target)) setMenu(false);
+  });
+}
+matchMedia("(min-width: 48rem)").addEventListener("change", () => setMenu(false));
+
+function icon(id) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("class", `icon ${id}`);
+  svg.setAttribute("aria-hidden", "true");
+  const use = document.createElementNS(ns, "use");
+  use.setAttribute("href", `#${id}`);
+  svg.append(use);
+  return svg;
+}
+
+
 const elements = {
   search: document.querySelector("#search"),
   category: document.querySelector("#category-filter"),
@@ -7,30 +71,13 @@ const elements = {
   results: document.querySelector("#results"),
   count: document.querySelector("#result-count"),
   clear: document.querySelector("#clear-filters"),
-  entryStat: document.querySelector("#entry-stat"),
-  categoryStat: document.querySelector("#category-stat"),
-  officialStat: document.querySelector("#official-stat"),
-  reviewStat: document.querySelector("#review-stat"),
+  more: document.querySelector("#more"),
+  filters: document.querySelector("#filters"),
+  toggle: document.querySelector("#toggle-filters"),
 };
 
 let indexData;
 let categoryNames = new Map();
-
-function resolvedTheme(preference) {
-  return preference === "system"
-    ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
-    : preference;
-}
-
-function applyTheme(preference) {
-  const theme = resolvedTheme(preference);
-  document.documentElement.dataset.theme = theme;
-  document.documentElement.dataset.themePreference = preference;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#171713" : "#f7f7f4");
-  document.querySelectorAll("[data-theme-option]").forEach((button) => {
-    button.setAttribute("aria-pressed", String(button.dataset.themeOption === preference));
-  });
-}
 
 function normalize(value) {
   return String(value ?? "")
@@ -49,12 +96,19 @@ function createOption(value, label) {
 }
 
 function populateFilters(data) {
-  categoryNames = new Map(data.categories.map((category) => [category.id, category.name]));
+  categoryNames = new Map(data.categories.map((category) => [category.id, category.name.replaceAll(" And ", " and ")]));
   for (const category of data.categories) {
-    elements.category.append(createOption(category.id, category.name));
+    elements.category.append(createOption(category.id, categoryNames.get(category.id)));
+  }
+  for (const [control, field] of [[elements.source, "source_status"], [elements.review, "review_status"]]) {
+    const statuses = [...new Set(data.entries.map((entry) => entry[field]))].sort();
+    for (const status of statuses) {
+      const label = status.charAt(0).toUpperCase() + status.slice(1).replaceAll("-", " ");
+      control.append(createOption(status, label));
+    }
   }
   const licenses = [...new Set(data.entries.map((entry) => entry.license))].sort();
-  for (const license of licenses) elements.license.append(createOption(license, license));
+  for (const license of licenses) elements.license.append(createOption(license, license === "NOASSERTION" ? "License unclear" : license));
 }
 
 function getUrlState() {
@@ -93,7 +147,9 @@ function updateUrl(state) {
   if (state.source) params.set("source", state.source);
   if (state.review) params.set("review", state.review);
   if (state.license) params.set("license", state.license);
-  window.history.replaceState(null, "", `${window.location.pathname}${params.size ? `?${params}` : ""}${window.location.hash}`);
+  const url = new URL(location.href);
+  url.search = params.toString();
+  if (url.href !== location.href) history.replaceState(null, "", url);
 }
 
 function entryText(entry) {
@@ -129,6 +185,8 @@ function score(entry, terms) {
 
 function findEntries(state) {
   const terms = normalize(state.query).split(" ").filter(Boolean);
+  // Show one entry from each category first when browsing the full index.
+  const all = !terms.length && !state.category;
   return indexData.entries
     .map((entry) => ({ entry, score: score(entry, terms) }))
     .filter(({ entry, score: entryScore }) => (
@@ -142,6 +200,7 @@ function findEntries(state) {
       Number(left.entry.review_status === "legacy") - Number(right.entry.review_status === "legacy")
       || right.score - left.score
       || (terms.length && Number(right.entry.source_status === "official") - Number(left.entry.source_status === "official"))
+      || (all && browseOrder.get(left.entry) - browseOrder.get(right.entry))
       || categoryNames.get(left.entry.category).localeCompare(categoryNames.get(right.entry.category))
       || left.entry.name.localeCompare(right.entry.name)
     ))
@@ -161,7 +220,7 @@ function externalLink(label, href, className = "") {
   link.href = href;
   link.target = "_blank";
   link.rel = "noreferrer";
-  link.textContent = label;
+  link.append(label, icon("external"));
   return link;
 }
 
@@ -181,112 +240,128 @@ const skillExamples = new Map([
   ["realsenseai/realsense-ros", "realsense-ros2-camera"],
 ]);
 
+const browseOrder = new Map();
+function orderCategories() {
+  const positions = new Map(indexData.categories.map(({ id }, position) => [id, position]));
+  const total = positions.size;
+  for (const entry of indexData.entries) {
+    const category = entry.category;
+    browseOrder.set(entry, positions.get(category));
+    positions.set(category, positions.get(category) + total);
+  }
+}
+
+function plus() {
+  const mark = textNode("span", "plus", "");
+  mark.setAttribute("aria-hidden", "true");
+  return mark;
+}
+
 function createSources(entry) {
   const sources = document.createElement("details");
   sources.className = "result-sources";
   const items = entry.evidence.filter((item) => item.type !== "repository");
-  sources.append(textNode("summary", "", `Sources (${items.length})`));
+  const summary = textNode("summary", "", `Sources (${items.length})`);
+  summary.append(plus());
   const list = document.createElement("ul");
   for (const item of items) {
     const row = document.createElement("li");
     const path = new URL(item.url).pathname.split("/blob/")[1]?.replace(/^([a-f0-9]{8})[a-f0-9]{32}\//, "$1/");
-    row.append(externalLink(`${item.type} · ${path || item.url} ↗`, item.url));
+    row.append(externalLink(`${item.type} · ${path || item.url}`, item.url));
     list.append(row);
   }
-  sources.append(list);
+  sources.append(summary, list);
   return sources;
 }
 
-function createMetadata(entry) {
-  const list = document.createElement("dl");
-  const pairs = [
-    ["License", entry.license],
-    ["Review", isOverdue(entry) ? "review due" : entry.review_status.replaceAll("-", " ")],
+function createResult(entry) {
+  const row = document.createElement("details");
+  row.className = "result-row";
+  const summary = document.createElement("summary");
+  const owner = entry.source_status.charAt(0).toUpperCase() + entry.source_status.slice(1);
+  const warnings = [];
+  if (entry.review_status !== "curated") warnings.push(entry.review_status.replaceAll("-", " "));
+  if (isOverdue(entry)) warnings.push("review due");
+  summary.append(
+    textNode("span", "result-name", entry.name),
+    textNode("span", "result-type", categoryNames.get(entry.category)),
+    textNode("span", warnings.length ? "result-owner warning" : "result-owner", [owner, ...warnings].join(" · ")),
+    plus(),
+  );
+
+  const body = textNode("div", "result-body", "");
+  const notes = document.createElement("div");
+  notes.append(
+    textNode("p", "", entry.description),
+    textNode("h3", "", "Verify first"),
+    textNode("p", "", entry.notes),
+  );
+
+  const details = document.createElement("div");
+  const facts = textNode("dl", "facts", "");
+  for (const [label, value] of [
+    ["Hardware", entry.hardware.join(", ")],
+    ["Source", owner],
+    ["License", entry.license === "NOASSERTION" ? "Unclear · check individual packages" : entry.license],
+    ["Review", entry.review_status.charAt(0).toUpperCase() + entry.review_status.slice(1).replaceAll("-", " ")],
     ["Checked", entry.last_checked],
-  ];
-  for (const [term, value] of pairs) {
-    const row = document.createElement("div");
-    row.append(textNode("dt", "", term), textNode("dd", "", value));
-    list.append(row);
+  ]) {
+    const pair = document.createElement("div");
+    pair.append(textNode("dt", "", label), textNode("dd", "", value));
+    facts.append(pair);
   }
-  return list;
-}
+  details.append(facts, createSources(entry));
 
-function createResult(entry, index) {
-  const article = document.createElement("article");
-  article.className = "result-row";
-  article.style.setProperty("--order", String(index));
-  article.append(textNode("div", "result-index", String(index + 1).padStart(2, "0")));
-
-  const body = document.createElement("div");
-  const kicker = document.createElement("div");
-  kicker.className = "result-kicker";
-  kicker.append(textNode("span", "", categoryNames.get(entry.category)));
-  kicker.append(textNode("span", `source-badge ${entry.source_status}`, entry.source_status.replaceAll("-", " ")));
-
-  if (entry.review_status === "legacy") kicker.append(textNode("span", "source-badge legacy", "legacy"));
-  const heading = document.createElement("h3");
-  heading.append(externalLink(entry.name, entry.url));
-  body.append(kicker, heading, textNode("p", "result-description", entry.description));
-
-  const hardware = document.createElement("ul");
-  hardware.className = "hardware-list";
-  hardware.setAttribute("aria-label", "Hardware targets");
-  for (const target of entry.hardware) hardware.append(textNode("li", "", target));
-  body.append(hardware);
-  const links = document.createElement("div");
-  links.className = "result-links";
-  links.append(createSources(entry));
+  const links = textNode("div", "links", "");
   const replacement = replacements.get(entry.repo);
-  if (replacement) links.append(externalLink("Maintained alternative ↗", replacement));
+  if (replacement) links.append(externalLink("Maintained alternative", replacement, "button"));
+  links.append(externalLink("Open repository", entry.url, replacement ? "" : "button"));
   const example = skillExamples.get(entry.repo);
   if (example) {
-    links.append(externalLink("Review skill manifest ↗",
+    links.append(externalLink("Review skill manifest",
       `https://exokern.github.io/robot-skill-spec/?example=${example}#manifest-explorer`));
   }
-  body.append(links);
-  article.append(body);
-
-  const side = document.createElement("div");
-  side.className = "result-side";
-  side.append(createMetadata(entry));
-  const repoLink = externalLink("Open repository", entry.url, "repo-link");
-  repoLink.append(textNode("span", "", "↗"));
-  side.append(repoLink);
-  article.append(side);
-
-  const caveat = document.createElement("div");
-  caveat.className = "caveat";
-  caveat.append(textNode("strong", "", "Verify first"), textNode("span", "", entry.notes));
-  article.append(caveat);
-  return article;
+  body.append(notes, details, links);
+  row.append(summary, body);
+  return row;
 }
 
-function renderEmpty() {
-  const empty = document.createElement("div");
-  empty.className = "empty-state";
-  empty.append(
-    textNode("h3", "", "No driver matches this search."),
-    textNode("p", "", "Try a hardware family, vendor name, or fewer filters."),
-  );
-  elements.results.replaceChildren(empty);
+function toggleFilters(open) {
+  elements.filters.hidden = !open;
+  elements.toggle.setAttribute("aria-expanded", String(open));
+}
+
+let matches = [];
+function showNext(focusFirst = false) {
+  const offset = elements.results.childElementCount;
+  const batch = matches.slice(offset, offset + 8).map(createResult);
+  elements.results.append(...batch);
+  elements.more.hidden = elements.results.childElementCount >= matches.length;
+  if (focusFirst) batch[0]?.querySelector("summary").focus({ preventScroll: true });
 }
 
 function render() {
   const state = getControlState();
-  const entries = findEntries(state);
-  elements.count.textContent = String(entries.length);
-  document.querySelector("#result-label").textContent = entries.length === 1 ? "matching driver" : "matching drivers";
+  matches = findEntries(state);
+  elements.count.textContent = String(matches.length);
   elements.results.setAttribute("aria-busy", "false");
+  document.querySelector("#result-label").textContent = matches.length === 1 ? "repository" : "repositories";
+  const active = [state.source, state.review, state.license].filter(Boolean).length;
+  document.querySelector("#filter-count").textContent = active ? `(${active})` : "";
+  elements.clear.hidden = !(active || state.query || state.category);
+  elements.results.replaceChildren();
+  if (!matches.length) {
+    elements.more.hidden = true;
+    elements.results.append(textNode("p", "empty", "No matches. Try another model or clear the filters."));
+  } else {
+    showNext();
+  }
   updateUrl(state);
-  if (!entries.length) return renderEmpty();
-  const fragment = document.createDocumentFragment();
-  entries.forEach((entry, index) => fragment.append(createResult(entry, index)));
-  elements.results.replaceChildren(fragment);
 }
 
 function reset() {
   setControls({ query: "", category: "", source: "", review: "", license: "" });
+  toggleFilters(false);
   render();
   elements.search.focus();
 }
@@ -297,28 +372,22 @@ function bindEvents() {
     select.addEventListener("change", render);
   }
   elements.clear.addEventListener("click", reset);
+  elements.more.addEventListener("click", () => showNext(true));
+  elements.toggle.addEventListener("click", () => toggleFilters(elements.filters.hidden));
   document.addEventListener("keydown", (event) => {
     const typing = ["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement?.tagName);
-    if (event.key === "/" && !typing) {
+    if (event.key === "/" && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
       event.preventDefault();
       elements.search.focus();
     }
     if (event.key === "Escape" && document.activeElement === elements.search) {
       elements.search.value = "";
       render();
+    } else if (event.key === "Escape" && !elements.filters.hidden) {
+      toggleFilters(false);
+      elements.toggle.focus();
     }
   });
-}
-
-function setStats(data) {
-  elements.entryStat.textContent = String(data.entries.length);
-  elements.categoryStat.textContent = String(data.categories.length);
-  elements.officialStat.textContent = String(data.entries.filter((entry) => entry.source_status === "official").length);
-  elements.reviewStat.textContent = data.reviewed_at;
-  const overdue = data.entries.filter(isOverdue).length;
-  const alert = document.querySelector("#review-alert");
-  alert.hidden = overdue === 0;
-  alert.textContent = `${overdue} of ${data.entries.length} entries were last checked more than ${reviewWindowDays} days ago. Confirm current support upstream.`;
 }
 
 async function start() {
@@ -327,36 +396,25 @@ async function start() {
     if (!response.ok) throw new Error(`Index request failed with HTTP ${response.status}`);
     indexData = await response.json();
     populateFilters(indexData);
-    setStats(indexData);
-    setControls(getUrlState());
+    orderCategories();
+    const overdue = indexData.entries.filter(isOverdue).length;
+    const alert = document.querySelector("#review-alert");
+    alert.hidden = overdue === 0;
+    alert.textContent = `${overdue} of ${indexData.entries.length} entries were last checked more than ${reviewWindowDays} days ago. Confirm current support upstream.`;
+    for (const control of document.querySelectorAll("#directory [disabled]")) control.disabled = false;
+    const state = getUrlState();
+    setControls(state);
+    toggleFilters(Boolean(elements.source.value || elements.review.value || elements.license.value));
     bindEvents();
     render();
   } catch (error) {
     console.error(error);
-    const failure = document.createElement("div");
-    failure.className = "load-error";
-    failure.append(
-      textNode("h3", "", "The driver index could not be loaded."),
-      textNode("p", "", "Use the GitHub README while the directory data is unavailable."),
-    );
-    elements.results.replaceChildren(failure);
+    const fallback = textNode("div", "empty", "");
+    fallback.append(externalLink("Browse all drivers on GitHub", "https://github.com/Exokern/awesome-ros2-robot-drivers#readme"));
+    elements.results.replaceChildren(fallback);
     elements.results.setAttribute("aria-busy", "false");
+    document.querySelector("#result-label").textContent = "Directory unavailable";
   }
 }
 
-document.querySelectorAll("[data-theme-option]").forEach((button) => {
-  button.addEventListener("click", () => {
-    const preference = button.dataset.themeOption;
-    try {
-      window.localStorage.setItem("exokern-theme", preference);
-    } catch {
-      // Keep the selection in this document when the browser blocks persistence.
-    }
-    applyTheme(preference);
-  });
-});
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
-  if (document.documentElement.dataset.themePreference === "system") applyTheme("system");
-});
-applyTheme(document.documentElement.dataset.themePreference || "system");
 start();
