@@ -36,7 +36,9 @@ Useful suggestions include:
 
 ## Open A Pull Request
 
-If you are ready to update the list, edit the canonical metadata:
+Use Node.js 22 and run `npm ci` from the repository root. The local checks work in both a clone and an extracted GitHub archive. The README linter reads the local file and checks the canonical repository listed in `package.json`.
+
+Edit the canonical metadata:
 
 - `data/index.json`
 

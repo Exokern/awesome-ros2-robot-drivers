@@ -45,7 +45,7 @@
     "generate": "node scripts/generate.mjs",
     "site:build": "node scripts/build-site.mjs",
     "site:check": "node scripts/check-site.mjs",
-    "lint:awesome": "awesome-lint",
+    "lint:awesome": "node scripts/lint-readme.mjs",
     "report": "node scripts/render-curation-report.mjs",
     "smoke": "node scripts/smoke-local-tools.mjs",
     "validate": "node scripts/validate-index.mjs",
