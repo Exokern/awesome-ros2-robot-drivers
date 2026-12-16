@@ -1,6 +1,6 @@
 {
   "schema_version": "0.3",
-  "reviewed_at": "2026-12-14",
+  "reviewed_at": "2026-12-16",
   "entry_count": 50,
   "category_count": 8,
   "counts_by_category": {
@@ -21,40 +21,40 @@
     "imu-and-positioning": 4,
     "grippers-and-end-effectors": 3,
     "actuators-and-motor-controllers": 3,
-    "control-and-hardware-interfaces": 4
+    "control-and-hardware-interfaces": 3
   },
   "counts_by_source_status": {
     "community": 16,
     "official": 34
   },
   "counts_by_review_status": {
-    "curated": 48,
-    "legacy": 2
+    "curated": 47,
+    "legacy": 2,
+    "needs-review": 1
   },
   "counts_by_license": {
-    "Apache-2.0": 21,
+    "Apache-2.0": 22,
     "BSD-2-Clause": 1,
     "BSD-3-Clause": 16,
+    "BSD-3-Clause AND Apache-2.0": 1,
     "MIT": 8,
-    "NOASSERTION": 4
+    "NOASSERTION": 2
   },
   "license_follow_up_repos": [
     "AuboRobot/aubo_ros2_driver",
-    "ros-industrial/ros2_canopen",
-    "ros-perception/image_pipeline",
-    "Yaskawa-Global/motoros2"
+    "ros-industrial/ros2_canopen"
   ],
   "low_coverage_categories": [],
   "stale_entry_repos": [],
   "oldest_review_age_days_by_category": {
-    "industrial-manipulators": 0,
-    "mobile-bases-and-robots": 0,
-    "cameras-and-rgb-d": 0,
-    "lidar": 0,
-    "imu-and-positioning": 0,
-    "grippers-and-end-effectors": 0,
-    "actuators-and-motor-controllers": 0,
-    "control-and-hardware-interfaces": 0
+    "industrial-manipulators": 2,
+    "mobile-bases-and-robots": 2,
+    "cameras-and-rgb-d": 2,
+    "lidar": 2,
+    "imu-and-positioning": 2,
+    "grippers-and-end-effectors": 2,
+    "actuators-and-motor-controllers": 2,
+    "control-and-hardware-interfaces": 2
   },
   "quality_gates": {
     "passed": true,
@@ -77,13 +77,11 @@
         "id": "license-follow-up-budget",
         "name": "License follow-up budget",
         "threshold": "<= 5 NOASSERTION entries",
-        "actual": "4 NOASSERTION entries",
+        "actual": "2 NOASSERTION entries",
         "passed": true,
         "failures": [
           "AuboRobot/aubo_ros2_driver",
-          "ros-industrial/ros2_canopen",
-          "ros-perception/image_pipeline",
-          "Yaskawa-Global/motoros2"
+          "ros-industrial/ros2_canopen"
         ]
       },
       {

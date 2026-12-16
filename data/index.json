@@ -1,6 +1,6 @@
 {
   "schema_version": "0.3",
-  "reviewed_at": "2026-12-14",
+  "reviewed_at": "2026-12-16",
   "categories": [
     {
       "id": "industrial-manipulators",
@@ -321,9 +321,9 @@
       "ros2_native": true,
       "source_status": "official",
       "review_status": "curated",
-      "license": "NOASSERTION",
-      "last_checked": "2026-12-14",
-      "notes": "Check controller generation and MotoPlus requirements. The README identifies Apache-2.0 for MotoROS2 itself. The LICENSES directory covers additional components and documentation.",
+      "license": "Apache-2.0",
+      "last_checked": "2026-12-16",
+      "notes": "Check controller generation and MotoPlus requirements. Apache-2.0 covers MotoROS2 itself. Check LICENSES for separate terms on bundled components and documentation.",
       "evidence": [
         {
           "type": "repository",
@@ -336,6 +336,10 @@
         {
           "type": "license",
           "url": "https://github.com/Yaskawa-Global/motoros2/blob/main/LICENSES/Apache-2.0.txt"
+        },
+        {
+          "type": "license",
+          "url": "https://github.com/Yaskawa-Global/motoros2/blob/main/src/ActionServer_FJT.c"
         }
       ]
     },
@@ -436,8 +440,8 @@
       "source_status": "official",
       "review_status": "curated",
       "license": "NOASSERTION",
-      "last_checked": "2026-12-14",
-      "notes": "Check the model submodule and controller profile. The three cited driver and message packages declare BSD-3-Clause, while ros_joints_plan has a license placeholder.",
+      "last_checked": "2026-12-16",
+      "notes": "Check the model submodule and controller profile. The driver and message manifests declare BSD-3-Clause. The ros_joints_plan manifest still says TODO. Confirm its license with AUBO before including that package.",
       "evidence": [
         {
           "type": "repository",
@@ -1064,9 +1068,9 @@
       "ros2_native": true,
       "source_status": "community",
       "review_status": "curated",
-      "license": "NOASSERTION",
-      "last_checked": "2026-12-14",
-      "notes": "These packages process camera data. Check image encodings and calibration inputs. Licensing varies by component, including BSD and Apache-2.0 for tracetools_image_pipeline.",
+      "license": "BSD-3-Clause AND Apache-2.0",
+      "last_checked": "2026-12-16",
+      "notes": "Check image encodings and calibration inputs. The repository license file covers separate components. The image_pipeline manifest declares BSD, with three clauses in the license file. tracetools_image_pipeline declares Apache-2.0.",
       "evidence": [
         {
           "type": "repository",
@@ -2030,10 +2034,10 @@
       ],
       "ros2_native": true,
       "source_status": "community",
-      "review_status": "curated",
+      "review_status": "needs-review",
       "license": "NOASSERTION",
-      "last_checked": "2026-12-14",
-      "notes": "ROS-Industrial describes the stack as still under development and unsuitable for production. Check the selected packages. The core uses Apache-2.0 and canopen_402_driver declares LGPL-v3.",
+      "last_checked": "2026-12-16",
+      "notes": "ROS-Industrial describes the stack as under development and unsuitable for production. canopen_core declares Apache-2.0. For canopen_402_driver, the manifest and LICENSE indicate LGPLv3, while cia402_driver.hpp states GPLv3 or later. Check upstream issue #443 before using that package.",
       "evidence": [
         {
           "type": "repository",
@@ -2046,6 +2050,10 @@
         {
           "type": "license",
           "url": "https://github.com/ros-industrial/ros2_canopen/blob/master/canopen/LICENSE"
+        },
+        {
+          "type": "manifest",
+          "url": "https://github.com/ros-industrial/ros2_canopen/blob/master/canopen_core/package.xml"
         },
         {
           "type": "manifest",
@@ -2062,6 +2070,14 @@
         {
           "type": "license",
           "url": "https://github.com/ros-industrial/ros2_canopen/blob/master/canopen_402_driver/LICENSE"
+        },
+        {
+          "type": "license",
+          "url": "https://github.com/ros-industrial/ros2_canopen/blob/master/canopen_402_driver/include/canopen_402_driver/cia402_driver.hpp"
+        },
+        {
+          "type": "documentation",
+          "url": "https://github.com/ros-industrial/ros2_canopen/issues/443"
         }
       ]
     }

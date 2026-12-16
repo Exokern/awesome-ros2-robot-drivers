@@ -11,10 +11,9 @@
     "review_status_counts": {
       "curated": 10
     },
-    "license_follow_up_count": 2,
+    "license_follow_up_count": 1,
     "license_follow_up_repos": [
-      "AuboRobot/aubo_ros2_driver",
-      "Yaskawa-Global/motoros2"
+      "AuboRobot/aubo_ros2_driver"
     ]
   },
   {
@@ -44,10 +43,8 @@
     "review_status_counts": {
       "curated": 7
     },
-    "license_follow_up_count": 1,
-    "license_follow_up_repos": [
-      "ros-perception/image_pipeline"
-    ]
+    "license_follow_up_count": 0,
+    "license_follow_up_repos": []
   },
   {
     "id": "lidar",
@@ -120,7 +117,8 @@
       "community": 4
     },
     "review_status_counts": {
-      "curated": 4
+      "curated": 3,
+      "needs-review": 1
     },
     "license_follow_up_count": 1,
     "license_follow_up_repos": [

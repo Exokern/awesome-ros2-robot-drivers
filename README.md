@@ -18,7 +18,7 @@ Find a ROS 2 driver for your robot, gripper or sensor. Browse 50 repositories, i
 - [Kinova ROS 2 Kortex](https://github.com/Kinovarobotics/ros2_kortex) - ROS 2 driver packages for Kinova Gen3 arms using the Kortex API.
 - [xArm ROS 2](https://github.com/xArm-Developer/xarm_ros2) - ROS 2 packages for UFACTORY xArm robot arms.
 - [Doosan Robot 2](https://github.com/DoosanRobotics/doosan-robot2) - ROS 2 packages for Doosan robot arms.
-- [MotoROS2](https://github.com/Yaskawa-Global/motoros2) - ROS 2 node for MotoPlus-compatible Yaskawa Motoman robot controllers. **(check package licenses)**
+- [MotoROS2](https://github.com/Yaskawa-Global/motoros2) - ROS 2 node for MotoPlus-compatible Yaskawa Motoman robot controllers.
 - [KUKA RSI Driver](https://github.com/fzi-forschungszentrum-informatik/kuka_rsi_driver) - ros2_control driver for KUKA arms using the Robot Sensor Interface.
 - [TM ROS 2](https://github.com/TechmanRobotInc/tmr_ros2) - Techman ROS 2 driver and vision integration for TMflow.
 - [AUBO ROS 2 Driver](https://github.com/AuboRobot/aubo_ros2_driver) - ROS 2 driver repository for AUBO robot arms. **(check package licenses)**
@@ -52,7 +52,7 @@ Find a ROS 2 driver for your robot, gripper or sensor. Browse 50 repositories, i
 - [Zivid ROS](https://github.com/zivid/zivid-ros) - Official ROS driver for Zivid 3D cameras.
 - [Orbbec SDK ROS 2](https://github.com/orbbec/OrbbecSDK_ROS2) - ROS 2 wrapper for Orbbec depth cameras using the Orbbec SDK.
 - [USB Cam](https://github.com/ros-drivers/usb_cam) - ROS driver for Video4Linux USB cameras.
-- [Image Pipeline](https://github.com/ros-perception/image_pipeline) - ROS 2 pipeline for calibration and image processing downstream of camera drivers. **(check package licenses)**
+- [Image Pipeline](https://github.com/ros-perception/image_pipeline) - ROS 2 pipeline for calibration and image processing downstream of camera drivers.
 
 [Check hardware and sources](https://exokern.github.io/awesome-ros2-robot-drivers/?category=cameras-and-rgb-d#directory)
 
@@ -117,7 +117,7 @@ Find a ROS 2 driver for your robot, gripper or sensor. Browse 50 repositories, i
 - [ros2_control](https://github.com/ros-controls/ros2_control) - Generic framework for ROS 2 controllers and hardware interfaces.
 - [ros2_controllers](https://github.com/ros-controls/ros2_controllers) - Generic controller packages that accompany ros2_control.
 - [gz_ros2_control](https://github.com/ros-controls/gz_ros2_control) - Gazebo integration layer that exposes simulated hardware to ros2_control.
-- [ROS 2 CANopen](https://github.com/ros-industrial/ros2_canopen) - CANopen driver framework and ros2_control integration for ROS 2 hardware bringup. **(check package licenses)**
+- [ROS 2 CANopen](https://github.com/ros-industrial/ros2_canopen) - CANopen driver framework and ros2_control integration for ROS 2 hardware bringup. **(needs review · check package licenses)**
 
 [Check hardware and sources](https://exokern.github.io/awesome-ros2-robot-drivers/?category=control-and-hardware-interfaces#directory)
 
@@ -127,7 +127,7 @@ Find a ROS 2 driver for your robot, gripper or sensor. Browse 50 repositories, i
 
 EXOKERN reviews documentation. Confirm the model, ROS distribution, firmware and package licenses with the maintainer before use. [Selection guide](docs/selection-guide.md)
 
-[Review report · 2026-12-14](docs/curation-report.md) · [Curation policy](docs/curation-policy.md) · [Local search and checks](docs/maintenance.md) · [Robot Skill Spec](https://github.com/Exokern/robot-skill-spec)
+[Review report · 2026-12-16](docs/curation-report.md) · [Curation policy](docs/curation-policy.md) · [Local search and checks](docs/maintenance.md) · [Robot Skill Spec](https://github.com/Exokern/robot-skill-spec)
 
 ## Contributing
 

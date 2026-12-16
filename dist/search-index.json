@@ -111,10 +111,10 @@
     "ros2_native": true,
     "source_status": "official",
     "review_status": "curated",
-    "license": "NOASSERTION",
-    "last_checked": "2026-12-14",
-    "evidence_count": 3,
-    "search_text": "motoros2 yaskawa-global motoros2 industrial-manipulators ros 2 node for motoplus-compatible yaskawa motoman robot controllers. yaskawa motoman controllers official curated noassertion check controller generation and motoplus requirements. the readme identifies apache-2.0 for motoros2 itself. the licenses directory covers additional components and documentation."
+    "license": "Apache-2.0",
+    "last_checked": "2026-12-16",
+    "evidence_count": 4,
+    "search_text": "motoros2 yaskawa-global motoros2 industrial-manipulators ros 2 node for motoplus-compatible yaskawa motoman robot controllers. yaskawa motoman controllers official curated apache-2.0 check controller generation and motoplus requirements. apache-2.0 covers motoros2 itself. check licenses for separate terms on bundled components and documentation."
   },
   {
     "name": "KUKA RSI Driver",
@@ -160,9 +160,9 @@
     "source_status": "official",
     "review_status": "curated",
     "license": "NOASSERTION",
-    "last_checked": "2026-12-14",
+    "last_checked": "2026-12-16",
     "evidence_count": 7,
-    "search_text": "aubo ros 2 driver auborobot aubo ros2 driver industrial-manipulators ros 2 driver repository for aubo robot arms. aubo robot arms official curated noassertion check the model submodule and controller profile. the three cited driver and message packages declare bsd-3-clause while ros joints plan has a license placeholder."
+    "search_text": "aubo ros 2 driver auborobot aubo ros2 driver industrial-manipulators ros 2 driver repository for aubo robot arms. aubo robot arms official curated noassertion check the model submodule and controller profile. the driver and message manifests declare bsd-3-clause. the ros joints plan manifest still says todo. confirm its license with aubo before including that package."
   },
   {
     "name": "TurtleBot3",
@@ -406,10 +406,10 @@
     "ros2_native": true,
     "source_status": "community",
     "review_status": "curated",
-    "license": "NOASSERTION",
-    "last_checked": "2026-12-14",
+    "license": "BSD-3-Clause AND Apache-2.0",
+    "last_checked": "2026-12-16",
     "evidence_count": 7,
-    "search_text": "image pipeline ros-perception image pipeline cameras-and-rgb-d ros 2 pipeline for calibration and image processing downstream of camera drivers. camera pipelines community curated noassertion these packages process camera data. check image encodings and calibration inputs. licensing varies by component including bsd and apache-2.0 for tracetools image pipeline."
+    "search_text": "image pipeline ros-perception image pipeline cameras-and-rgb-d ros 2 pipeline for calibration and image processing downstream of camera drivers. camera pipelines community curated bsd-3-clause and apache-2.0 check image encodings and calibration inputs. the repository license file covers separate components. the image pipeline manifest declares bsd with three clauses in the license file. tracetools image pipeline declares apache-2.0."
   },
   {
     "name": "Velodyne",
@@ -818,10 +818,10 @@
     ],
     "ros2_native": true,
     "source_status": "community",
-    "review_status": "curated",
+    "review_status": "needs-review",
     "license": "NOASSERTION",
-    "last_checked": "2026-12-14",
-    "evidence_count": 7,
-    "search_text": "ros 2 canopen ros-industrial ros2 canopen control-and-hardware-interfaces canopen driver framework and ros2 control integration for ros 2 hardware bringup. canopen devices canopen motor controllers community curated noassertion ros-industrial describes the stack as still under development and unsuitable for production. check the selected packages. the core uses apache-2.0 and canopen 402 driver declares lgpl-v3."
+    "last_checked": "2026-12-16",
+    "evidence_count": 10,
+    "search_text": "ros 2 canopen ros-industrial ros2 canopen control-and-hardware-interfaces canopen driver framework and ros2 control integration for ros 2 hardware bringup. canopen devices canopen motor controllers community needs-review noassertion ros-industrial describes the stack as under development and unsuitable for production. canopen core declares apache-2.0. for canopen 402 driver the manifest and license indicate lgplv3 while cia402 driver.hpp states gplv3 or later. check upstream issue #443 before using that package."
   }
 ]
