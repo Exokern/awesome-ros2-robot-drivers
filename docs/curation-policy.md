@@ -118,6 +118,11 @@ The generated README, curation report, and `dist/` exports should not be edited 
 
 ## Review history
 
+On 2026-12-16 we checked four license records. [MotoROS2](https://github.com/Yaskawa-Global/motoros2/blob/main/README.md) identifies Apache-2.0 for the node. [Image Pipeline](https://github.com/ros-perception/image_pipeline/blob/rolling/LICENSE) carries both BSD-3-Clause and Apache-2.0 for different components. Two records retain `NOASSERTION` until upstream clarifies the following points.
+
+- AUBO's [ros_joints_plan manifest](https://github.com/AuboRobot/aubo_ros2_driver/blob/main/ros_joints_plan/package.xml) still lists `TODO`. Recheck when AUBO supplies license terms for that package.
+- ROS 2 CANopen's [issue #443](https://github.com/ros-industrial/ros2_canopen/issues/443) tracks conflicting license notices in `canopen_402_driver`. Recheck the manifest, license file and source headers together before restoring curated status.
+
 On 2026-12-14 the review covered hardware targets, upstream maintenance notes, package manifests and license files. The index now distinguishes legacy drivers from current integrations. The official Robotiq project and the standalone ERDI ROS 2 package were added. Ouster, MicroStrain, NMEA and Fixposition now cite ROS 2 manifests. This was a source review without device testing.
 
 ## Retired Entries
