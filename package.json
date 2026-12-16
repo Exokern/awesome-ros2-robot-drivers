@@ -61,5 +61,10 @@
   ],
   "devDependencies": {
     "awesome-lint": "2.3.0"
+  },
+  "overrides": {
+    "awesome-lint@2.3.0": {
+      "rmfr": "npm:@zkochan/rimraf@3.0.2"
+    }
   }
 }

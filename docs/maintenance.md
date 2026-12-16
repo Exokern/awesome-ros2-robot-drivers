@@ -35,6 +35,10 @@ Generation updates the README, [curation report](curation-report.md) and [export
 
 The [weekly audit](../.github/workflows/audit.yml) also runs the live checks. Use `npm run audit:github:artifacts` and `npm run audit:evidence:artifacts` for JSON and CSV snapshots in `audit-results/`. A working link still needs a human review of what it supports.
 
+### README linter dependency
+
+`awesome-lint@2.3.0` uses `rmfr` only to remove a temporary clone by its directory path. The scoped npm override supplies the compatible single-path function from `@zkochan/rimraf@3.0.2`, which uses Node's built-in `fs.rm` and drops the old `glob` dependency. Recheck the cleanup call and run `npm ci`, `npm audit` and `npm run lint:awesome` when upgrading the linter.
+
 ## Exports
 
 - [Index](../dist/index.json) and [CSV](../dist/entries.csv) contain the entries and evidence links.
