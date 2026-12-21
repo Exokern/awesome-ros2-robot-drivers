@@ -3,14 +3,14 @@
   <img alt="Awesome ROS 2 Robot Drivers by EXOKERN" src="site/readme-light.png" width="100%">
 </picture></a></h1>
 
-Find a ROS 2 driver for your robot, gripper or sensor. Browse 50 repositories, including 2 legacy entries.
+Find a ROS 2 driver for your robot, gripper or sensor. Browse 51 repositories, including 2 legacy entries.
 
 **[Search drivers ↗](https://exokern.github.io/awesome-ros2-robot-drivers/)** · [JSON](dist/index.json) · [CSV](dist/entries.csv) · [Suggest a driver](https://github.com/Exokern/awesome-ros2-robot-drivers/issues/new?template=suggest-driver.md)
 
 ## Hardware
 
 <details>
-<summary><a name="industrial-manipulators"></a><strong>Industrial Manipulators</strong> · 10</summary>
+<summary><a name="industrial-manipulators"></a><strong>Industrial Manipulators</strong> · 11</summary>
 
 - [Universal Robots ROS 2 Driver](https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver) - Official Universal Robots driver for CB3, PolyScope 5 and PolyScope X controllers.
 - [Franka ROS 2](https://github.com/frankarobotics/franka_ros2) - ROS 2 integration packages for Franka research robots.
@@ -22,6 +22,7 @@ Find a ROS 2 driver for your robot, gripper or sensor. Browse 50 repositories, i
 - [KUKA RSI Driver](https://github.com/fzi-forschungszentrum-informatik/kuka_rsi_driver) - ros2_control driver for KUKA arms using the Robot Sensor Interface.
 - [TM ROS 2](https://github.com/TechmanRobotInc/tmr_ros2) - Techman ROS 2 driver and vision integration for TMflow.
 - [AUBO ROS 2 Driver](https://github.com/AuboRobot/aubo_ros2_driver) - ROS 2 driver repository for AUBO robot arms. **(check package licenses)**
+- [FAIRINO ROS 2 Driver](https://github.com/FAIR-INNOVATION/frcobot_ros2) - ROS 2 services and a ros2_control hardware interface for FAIRINO collaborative arms. **(needs review · check package licenses)**
 
 [Check hardware and sources](https://exokern.github.io/awesome-ros2-robot-drivers/?category=industrial-manipulators#directory)
 
@@ -127,7 +128,7 @@ Find a ROS 2 driver for your robot, gripper or sensor. Browse 50 repositories, i
 
 EXOKERN reviews documentation. Confirm the model, ROS distribution, firmware and package licenses with the maintainer before use. [Selection guide](docs/selection-guide.md)
 
-[Review report · 2026-12-16](docs/curation-report.md) · [Curation policy](docs/curation-policy.md) · [Local search and checks](docs/maintenance.md) · [Robot Skill Spec](https://github.com/Exokern/robot-skill-spec)
+[Review report · 2026-12-21](docs/curation-report.md) · [Curation policy](docs/curation-policy.md) · [Local search and checks](docs/maintenance.md) · [Robot Skill Spec](https://github.com/Exokern/robot-skill-spec) · [BIRCH robotics engineer](https://github.com/Exokern/birch)
 
 ## Contributing
 

@@ -150,6 +150,30 @@
     ]
   },
   {
+    "hardware": "FAIRINO collaborative robot arms",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "FAIRINO ROS 2 Driver",
+        "repo": "FAIR-INNOVATION/frcobot_ros2",
+        "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
+    "hardware": "FAIRINO FR5",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "FAIRINO ROS 2 Driver",
+        "repo": "FAIR-INNOVATION/frcobot_ros2",
+        "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
     "hardware": "FANUC robots",
     "entry_count": 1,
     "entries": [

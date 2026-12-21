@@ -118,6 +118,8 @@ The generated README, curation report, and `dist/` exports should not be edited 
 
 ## Review history
 
+On 2026-12-21 we reviewed [FAIRINO’s ROS 2 platform](https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/37a337b2cec40256389a0c342b1a7727d2c7159f). The [hardware manifest](https://github.com/FAIR-INNOVATION/frcobot_ros2/blob/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino_hardware_v4_0_2/package.xml) and [messages](https://github.com/FAIR-INNOVATION/frcobot_ros2/blob/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino_msgs/package.xml) contain license placeholders. The [MoveIt configuration](https://github.com/FAIR-INNOVATION/frcobot_ros2/blob/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino5_v6_moveit2_config/package.xml) lists BSD for that package. The [build](https://github.com/FAIR-INNOVATION/frcobot_ros2/blob/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino_hardware_v4_0_2/CMakeLists.txt) links a bundled SDK binary. Keep the overall license unresolved until applicable terms are available. No hardware test was performed.
+
 On 2026-12-16 we checked four license records. [MotoROS2](https://github.com/Yaskawa-Global/motoros2/blob/main/README.md) identifies Apache-2.0 for the node. [Image Pipeline](https://github.com/ros-perception/image_pipeline/blob/rolling/LICENSE) carries both BSD-3-Clause and Apache-2.0 for different components. Two records retain `NOASSERTION` until upstream clarifies the following points.
 
 - AUBO's [ros_joints_plan manifest](https://github.com/AuboRobot/aubo_ros2_driver/blob/main/ros_joints_plan/package.xml) still lists `TODO`. Recheck when AUBO supplies license terms for that package.

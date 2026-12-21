@@ -1,7 +1,7 @@
 # Example overlay for a ROS 2 driver. Replace the example identity and package
 # information before submitting a real manifest. Add source.url and source.commit
 # for the reviewed upstream repository. Omit a commit if none is known.
-schema_version: "0.2"
+schema_version: "0.3"
 id: "org.example.ros2-driver-review"
 name: "ROS 2 Driver Review Template"
 summary: "Illustrative metadata for reviewing a ROS 2 driver. No specific hardware or working installation is claimed."

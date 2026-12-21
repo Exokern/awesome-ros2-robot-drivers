@@ -5,6 +5,23 @@ import { evaluateQualityGates, evidenceProblem } from "./quality-gates.mjs";
 
 const data = JSON.parse(readFileSync(new URL("../data/index.json", import.meta.url), "utf8"));
 
+test("FAIRINO distinguishes driver, SDK and MoveIt license evidence", () => {
+  const matches = data.entries.filter((e) => e.repo === "FAIR-INNOVATION/frcobot_ros2");
+  assert.equal(matches.length, 1);
+  const [entry] = matches;
+  assert.ok(entry.hardware.some((h) => h.includes("FR5")));
+  assert.equal(entry.category, "industrial-manipulators");
+  if (entry.license === "NOASSERTION") {
+    assert.match(entry.notes, /SDK/);
+    assert.match(entry.notes, /TODO/);
+    assert.match(entry.notes, /MoveIt/);
+    for (const file of ["fairino_hardware_v4_0_2/package.xml", "fairino_msgs/package.xml",
+                        "fairino5_v6_moveit2_config/package.xml", "fairino_hardware_v4_0_2/CMakeLists.txt"]) {
+      assert.ok(entry.evidence.some((e) => e.url.endsWith("/" + file) && /\/blob\/[a-f0-9]{40}\//.test(e.url)), file);
+    }
+  }
+});
+
 test("a live audit catches expired reviews without changing the snapshot", () => {
   const snapshot = structuredClone(data);
   snapshot.reviewed_at = "2026-06-02";

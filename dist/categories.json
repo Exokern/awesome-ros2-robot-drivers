@@ -3,17 +3,19 @@
     "id": "industrial-manipulators",
     "name": "Industrial Manipulators",
     "description": "Robot-arm drivers, controller bridges, and ros2_control integrations for industrial and collaborative manipulators.",
-    "entry_count": 10,
+    "entry_count": 11,
     "source_status_counts": {
       "community": 1,
-      "official": 9
+      "official": 10
     },
     "review_status_counts": {
-      "curated": 10
+      "curated": 10,
+      "needs-review": 1
     },
-    "license_follow_up_count": 1,
+    "license_follow_up_count": 2,
     "license_follow_up_repos": [
-      "AuboRobot/aubo_ros2_driver"
+      "AuboRobot/aubo_ros2_driver",
+      "FAIR-INNOVATION/frcobot_ros2"
     ]
   },
   {

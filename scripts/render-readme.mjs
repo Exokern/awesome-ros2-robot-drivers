@@ -46,7 +46,7 @@ ${sections.join("\n\n")}
 
 EXOKERN reviews documentation. Confirm the model, ROS distribution, firmware and package licenses with the maintainer before use. [Selection guide](docs/selection-guide.md)
 
-[Review report · ${data.reviewed_at}](docs/curation-report.md) · [Curation policy](docs/curation-policy.md) · [Local search and checks](docs/maintenance.md) · [Robot Skill Spec](https://github.com/Exokern/robot-skill-spec)
+[Review report · ${data.reviewed_at}](docs/curation-report.md) · [Curation policy](docs/curation-policy.md) · [Local search and checks](docs/maintenance.md) · [Robot Skill Spec](https://github.com/Exokern/robot-skill-spec) · [BIRCH robotics engineer](https://github.com/Exokern/birch)
 
 ## Contributing
 

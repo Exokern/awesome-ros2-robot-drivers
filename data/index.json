@@ -1,6 +1,6 @@
 {
   "schema_version": "0.3",
-  "reviewed_at": "2026-12-16",
+  "reviewed_at": "2026-12-21",
   "categories": [
     {
       "id": "industrial-manipulators",
@@ -470,6 +470,53 @@
         {
           "type": "manifest",
           "url": "https://github.com/AuboRobot/aubo_ros2_driver/blob/main/ros_joints_plan/package.xml"
+        }
+      ]
+    },
+    {
+      "name": "FAIRINO ROS 2 Driver",
+      "repo": "FAIR-INNOVATION/frcobot_ros2",
+      "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2",
+      "category": "industrial-manipulators",
+      "description": "ROS 2 services and a ros2_control hardware interface for FAIRINO collaborative arms.",
+      "hardware": [
+        "FAIRINO collaborative robot arms",
+        "FAIRINO FR5"
+      ],
+      "ros2_native": true,
+      "source_status": "official",
+      "review_status": "needs-review",
+      "license": "NOASSERTION",
+      "last_checked": "2026-12-21",
+      "notes": "Match the versioned hardware package to the controller software and ROS distribution. Hardware and message manifests list TODO for the license. The FR5 MoveIt configuration lists BSD. Confirm separate terms for the driver and bundled SDK library before reuse or redistribution.",
+      "evidence": [
+        {
+          "type": "repository",
+          "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2"
+        },
+        {
+          "type": "readme",
+          "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/blob/37a337b2cec40256389a0c342b1a7727d2c7159f/README.md"
+        },
+        {
+          "type": "manifest",
+          "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/blob/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino_hardware_v4_0_2/package.xml"
+        },
+        {
+          "type": "manifest",
+          "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/blob/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino_msgs/package.xml"
+        },
+        {
+          "type": "manifest",
+          "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/blob/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino5_v6_moveit2_config/package.xml"
+        },
+        {
+          "type": "documentation",
+          "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/blob/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino_hardware_v4_0_2/fairino_hardware.xml"
+        },
+        {
+          "type": "documentation",
+          "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/blob/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino_hardware_v4_0_2/CMakeLists.txt"
         }
       ]
     },

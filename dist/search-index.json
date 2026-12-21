@@ -165,6 +165,23 @@
     "search_text": "aubo ros 2 driver auborobot aubo ros2 driver industrial-manipulators ros 2 driver repository for aubo robot arms. aubo robot arms official curated noassertion check the model submodule and controller profile. the driver and message manifests declare bsd-3-clause. the ros joints plan manifest still says todo. confirm its license with aubo before including that package."
   },
   {
+    "name": "FAIRINO ROS 2 Driver",
+    "repo": "FAIR-INNOVATION/frcobot_ros2",
+    "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2",
+    "category": "industrial-manipulators",
+    "hardware": [
+      "FAIRINO collaborative robot arms",
+      "FAIRINO FR5"
+    ],
+    "ros2_native": true,
+    "source_status": "official",
+    "review_status": "needs-review",
+    "license": "NOASSERTION",
+    "last_checked": "2026-12-21",
+    "evidence_count": 7,
+    "search_text": "fairino ros 2 driver fair-innovation frcobot ros2 industrial-manipulators ros 2 services and a ros2 control hardware interface for fairino collaborative arms. fairino collaborative robot arms fairino fr5 official needs-review noassertion match the versioned hardware package to the controller software and ros distribution. hardware and message manifests list todo for the license. the fr5 moveit configuration lists bsd. confirm separate terms for the driver and bundled sdk library before reuse or redistribution."
+  },
+  {
     "name": "TurtleBot3",
     "repo": "ROBOTIS-GIT/turtlebot3",
     "url": "https://github.com/ROBOTIS-GIT/turtlebot3",

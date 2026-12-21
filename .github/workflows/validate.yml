@@ -20,11 +20,11 @@ jobs:
           node-version: "22"
       - run: npm ci
       - run: npm run check
-      - name: Check out the reviewed Robot Skill Spec 0.2 validator
+      - name: Check out the reviewed Robot Skill Spec 0.3 validator
         uses: actions/checkout@v7
         with:
           repository: Exokern/robot-skill-spec
-          ref: 3f98f9e456d0a9b3ff3eac9f7aa8c5aa66bb6893
+          ref: 74feef6d7dcdfa71a099cb00289a50a3f7f9bf0a
           path: .spec-check
           persist-credentials: false
       - name: Validate the shared template against the public specification
