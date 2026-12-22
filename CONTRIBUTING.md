@@ -12,6 +12,7 @@ Helpful contributions usually do one of these:
 - Correct a stale hardware target, license, branch, distro, firmware, SDK, or controller detail.
 - Move an entry to `needs-review` or `legacy` when upstream state changed.
 - Improve evidence links so a user can verify the entry faster.
+- Add or correct a version table, so a user finds the driver release for the software on the robot.
 - Improve tooling, exports, docs, or curation reports without weakening the review standard.
 
 Out of scope:
@@ -33,6 +34,10 @@ Useful suggestions include:
 - License evidence.
 - Supported distro, branch, release, firmware, SDK, or controller notes.
 - One caveat a user should verify before bringup.
+
+## Report A Mistake
+
+Every [driver page](https://exokern.github.io/awesome-ros2-robot-drivers/) has a Report a mistake button. It opens a [form](https://github.com/Exokern/awesome-ros2-robot-drivers/issues/new?template=report-mistake.yml) with the driver, the page and the check date filled in. A link to the manufacturer's file helps most.
 
 ## Open A Pull Request
 
@@ -66,6 +71,7 @@ Prefer one focused change per pull request: one new driver, one stale-entry upda
 Entries should have:
 
 - A public GitHub repository root URL with no trailing slash.
+- A unique `slug` in lowercase letters, digits and hyphens. It is the address of the driver page and stays the same once published.
 - A clear ROS 2 driver, wrapper, bridge, hardware-interface, controller, or platform-stack role.
 - A visible hardware target, or a generic hardware-interface role such as `ros2_control`.
 - Recent activity, or a specific reason to keep a stable but slow-moving driver.
@@ -75,6 +81,18 @@ Entries should have:
 - No compatibility, safety, endorsement, or hardware-test claim without upstream evidence.
 
 Use [docs/curation-policy.md](docs/curation-policy.md) for category placement, status fields, stale-entry handling, and merge readiness.
+
+## Version Tables
+
+The optional `compatibility` field says which driver release fits which robot software. The build turns it into the table on the driver page, for example for [FAIRINO](https://exokern.github.io/awesome-ros2-robot-drivers/drivers/fairino/). The [schema](data/schema.json) describes every field.
+
+- Use manufacturer sources only. GitHub links need the full commit and must belong to the owner of the driver repository. Other sites must be on the list in [scripts/compatibility.mjs](scripts/compatibility.mjs).
+- Link the lines that prove a row. The table must not say more than its source.
+- Use `null` or an empty list for anything the manufacturer does not state. Never guess, and never copy a value from the row above.
+- Set `status` to `listed`, `blocked` or `none`. A blocked or missing version needs a note that says why.
+- Set `checked_at` to the day you compared every row with its source.
+
+A table repeats what the files say. It is not a test on a robot.
 
 ## Status Fields
 
@@ -98,7 +116,7 @@ Use upstream README files, package manifests, releases, official documentation, 
 
 Run `npm run audit:freshness` to compare entry dates to today in UTC. A passing network audit does not refresh these dates. Review the hardware, package metadata, branch, maintenance status, license evidence and caveats before changing `last_checked`.
 
-Run `GITHUB_TOKEN="$(gh auth token)" npm run audit:evidence` after adding or changing evidence links. The audit verifies every structured evidence URL through GitHub and fails on missing files, stale branches, or unreachable repositories.
+Run `GITHUB_TOKEN="$(gh auth token)" npm run audit:evidence` after adding or changing evidence links. The audit verifies every structured evidence URL and every source in the version tables. It fails on missing files, missing lines, stale branches, or unreachable pages.
 
 For `license`, prefer the SPDX value exposed by GitHub when it exists. If GitHub reports `NOASSERTION`, inspect upstream `LICENSE`, `COPYING`, and `package.xml` files. Record the repository license or the clearly identified primary package license. Describe other component terms in the entry notes and cite the relevant files. SPDX `OR` means the user can choose a license for the same material. Different packages carrying different licenses do not establish that choice. Use `NOASSERTION` when a single signal would mislead or evidence is incomplete.
 

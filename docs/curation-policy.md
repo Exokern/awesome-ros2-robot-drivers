@@ -61,6 +61,16 @@ Every entry stores structured `evidence` links in `data/index.json`. Evidence mu
 
 Use the smallest useful set of links. A strong entry usually has repository, README, license, and one to three package manifests. Avoid unrelated marketing pages or generic vendor websites unless they directly document driver support.
 
+## Version Tables
+
+A driver can have a version table in its `compatibility` field. It answers one question: which driver release fits the software on the robot.
+
+- Only the manufacturer counts as a source. Forum posts, issues by users and our own guesses do not.
+- GitHub sources are links to one commit, so the text behind them cannot change. Manuals on manufacturer sites can change. The check date tells when we read them.
+- A value the manufacturer does not state stays empty. The page shows it as Not stated.
+- Every table carries its own check date. The freshness gate covers it like `last_checked`.
+- A table is not a hardware test. The driver page says so.
+
 ## License Evidence
 
 Prefer the SPDX value exposed by GitHub when it exists. If GitHub reports `NOASSERTION`, inspect upstream `LICENSE`, `COPYING`, and `package.xml` files.
@@ -100,7 +110,7 @@ Run `npm run audit:github` to check that indexed upstream repositories are still
 
 Run `npm run audit:freshness` to compare entry dates to today in UTC. A passing network audit does not refresh these dates. Review the hardware, package metadata, branch, maintenance status, license evidence and caveats before changing `last_checked`.
 
-Run `GITHUB_TOKEN="$(gh auth token)" npm run audit:evidence` to check that every structured evidence URL still resolves through GitHub. This catches stale README, license, manifest, branch, and repository links that schema validation cannot prove.
+Run `GITHUB_TOKEN="$(gh auth token)" npm run audit:evidence` to check that every structured evidence URL still resolves through GitHub. This catches stale README, license, manifest, branch, and repository links that schema validation cannot prove. It also opens every source of the version tables and checks that the linked lines exist.
 
 Run `npm run audit:github:artifacts` and `npm run audit:evidence:artifacts` when you need auditable snapshots. They write JSON and CSV files under `audit-results/`. The scheduled GitHub Action uploads those files as workflow artifacts instead of committing time-dependent audit output.
 
@@ -117,6 +127,8 @@ Every pull request that changes curation data should:
 The generated README, curation report, and `dist/` exports should not be edited by hand.
 
 ## Review history
+
+On 2026-12-21 we added version tables for FAIRINO, Franka, Universal Robots, Doosan and UFACTORY. Each row was compared with the manufacturer files it links to. FAIRINO's README names no ROS 2 distribution for Ubuntu 24.04, and the Universal Robots files name no driver release for older PolyScope versions. Those values stay empty. The hardware lists of Universal Robots, UFACTORY, Doosan and FAIRINO now name the arm models from the manufacturer files. No hardware test was performed.
 
 On 2026-12-21 we reviewed [FAIRINO’s ROS 2 platform](https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/37a337b2cec40256389a0c342b1a7727d2c7159f). The [hardware manifest](https://github.com/FAIR-INNOVATION/frcobot_ros2/blob/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino_hardware_v4_0_2/package.xml) and [messages](https://github.com/FAIR-INNOVATION/frcobot_ros2/blob/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino_msgs/package.xml) contain license placeholders. The [MoveIt configuration](https://github.com/FAIR-INNOVATION/frcobot_ros2/blob/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino5_v6_moveit2_config/package.xml) lists BSD for that package. The [build](https://github.com/FAIR-INNOVATION/frcobot_ros2/blob/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino_hardware_v4_0_2/CMakeLists.txt) links a bundled SDK binary. Keep the overall license unresolved until applicable terms are available. No hardware test was performed.
 

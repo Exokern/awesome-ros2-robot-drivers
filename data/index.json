@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.3",
+  "schema_version": "0.4",
   "reviewed_at": "2026-12-21",
   "categories": [
     {
@@ -46,6 +46,7 @@
   "entries": [
     {
       "name": "Universal Robots ROS 2 Driver",
+      "slug": "universal-robots",
       "repo": "UniversalRobots/Universal_Robots_ROS2_Driver",
       "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver",
       "category": "industrial-manipulators",
@@ -53,9 +54,21 @@
       "hardware": [
         "Universal Robots CB3",
         "Universal Robots e-Series",
+        "Universal Robots PolyScope X",
+        "UR3",
+        "UR5",
+        "UR10",
+        "UR3e",
         "UR5e",
+        "UR7e",
         "UR10e",
-        "Universal Robots PolyScope X"
+        "UR12e",
+        "UR16e",
+        "UR8 Long",
+        "UR15",
+        "UR18",
+        "UR20",
+        "UR30"
       ],
       "ros2_native": true,
       "source_status": "official",
@@ -92,10 +105,169 @@
           "type": "documentation",
           "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/blob/main/ur_robot_driver/launch/ur_control.launch.py"
         }
-      ]
+      ],
+      "compatibility": {
+        "vendor": "Universal Robots",
+        "software_name": "PolyScope version",
+        "checked_at": "2026-12-21",
+        "summary": "Check the PolyScope version on your robot first. The current driver needs at least 3.14.3 on CB3, 5.9.4 on e-Series or 10.7.0 on PolyScope X. Then pick the driver by your ROS 2 distribution.",
+        "rows": [
+          {
+            "robot_software": [
+              "PolyScope X 10.7.0 or newer",
+              "e-Series 5.9.4 or newer",
+              "CB3 3.14.3 or newer"
+            ],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": null,
+                "version": "2.17.0",
+                "ros_distribution": "Humble",
+                "ubuntu": "22.04",
+                "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/blob/c687462e05d2e01d9ed967da2c2c4a4b8777e502/ur_robot_driver/package.xml#L5"
+              },
+              {
+                "package": null,
+                "version": "3.11.0",
+                "ros_distribution": "Jazzy",
+                "ubuntu": "24.04",
+                "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/blob/d15b6593a70ffa2f245a27f1a3c5bd32575ad0d9/ur_robot_driver/package.xml#L5"
+              },
+              {
+                "package": null,
+                "version": "6.3.1",
+                "ros_distribution": "Lyrical",
+                "ubuntu": "26.04",
+                "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/blob/1224fce1600f0a9870f24ed937a070262d141291/ur_robot_driver/package.xml#L5"
+              },
+              {
+                "package": null,
+                "version": "7.3.0",
+                "ros_distribution": "Rolling",
+                "ubuntu": "26.04",
+                "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/blob/4646ca414ce6898e4f3d8205bdcbbbcc819960be/ur_robot_driver/package.xml#L5"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "Client library",
+                "version": "2.18.0 or newer",
+                "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/blob/d15b6593a70ffa2f245a27f1a3c5bd32575ad0d9/ur_robot_driver/package.xml#L51"
+              }
+            ],
+            "note": "PolyScope X support starts with driver 2.7.0 on Humble and 3.2.0 on Jazzy.",
+            "sources": [
+              "https://github.com/UniversalRobots/Universal_Robots_Client_Library/blob/626ae9157d5dd08f2142e8eef33621aefadf23ed/README.md?plain=1#L20-L24",
+              "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/blob/c687462e05d2e01d9ed967da2c2c4a4b8777e502/ur_robot_driver/CHANGELOG.rst?plain=1#L123-L126",
+              "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/blob/d15b6593a70ffa2f245a27f1a3c5bd32575ad0d9/ur_robot_driver/CHANGELOG.rst?plain=1#L142-L146"
+            ]
+          },
+          {
+            "robot_software": [
+              "e-Series 5.5.1 to below 5.9.4",
+              "CB3 3.12.3 to below 3.14.3"
+            ],
+            "status": "listed",
+            "drivers": [],
+            "sdks": [
+              {
+                "name": "Client library",
+                "version": "1.3.1 or older",
+                "url": "https://github.com/UniversalRobots/Universal_Robots_Client_Library/blob/626ae9157d5dd08f2142e8eef33621aefadf23ed/doc/polyscope_compatibility.rst?plain=1#L36-L39"
+              }
+            ],
+            "note": "",
+            "sources": [
+              "https://github.com/UniversalRobots/Universal_Robots_Client_Library/blob/626ae9157d5dd08f2142e8eef33621aefadf23ed/doc/polyscope_compatibility.rst?plain=1#L36-L39"
+            ]
+          },
+          {
+            "robot_software": [
+              "e-Series below 5.5.1",
+              "CB3 below 3.12.3"
+            ],
+            "status": "listed",
+            "drivers": [],
+            "sdks": [
+              {
+                "name": "Client library",
+                "version": "1.1.0 or older",
+                "url": "https://github.com/UniversalRobots/Universal_Robots_Client_Library/blob/626ae9157d5dd08f2142e8eef33621aefadf23ed/doc/polyscope_compatibility.rst?plain=1#L32-L35"
+              }
+            ],
+            "note": "",
+            "sources": [
+              "https://github.com/UniversalRobots/Universal_Robots_Client_Library/blob/626ae9157d5dd08f2142e8eef33621aefadf23ed/doc/polyscope_compatibility.rst?plain=1#L32-L35"
+            ]
+          }
+        ],
+        "commands": [
+          {
+            "label": "Ubuntu, with your ROS 2 distribution sourced",
+            "command": "sudo apt-get install ros-${ROS_DISTRO}-ur",
+            "source": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/blob/d15b6593a70ffa2f245a27f1a3c5bd32575ad0d9/ur_robot_driver/doc/installation/installation.rst?plain=1#L27"
+          }
+        ],
+        "guide": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/blob/d15b6593a70ffa2f245a27f1a3c5bd32575ad0d9/ur_robot_driver/doc/installation/robot_setup.rst",
+        "functions": [
+          {
+            "name": "Direct torque control",
+            "robot_software": "e-Series 5.23.0, PolyScope X 10.10.0",
+            "source": "https://github.com/UniversalRobots/Universal_Robots_Client_Library/blob/626ae9157d5dd08f2142e8eef33621aefadf23ed/doc/polyscope_compatibility.rst?plain=1#L96-L101"
+          },
+          {
+            "name": "Optimized motions (OptimoveJ, OptimoveL)",
+            "robot_software": "e-Series 5.21, PolyScope X 10.8",
+            "source": "https://github.com/UniversalRobots/Universal_Robots_Client_Library/blob/626ae9157d5dd08f2142e8eef33621aefadf23ed/doc/architecture/instruction_executor.rst?plain=1#L15-L16"
+          },
+          {
+            "name": "Robot API: power on, brake release, load and play programs",
+            "robot_software": "PolyScope X 10.11.0",
+            "source": "https://github.com/UniversalRobots/Universal_Robots_Client_Library/blob/626ae9157d5dd08f2142e8eef33621aefadf23ed/doc/polyscope_compatibility.rst?plain=1#L45-L60"
+          },
+          {
+            "name": "Robot API: upload programs, read robot modes",
+            "robot_software": "PolyScope X 10.12.0",
+            "source": "https://github.com/UniversalRobots/Universal_Robots_Client_Library/blob/626ae9157d5dd08f2142e8eef33621aefadf23ed/doc/polyscope_compatibility.rst?plain=1#L61-L66"
+          },
+          {
+            "name": "Robot API: popups, robot information, shutdown, log entries, flight reports",
+            "robot_software": "PolyScope X 10.14.0",
+            "source": "https://github.com/UniversalRobots/Universal_Robots_Client_Library/blob/626ae9157d5dd08f2142e8eef33621aefadf23ed/doc/polyscope_compatibility.rst?plain=1#L67-L81"
+          }
+        ],
+        "notes": [
+          {
+            "title": "Your PolyScope is older",
+            "message": null,
+            "text": "Universal Robots suggests updating the robot. If you cannot, the client library names the last release that fits. The files do not name the matching ROS 2 driver release, so the table says Not stated.",
+            "sources": [
+              "https://github.com/UniversalRobots/Universal_Robots_Client_Library/blob/626ae9157d5dd08f2142e8eef33621aefadf23ed/doc/polyscope_compatibility.rst?plain=1#L18-L39"
+            ]
+          },
+          {
+            "title": "PolyScope X needs its own program on the robot",
+            "message": null,
+            "text": "External control on PolyScope X needs a different URCapX. Universal Robots links to it and says it is still being created.",
+            "sources": [
+              "https://github.com/UniversalRobots/Universal_Robots_Client_Library/blob/626ae9157d5dd08f2142e8eef33621aefadf23ed/doc/polyscope_compatibility.rst?plain=1#L83-L85"
+            ]
+          },
+          {
+            "title": "Distributions without updates",
+            "message": null,
+            "text": "Foxy, Galactic, Iron and Kilted have reached their end of life. Their branches still exist but get no more updates.",
+            "sources": [
+              "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/blob/d15b6593a70ffa2f245a27f1a3c5bd32575ad0d9/README.md?plain=1#L73-L83"
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "Franka ROS 2",
+      "slug": "franka",
       "repo": "frankarobotics/franka_ros2",
       "url": "https://github.com/frankarobotics/franka_ros2",
       "category": "industrial-manipulators",
@@ -139,10 +311,240 @@
           "type": "documentation",
           "url": "https://github.com/frankarobotics/franka_ros2/blob/jazzy/franka_bringup/launch/franka.launch.py"
         }
-      ]
+      ],
+      "compatibility": {
+        "vendor": "Franka",
+        "software_name": "Robot system version",
+        "checked_at": "2026-12-21",
+        "summary": "The system version of your robot decides which libfranka you need. libfranka decides the franka_ros2 release. With system version 5.9.0 or newer, take v2.1.0 or newer on Humble, or v3.1.0 or newer on Jazzy.",
+        "rows": [
+          {
+            "robot_software": [
+              "5.9.0 or newer"
+            ],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": null,
+                "version": "v2.1.0 or newer",
+                "ros_distribution": "Humble",
+                "ubuntu": "22.04",
+                "url": "https://github.com/frankarobotics/franka_ros2/blob/3b50164eabbe2d461baca007bbbbe03c024387bd/franka_ros2/doc/compatibility_matrix.rst?plain=1#L39-L41"
+              },
+              {
+                "package": null,
+                "version": "v3.1.0 or newer",
+                "ros_distribution": "Jazzy",
+                "ubuntu": "24.04",
+                "url": "https://github.com/frankarobotics/franka_ros2/blob/e3dc9aca67ec0a8e0150bebe20ad6cbcf98fe50c/franka_ros2/doc/compatibility_matrix.rst?plain=1#L43-L45"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "libfranka",
+                "version": "0.18.0 or newer",
+                "url": "https://github.com/frankarobotics/libfranka/blob/e88d08f64cbf842b8f53c0b551963684064038d6/docs/compatibility_matrix.rst?plain=1#L22-L24"
+              }
+            ],
+            "note": "From v2.3.0 on Humble and v3.2.1 on Jazzy, the driver asks for libfranka 0.20.4 or newer.",
+            "sources": [
+              "https://github.com/frankarobotics/libfranka/blob/e88d08f64cbf842b8f53c0b551963684064038d6/docs/compatibility_matrix.rst?plain=1#L22-L24"
+            ]
+          },
+          {
+            "robot_software": [
+              "5.7.2 to below 5.9.0"
+            ],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": null,
+                "version": "v1.0.0 to below v2.1.0",
+                "ros_distribution": "Humble",
+                "ubuntu": "22.04",
+                "url": "https://github.com/frankarobotics/franka_ros2/blob/3b50164eabbe2d461baca007bbbbe03c024387bd/franka_ros2/doc/compatibility_matrix.rst?plain=1#L43-L53"
+              },
+              {
+                "package": null,
+                "version": "v2.0.2 or v3.0.0",
+                "ros_distribution": "Jazzy",
+                "ubuntu": "24.04",
+                "url": "https://github.com/frankarobotics/franka_ros2/blob/e3dc9aca67ec0a8e0150bebe20ad6cbcf98fe50c/franka_ros2/doc/compatibility_matrix.rst?plain=1#L47-L53"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "libfranka",
+                "version": "0.15.0 to below 0.18.0",
+                "url": "https://github.com/frankarobotics/libfranka/blob/e88d08f64cbf842b8f53c0b551963684064038d6/docs/compatibility_matrix.rst?plain=1#L26-L28"
+              }
+            ],
+            "note": "",
+            "sources": [
+              "https://github.com/frankarobotics/libfranka/blob/e88d08f64cbf842b8f53c0b551963684064038d6/docs/compatibility_matrix.rst?plain=1#L26-L28"
+            ]
+          },
+          {
+            "robot_software": [
+              "5.7.0 to below 5.7.2"
+            ],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": null,
+                "version": "v0.1.11 to v0.1.15",
+                "ros_distribution": "Humble",
+                "ubuntu": "22.04",
+                "url": "https://github.com/frankarobotics/franka_ros2/blob/3b50164eabbe2d461baca007bbbbe03c024387bd/franka_ros2/doc/compatibility_matrix.rst?plain=1#L55-L65"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "libfranka",
+                "version": "0.14.1 to below 0.15.0",
+                "url": "https://github.com/frankarobotics/libfranka/blob/e88d08f64cbf842b8f53c0b551963684064038d6/docs/compatibility_matrix.rst?plain=1#L30-L32"
+              }
+            ],
+            "note": "No Jazzy release fits. The first one asks for libfranka 0.15.0.",
+            "sources": [
+              "https://github.com/frankarobotics/libfranka/blob/e88d08f64cbf842b8f53c0b551963684064038d6/docs/compatibility_matrix.rst?plain=1#L30-L32"
+            ]
+          },
+          {
+            "robot_software": [
+              "5.5.0 to below 5.7.0"
+            ],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": null,
+                "version": "v0.1.11 to v0.1.15",
+                "ros_distribution": "Humble",
+                "ubuntu": "22.04",
+                "url": "https://github.com/frankarobotics/franka_ros2/blob/3b50164eabbe2d461baca007bbbbe03c024387bd/franka_ros2/doc/compatibility_matrix.rst?plain=1#L55-L65"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "libfranka",
+                "version": "0.13.3 to below 0.14.0",
+                "url": "https://github.com/frankarobotics/libfranka/blob/e88d08f64cbf842b8f53c0b551963684064038d6/docs/compatibility_matrix.rst?plain=1#L34-L36"
+              }
+            ],
+            "note": "No Jazzy release fits. The first one asks for libfranka 0.15.0.",
+            "sources": [
+              "https://github.com/frankarobotics/libfranka/blob/e88d08f64cbf842b8f53c0b551963684064038d6/docs/compatibility_matrix.rst?plain=1#L34-L36"
+            ]
+          },
+          {
+            "robot_software": [
+              "5.2.0 to below 5.5.0"
+            ],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": null,
+                "version": "v0.1.0 to v0.1.15",
+                "ros_distribution": "Humble",
+                "ubuntu": "22.04",
+                "url": "https://github.com/frankarobotics/franka_ros2/blob/3b50164eabbe2d461baca007bbbbe03c024387bd/franka_ros2/doc/compatibility_matrix.rst?plain=1#L55-L73"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "libfranka",
+                "version": "0.10.0 to below 0.13.3",
+                "url": "https://github.com/frankarobotics/libfranka/blob/e88d08f64cbf842b8f53c0b551963684064038d6/docs/compatibility_matrix.rst?plain=1#L38-L40"
+              }
+            ],
+            "note": "v0.1.8 asks for libfranka 0.13.0 and v0.1.11 for 0.13.2. No Jazzy release fits.",
+            "sources": [
+              "https://github.com/frankarobotics/libfranka/blob/e88d08f64cbf842b8f53c0b551963684064038d6/docs/compatibility_matrix.rst?plain=1#L38-L40"
+            ]
+          },
+          {
+            "robot_software": [
+              "Below 5.2.0",
+              "First generation arm (FER or Panda)"
+            ],
+            "status": "none",
+            "drivers": [],
+            "sdks": [
+              {
+                "name": "libfranka",
+                "version": "below 0.10.0",
+                "url": "https://github.com/frankarobotics/docs/blob/5f2832694302e142269a34afba60b39b33bcb237/source/_static/compatibility_data/FER.csv?plain=1#L2-L7"
+              }
+            ],
+            "note": "The first franka_ros2 release asks for libfranka 0.10.0.",
+            "sources": [
+              "https://github.com/frankarobotics/libfranka/blob/e88d08f64cbf842b8f53c0b551963684064038d6/docs/compatibility_matrix.rst?plain=1#L38-L44",
+              "https://github.com/frankarobotics/docs/blob/5f2832694302e142269a34afba60b39b33bcb237/source/_static/compatibility_data/FER.csv?plain=1#L2-L7",
+              "https://github.com/frankarobotics/franka_ros2/blob/3b50164eabbe2d461baca007bbbbe03c024387bd/franka_ros2/doc/compatibility_matrix.rst?plain=1#L71-L73",
+              "https://github.com/frankarobotics/docs/blob/5f2832694302e142269a34afba60b39b33bcb237/source/index.rst?plain=1#L6-L7"
+            ]
+          }
+        ],
+        "commands": [
+          {
+            "label": "Humble, robot system 5.9.0 or newer",
+            "command": "git clone --branch v2.7.1 --depth 1 https://github.com/frankarobotics/franka_ros2.git",
+            "source": null
+          },
+          {
+            "label": "Jazzy, robot system 5.9.0 or newer",
+            "command": "git clone --branch v3.6.2 --depth 1 https://github.com/frankarobotics/franka_ros2.git",
+            "source": null
+          },
+          {
+            "label": "Humble, robot system 5.7.2 to below 5.9.0",
+            "command": "git clone --branch v2.0.4 --depth 1 https://github.com/frankarobotics/franka_ros2.git",
+            "source": null
+          },
+          {
+            "label": "Jazzy, robot system 5.7.2 to below 5.9.0",
+            "command": "git clone --branch v3.0.0 --depth 1 https://github.com/frankarobotics/franka_ros2.git",
+            "source": null
+          }
+        ],
+        "guide": "https://github.com/frankarobotics/franka_ros2/blob/e3dc9aca67ec0a8e0150bebe20ad6cbcf98fe50c/README.md",
+        "functions": [],
+        "notes": [
+          {
+            "title": "Robot and libfranka do not match",
+            "message": "libfranka: Incompatible library version (server version: 9, library version: 10)",
+            "text": "The numbers are an example. Server version 9 means the robot system is 5.7.2 or newer but below 5.9.0. Library version 10 means libfranka is 0.18.0 or newer. Both sides need the same number. Update the robot, or use libfranka 0.15.0 to below 0.18.0.",
+            "sources": [
+              "https://github.com/frankarobotics/libfranka/blob/e88d08f64cbf842b8f53c0b551963684064038d6/src/exception.cpp#L19-L30",
+              "https://github.com/frankarobotics/libfranka/blob/e88d08f64cbf842b8f53c0b551963684064038d6/src/network.h#L308-L314",
+              "https://github.com/frankarobotics/libfranka/blob/e88d08f64cbf842b8f53c0b551963684064038d6/docs/compatibility_matrix.rst?plain=1#L18-L44"
+            ]
+          },
+          {
+            "title": "Two tables, joined",
+            "message": null,
+            "text": "Franka lists robot system and libfranka in one table, and libfranka and franka_ros2 in another. We joined them through libfranka. The upper limits come from the server version, which changes with each row.",
+            "sources": [
+              "https://github.com/frankarobotics/libfranka/blob/e88d08f64cbf842b8f53c0b551963684064038d6/docs/compatibility_matrix.rst?plain=1#L6-L44",
+              "https://github.com/frankarobotics/franka_ros2/blob/3b50164eabbe2d461baca007bbbbe03c024387bd/franka_ros2/doc/compatibility_matrix.rst?plain=1#L6-L73",
+              "https://github.com/frankarobotics/franka_ros2/blob/e3dc9aca67ec0a8e0150bebe20ad6cbcf98fe50c/franka_ros2/doc/compatibility_matrix.rst?plain=1#L6-L53"
+            ]
+          },
+          {
+            "title": "Releases on the check date",
+            "message": null,
+            "text": "franka_ros2 v2.7.1 for Humble pulls in libfranka 0.20.4. v3.6.2 for Jazzy pulls in 0.20.5.",
+            "sources": [
+              "https://github.com/frankarobotics/franka_ros2/blob/3b50164eabbe2d461baca007bbbbe03c024387bd/dependency.repos#L6-L9",
+              "https://github.com/frankarobotics/franka_ros2/blob/e3dc9aca67ec0a8e0150bebe20ad6cbcf98fe50c/dependency.repos#L6-L9"
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "FANUC ROS 2 Driver",
+      "slug": "fanuc",
       "repo": "FANUC-CORPORATION/fanuc_driver",
       "url": "https://github.com/FANUC-CORPORATION/fanuc_driver",
       "category": "industrial-manipulators",
@@ -181,6 +583,7 @@
     },
     {
       "name": "Kinova ROS 2 Kortex",
+      "slug": "kinova",
       "repo": "Kinovarobotics/ros2_kortex",
       "url": "https://github.com/Kinovarobotics/ros2_kortex",
       "category": "industrial-manipulators",
@@ -223,12 +626,18 @@
     },
     {
       "name": "xArm ROS 2",
+      "slug": "ufactory",
       "repo": "xArm-Developer/xarm_ros2",
       "url": "https://github.com/xArm-Developer/xarm_ros2",
       "category": "industrial-manipulators",
       "description": "ROS 2 packages for UFACTORY xArm robot arms.",
       "hardware": [
-        "UFACTORY xArm"
+        "UFACTORY xArm",
+        "xArm5",
+        "xArm6",
+        "xArm7",
+        "Lite6",
+        "UF850"
       ],
       "ros2_native": true,
       "source_status": "official",
@@ -261,16 +670,152 @@
           "type": "manifest",
           "url": "https://github.com/xArm-Developer/xarm_ros2/blob/humble/demo/mbot_demo/package.xml"
         }
-      ]
+      ],
+      "compatibility": {
+        "vendor": "UFACTORY xArm",
+        "software_name": "Controller firmware",
+        "checked_at": "2026-12-21",
+        "summary": "Pick the branch by your ROS 2 distribution. UFACTORY names no minimum firmware for the driver as a whole. Eight functions need a newer firmware. They are listed below the table.",
+        "rows": [
+          {
+            "robot_software": [],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": null,
+                "version": "Branch jazzy",
+                "ros_distribution": "Jazzy",
+                "ubuntu": "24.04",
+                "url": "https://github.com/xArm-Developer/xarm_ros2/tree/1d4e87aa3c6a8ad4294d6ef63f24a18ad7dab517"
+              },
+              {
+                "package": null,
+                "version": "Branch humble",
+                "ros_distribution": "Humble",
+                "ubuntu": "22.04",
+                "url": "https://github.com/xArm-Developer/xarm_ros2/tree/34f6b7667a47d8b2b934411701e85e76b6dab239"
+              },
+              {
+                "package": null,
+                "version": "Branch rolling",
+                "ros_distribution": "Rolling",
+                "ubuntu": "22.04",
+                "url": "https://github.com/xArm-Developer/xarm_ros2/tree/fa4c6e09dd1201a4809fae35de4a1382c8ddcdaa"
+              },
+              {
+                "package": null,
+                "version": "Branch galactic",
+                "ros_distribution": "Galactic",
+                "ubuntu": "20.04",
+                "url": "https://github.com/xArm-Developer/xarm_ros2/tree/dcfe1a209e63c145d07b71c037b8c4d056fadbca"
+              },
+              {
+                "package": null,
+                "version": "Branch foxy",
+                "ros_distribution": "Foxy",
+                "ubuntu": "20.04",
+                "url": "https://github.com/xArm-Developer/xarm_ros2/tree/32d5428b57191966b7e5bd3e5c24fbad3c75879e"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "xArm C++ SDK",
+                "version": "1.18.2",
+                "url": "https://github.com/xArm-Developer/xArm-CPLUS-SDK/blob/f36794320a285c0b4bf1cd8ef181cbff6e3b794a/include/xarm/wrapper/xarm_api.h#L45"
+              }
+            ],
+            "note": "",
+            "sources": [
+              "https://github.com/xArm-Developer/xarm_ros2/blob/1d4e87aa3c6a8ad4294d6ef63f24a18ad7dab517/ReadMe.md?plain=1#L7-L19"
+            ]
+          }
+        ],
+        "commands": [
+          {
+            "label": "Jazzy",
+            "command": "git clone https://github.com/xArm-Developer/xarm_ros2.git --recursive -b jazzy",
+            "source": "https://github.com/xArm-Developer/xarm_ros2/blob/1d4e87aa3c6a8ad4294d6ef63f24a18ad7dab517/ReadMe.md?plain=1#L76"
+          },
+          {
+            "label": "Humble",
+            "command": "git clone https://github.com/xArm-Developer/xarm_ros2.git --recursive -b humble",
+            "source": "https://github.com/xArm-Developer/xarm_ros2/blob/34f6b7667a47d8b2b934411701e85e76b6dab239/ReadMe.md?plain=1#L76"
+          }
+        ],
+        "guide": "https://github.com/xArm-Developer/xarm_ros2/blob/1d4e87aa3c6a8ad4294d6ef63f24a18ad7dab517/ReadMe.md",
+        "functions": [
+          {
+            "name": "Cartesian moves that may switch to joint planning (motion_type 1 and 2)",
+            "robot_software": "1.11.100",
+            "source": "https://github.com/xArm-Developer/xarm_ros2/blob/1d4e87aa3c6a8ad4294d6ef63f24a18ad7dab517/xarm_msgs/srv/MoveCartesian.srv#L27-L32"
+          },
+          {
+            "name": "Online Cartesian replanning (mode 7)",
+            "robot_software": "1.11.0",
+            "source": "https://github.com/xArm-Developer/xarm_ros2/blob/1d4e87aa3c6a8ad4294d6ef63f24a18ad7dab517/xarm_api/ReadMe.md?plain=1#L28"
+          },
+          {
+            "name": "Online joint replanning (mode 6)",
+            "robot_software": "1.10.0",
+            "source": "https://github.com/xArm-Developer/xarm_ros2/blob/1d4e87aa3c6a8ad4294d6ef63f24a18ad7dab517/xarm_api/ReadMe.md?plain=1#L25"
+          },
+          {
+            "name": "Velocity commands with a time limit",
+            "robot_software": "1.8.0",
+            "source": "https://github.com/xArm-Developer/xarm_ros2/blob/1d4e87aa3c6a8ad4294d6ef63f24a18ad7dab517/xarm_api/ReadMe.md?plain=1#L90-L91"
+          },
+          {
+            "name": "Cartesian velocity control (mode 5)",
+            "robot_software": "1.6.8",
+            "source": "https://github.com/xArm-Developer/xarm_ros2/blob/1d4e87aa3c6a8ad4294d6ef63f24a18ad7dab517/xarm_api/ReadMe.md?plain=1#L99"
+          },
+          {
+            "name": "Joint velocity control (mode 4)",
+            "robot_software": "1.6.8",
+            "source": "https://github.com/xArm-Developer/xarm_ros2/blob/1d4e87aa3c6a8ad4294d6ef63f24a18ad7dab517/xarm_api/ReadMe.md?plain=1#L86"
+          },
+          {
+            "name": "Servo Cartesian in the tool frame",
+            "robot_software": "1.5.0",
+            "source": "https://github.com/xArm-Developer/xarm_ros2/blob/1d4e87aa3c6a8ad4294d6ef63f24a18ad7dab517/xarm_api/ReadMe.md?plain=1#L152-L153"
+          },
+          {
+            "name": "Streamed Cartesian poses",
+            "robot_software": "1.4.1",
+            "source": "https://github.com/xArm-Developer/xarm_ros2/blob/1d4e87aa3c6a8ad4294d6ef63f24a18ad7dab517/xarm_api/ReadMe.md?plain=1#L133"
+          }
+        ],
+        "notes": [
+          {
+            "title": "Clone with submodules",
+            "message": null,
+            "text": "The C++ SDK is a Git submodule. Without --recursive its source code is missing.",
+            "sources": [
+              "https://github.com/xArm-Developer/xarm_ros2/blob/1d4e87aa3c6a8ad4294d6ef63f24a18ad7dab517/ReadMe.md?plain=1#L74"
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "Doosan Robot 2",
+      "slug": "doosan",
       "repo": "DoosanRobotics/doosan-robot2",
       "url": "https://github.com/DoosanRobotics/doosan-robot2",
       "category": "industrial-manipulators",
       "description": "ROS 2 packages for Doosan robot arms.",
       "hardware": [
-        "Doosan robots"
+        "Doosan robots",
+        "A0509",
+        "A0912",
+        "E0509",
+        "H2017",
+        "H2515",
+        "M0609",
+        "M0617",
+        "M1013",
+        "M1509",
+        "P3020"
       ],
       "ros2_native": true,
       "source_status": "official",
@@ -306,11 +851,207 @@
         {
           "type": "manifest",
           "url": "https://github.com/DoosanRobotics/doosan-robot2/blob/humble/dsr_controller2/package.xml"
+        },
+        {
+          "type": "documentation",
+          "url": "https://github.com/DoosanRobotics/doosan-robot2/blob/jazzy/.github/ISSUE_TEMPLATE/bug-form.yml"
         }
-      ]
+      ],
+      "compatibility": {
+        "vendor": "Doosan",
+        "software_name": "Controller version",
+        "checked_at": "2026-12-21",
+        "summary": "The controller version decides how you build the driver. For a 3.x controller, add the build option DRCF_VER=3. Without it you get the driver for 2.x. The branch follows your ROS 2 distribution.",
+        "rows": [
+          {
+            "robot_software": [
+              "3.4 or newer"
+            ],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": null,
+                "version": "Branch humble, DRCF_VER=3",
+                "ros_distribution": "Humble",
+                "ubuntu": "22.04",
+                "url": "https://github.com/DoosanRobotics/doosan-robot2/tree/70ade218109c291b6b7fed1ca9f5c6e52b1b89aa"
+              },
+              {
+                "package": null,
+                "version": "Branch jazzy, DRCF_VER=3",
+                "ros_distribution": "Jazzy",
+                "ubuntu": "24.04",
+                "url": "https://github.com/DoosanRobotics/doosan-robot2/tree/8a17c43590f30ed21b229fa9beb0047e66def641"
+              },
+              {
+                "package": null,
+                "version": "Branch lyrical, DRCF_VER=3",
+                "ros_distribution": "Lyrical",
+                "ubuntu": "26.04",
+                "url": "https://github.com/DoosanRobotics/doosan-robot2/tree/81b7ff5358638a6eeb9084a829a59a0a4156b8f8"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "DRFL library",
+                "version": null,
+                "url": "https://github.com/DoosanRobotics/doosan-robot2/tree/8a17c43590f30ed21b229fa9beb0047e66def641/dsr_common2/lib/jazzy"
+              }
+            ],
+            "note": "The realtime stream uses the IP address of the robot.",
+            "sources": [
+              "https://github.com/DoosanRobotics/doosan-robot2/blob/8a17c43590f30ed21b229fa9beb0047e66def641/README.md?plain=1#L82-L86",
+              "https://github.com/DoosanRobotics/doosan-robot2/blob/8a17c43590f30ed21b229fa9beb0047e66def641/dsr_hardware2/src/dsr_hw_interface2.cpp#L424-L427"
+            ]
+          },
+          {
+            "robot_software": [
+              "3.0 to 3.3"
+            ],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": null,
+                "version": "Branch humble, DRCF_VER=3",
+                "ros_distribution": "Humble",
+                "ubuntu": "22.04",
+                "url": "https://github.com/DoosanRobotics/doosan-robot2/tree/70ade218109c291b6b7fed1ca9f5c6e52b1b89aa"
+              },
+              {
+                "package": null,
+                "version": "Branch jazzy, DRCF_VER=3",
+                "ros_distribution": "Jazzy",
+                "ubuntu": "24.04",
+                "url": "https://github.com/DoosanRobotics/doosan-robot2/tree/8a17c43590f30ed21b229fa9beb0047e66def641"
+              },
+              {
+                "package": null,
+                "version": "Branch lyrical, DRCF_VER=3",
+                "ros_distribution": "Lyrical",
+                "ubuntu": "26.04",
+                "url": "https://github.com/DoosanRobotics/doosan-robot2/tree/81b7ff5358638a6eeb9084a829a59a0a4156b8f8"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "DRFL library",
+                "version": null,
+                "url": "https://github.com/DoosanRobotics/doosan-robot2/tree/8a17c43590f30ed21b229fa9beb0047e66def641/dsr_common2/lib/jazzy"
+              }
+            ],
+            "note": "The realtime stream has its own IP address. Set it with rt_host.",
+            "sources": [
+              "https://github.com/DoosanRobotics/doosan-robot2/blob/8a17c43590f30ed21b229fa9beb0047e66def641/README.md?plain=1#L82-L86",
+              "https://github.com/DoosanRobotics/doosan-robot2/blob/8a17c43590f30ed21b229fa9beb0047e66def641/dsr_hardware2/src/dsr_hw_interface2.cpp#L424-L427"
+            ]
+          },
+          {
+            "robot_software": [
+              "2.x"
+            ],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": null,
+                "version": "Branch humble, default build",
+                "ros_distribution": "Humble",
+                "ubuntu": "22.04",
+                "url": "https://github.com/DoosanRobotics/doosan-robot2/tree/70ade218109c291b6b7fed1ca9f5c6e52b1b89aa"
+              },
+              {
+                "package": null,
+                "version": "Branch jazzy, default build",
+                "ros_distribution": "Jazzy",
+                "ubuntu": "24.04",
+                "url": "https://github.com/DoosanRobotics/doosan-robot2/tree/8a17c43590f30ed21b229fa9beb0047e66def641"
+              },
+              {
+                "package": null,
+                "version": "Branch lyrical, default build",
+                "ros_distribution": "Lyrical",
+                "ubuntu": "26.04",
+                "url": "https://github.com/DoosanRobotics/doosan-robot2/tree/81b7ff5358638a6eeb9084a829a59a0a4156b8f8"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "DRFL library",
+                "version": null,
+                "url": "https://github.com/DoosanRobotics/doosan-robot2/tree/8a17c43590f30ed21b229fa9beb0047e66def641/dsr_common2/lib/jazzy"
+              }
+            ],
+            "note": "The realtime stream uses the IP address of the robot.",
+            "sources": [
+              "https://github.com/DoosanRobotics/doosan-robot2/blob/8a17c43590f30ed21b229fa9beb0047e66def641/dsr_hardware2/CMakeLists.txt#L48-L50",
+              "https://github.com/DoosanRobotics/doosan-robot2/blob/8a17c43590f30ed21b229fa9beb0047e66def641/dsr_hardware2/src/dsr_hw_interface2.cpp#L424-L427"
+            ]
+          }
+        ],
+        "commands": [
+          {
+            "label": "Humble",
+            "command": "git clone -b humble https://github.com/doosan-robotics/doosan-robot2.git",
+            "source": "https://github.com/DoosanRobotics/doosan-robot2/blob/70ade218109c291b6b7fed1ca9f5c6e52b1b89aa/README.md?plain=1#L59"
+          },
+          {
+            "label": "Jazzy",
+            "command": "git clone -b jazzy https://github.com/doosan-robotics/doosan-robot2.git",
+            "source": "https://github.com/DoosanRobotics/doosan-robot2/blob/8a17c43590f30ed21b229fa9beb0047e66def641/README.md?plain=1#L57"
+          },
+          {
+            "label": "Build for a 3.x controller",
+            "command": "colcon build --cmake-args -DDRCF_VER=3",
+            "source": "https://github.com/DoosanRobotics/doosan-robot2/blob/8a17c43590f30ed21b229fa9beb0047e66def641/README.md?plain=1#L82-L86"
+          }
+        ],
+        "guide": "https://doosanrobotics.github.io/doosan-robotics-ros-manual/jazzy/installation.html",
+        "functions": [
+          {
+            "name": "MoveIt 2",
+            "robot_software": "Controller 2.12",
+            "source": "https://github.com/DoosanRobotics/doosan-robot2/blob/8a17c43590f30ed21b229fa9beb0047e66def641/README.md?plain=1#L173"
+          }
+        ],
+        "notes": [
+          {
+            "title": "Realtime stream on controllers 3.0 to 3.3",
+            "message": null,
+            "text": "These controllers do not serve the realtime stream on the IP address of the robot. Pass the right address with the launch argument rt_host. If it is empty, the driver tries 192.168.137.50. For all other controller versions the driver ignores rt_host.",
+            "sources": [
+              "https://github.com/DoosanRobotics/doosan-robot2/blob/8a17c43590f30ed21b229fa9beb0047e66def641/dsr_hardware2/src/dsr_hw_interface2.cpp#L421-L449",
+              "https://github.com/DoosanRobotics/doosan-robot2/blob/8a17c43590f30ed21b229fa9beb0047e66def641/dsr_bringup2/launch/dsr_bringup2_rviz.launch.py#L54"
+            ]
+          },
+          {
+            "title": "An old build keeps its setting",
+            "message": null,
+            "text": "CMake stores DRCF_VER in the build folder. To switch, pass the option again, or delete build/ and install/ first.",
+            "sources": [
+              "https://doosanrobotics.github.io/doosan-robotics-ros-manual/jazzy/installation.html"
+            ]
+          },
+          {
+            "title": "See which versions are running",
+            "message": "DRCF version = … DRFL version = …",
+            "text": "The driver logs both numbers when it connects. DRCF is the controller. DRFL is the library inside the driver. The files do not state the DRFL version, so the table leaves it open.",
+            "sources": [
+              "https://github.com/DoosanRobotics/doosan-robot2/blob/8a17c43590f30ed21b229fa9beb0047e66def641/dsr_hardware2/src/dsr_hw_interface2.cpp#L370-L371"
+            ]
+          },
+          {
+            "title": "Lyrical is not stable yet",
+            "message": null,
+            "text": "Doosan marks the Lyrical branch as not a stable release.",
+            "sources": [
+              "https://github.com/DoosanRobotics/doosan-robot2/blob/81b7ff5358638a6eeb9084a829a59a0a4156b8f8/README.md?plain=1#L13-L14"
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "MotoROS2",
+      "slug": "yaskawa",
       "repo": "Yaskawa-Global/motoros2",
       "url": "https://github.com/Yaskawa-Global/motoros2",
       "category": "industrial-manipulators",
@@ -345,6 +1086,7 @@
     },
     {
       "name": "KUKA RSI Driver",
+      "slug": "kuka-rsi",
       "repo": "fzi-forschungszentrum-informatik/kuka_rsi_driver",
       "url": "https://github.com/fzi-forschungszentrum-informatik/kuka_rsi_driver",
       "category": "industrial-manipulators",
@@ -387,6 +1129,7 @@
     },
     {
       "name": "TM ROS 2",
+      "slug": "techman",
       "repo": "TechmanRobotInc/tmr_ros2",
       "url": "https://github.com/TechmanRobotInc/tmr_ros2",
       "category": "industrial-manipulators",
@@ -429,6 +1172,7 @@
     },
     {
       "name": "AUBO ROS 2 Driver",
+      "slug": "aubo",
       "repo": "AuboRobot/aubo_ros2_driver",
       "url": "https://github.com/AuboRobot/aubo_ros2_driver",
       "category": "industrial-manipulators",
@@ -475,13 +1219,19 @@
     },
     {
       "name": "FAIRINO ROS 2 Driver",
+      "slug": "fairino",
       "repo": "FAIR-INNOVATION/frcobot_ros2",
       "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2",
       "category": "industrial-manipulators",
       "description": "ROS 2 services and a ros2_control hardware interface for FAIRINO collaborative arms.",
       "hardware": [
         "FAIRINO collaborative robot arms",
-        "FAIRINO FR5"
+        "FAIRINO FR3",
+        "FAIRINO FR5",
+        "FAIRINO FR10",
+        "FAIRINO FR16",
+        "FAIRINO FR20",
+        "FAIRINO FR30"
       ],
       "ros2_native": true,
       "source_status": "official",
@@ -517,11 +1267,927 @@
         {
           "type": "documentation",
           "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/blob/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino_hardware_v4_0_2/CMakeLists.txt"
+        },
+        {
+          "type": "documentation",
+          "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino_description/urdf"
         }
-      ]
+      ],
+      "compatibility": {
+        "vendor": "FAIRINO",
+        "software_name": "Robot software",
+        "checked_at": "2026-12-21",
+        "summary": "Look up the software version on your robot. The current driver release has packages for 12 versions, from 3.8.2.11 to 4.0.2. Software 4.0.1 is blocked. The driver asks for 4.0.1.1.",
+        "rows": [
+          {
+            "robot_software": [
+              "4.0.2"
+            ],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": "fairino_hardware_v4_0_2",
+                "version": "V3.0.0.1_RobotV4.0.2",
+                "ros_distribution": "Humble",
+                "ubuntu": "22.04",
+                "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/37a337b2cec40256389a0c342b1a7727d2c7159f"
+              },
+              {
+                "package": "fairino_hardware_v4_0_2",
+                "version": "V3.0.0.1_RobotV4.0.2_ubuntu24.04",
+                "ros_distribution": null,
+                "ubuntu": "24.04",
+                "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/1bc65b3138e7e2a064bc75649cb50152b668268c"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "C++ SDK",
+                "version": "2.4.2",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-cpp-sdk/tree/24cb86bc1b5868357c6277761c48f21e3d87954b"
+              },
+              {
+                "name": "Python SDK",
+                "version": "2.3.2",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-python-sdk/tree/ac543e974e9a622ee22f3b1a86242ba09d64c7cc"
+              }
+            ],
+            "note": "",
+            "sources": [
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino_hardware_v4_0_2"
+            ]
+          },
+          {
+            "robot_software": [
+              "4.0.1.1"
+            ],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": "fairino_hardware_v4_0_1",
+                "version": "V3.0.0.1_RobotV4.0.2",
+                "ros_distribution": "Humble",
+                "ubuntu": "22.04",
+                "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/37a337b2cec40256389a0c342b1a7727d2c7159f"
+              },
+              {
+                "package": "fairino_hardware_v4_0_1",
+                "version": "V3.0.0.1_RobotV4.0.2_ubuntu24.04",
+                "ros_distribution": null,
+                "ubuntu": "24.04",
+                "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/1bc65b3138e7e2a064bc75649cb50152b668268c"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "C++ SDK",
+                "version": "2.4.1",
+                "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/blob/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino_hardware_v4_0_1/libfairino/lib/libfairino.so.2.4.1"
+              },
+              {
+                "name": "Python SDK",
+                "version": "2.3.1",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-python-sdk/tree/89204483fb250a06094151c45fe2476f7a02ee04"
+              }
+            ],
+            "note": "Python SDK 2.3.1 is tagged for 4.0.1, not for 4.0.1.1.",
+            "sources": [
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino_hardware_v4_0_1"
+            ]
+          },
+          {
+            "robot_software": [
+              "4.0.1"
+            ],
+            "status": "blocked",
+            "drivers": [],
+            "sdks": [
+              {
+                "name": "C++ SDK",
+                "version": "2.4.1",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-cpp-sdk/tree/2c849cc672d633a814bac2dbe3f8e94d31d756ef"
+              },
+              {
+                "name": "Python SDK",
+                "version": "2.3.1",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-python-sdk/tree/89204483fb250a06094151c45fe2476f7a02ee04"
+              }
+            ],
+            "note": "The driver does not start and asks for 4.0.1.1.",
+            "sources": [
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/blob/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino_hardware/src/fairino_version.cpp#L334-L346"
+            ]
+          },
+          {
+            "robot_software": [
+              "4.0.0"
+            ],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": "fairino_hardware_v4_0_0",
+                "version": "V3.0.0.1_RobotV4.0.2",
+                "ros_distribution": "Humble",
+                "ubuntu": "22.04",
+                "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/37a337b2cec40256389a0c342b1a7727d2c7159f"
+              },
+              {
+                "package": "fairino_hardware_v4_0_0",
+                "version": "V3.0.0.1_RobotV4.0.2_ubuntu24.04",
+                "ros_distribution": null,
+                "ubuntu": "24.04",
+                "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/1bc65b3138e7e2a064bc75649cb50152b668268c"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "C++ SDK",
+                "version": "2.4.0",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-cpp-sdk/tree/08b8531fe63375c0cde40ed2db4d1211cbd2e70a"
+              },
+              {
+                "name": "Python SDK",
+                "version": "2.3.0",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-python-sdk/tree/9541beaab0662dc8c267c0b9ba925aaf14858a77"
+              }
+            ],
+            "note": "",
+            "sources": [
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino_hardware_v4_0_0"
+            ]
+          },
+          {
+            "robot_software": [
+              "3.9.9"
+            ],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": "fairino_hardware_v3_9_9",
+                "version": "V3.0.0.1_RobotV4.0.2",
+                "ros_distribution": "Humble",
+                "ubuntu": "22.04",
+                "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/37a337b2cec40256389a0c342b1a7727d2c7159f"
+              },
+              {
+                "package": "fairino_hardware_v3_9_9",
+                "version": "V3.0.0.1_RobotV4.0.2_ubuntu24.04",
+                "ros_distribution": null,
+                "ubuntu": "24.04",
+                "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/1bc65b3138e7e2a064bc75649cb50152b668268c"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "C++ SDK",
+                "version": "2.3.9",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-cpp-sdk/tree/1fa05fd4cfa4db7f61d356522c958b84a7b33227"
+              },
+              {
+                "name": "Python SDK",
+                "version": "2.2.9",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-python-sdk/tree/6424f79b581cb5113f604799773314dc10dde411"
+              }
+            ],
+            "note": "",
+            "sources": [
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino_hardware_v3_9_9"
+            ]
+          },
+          {
+            "robot_software": [
+              "3.9.8"
+            ],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": "fairino_hardware_v3_9_8",
+                "version": "V3.0.0.1_RobotV4.0.2",
+                "ros_distribution": "Humble",
+                "ubuntu": "22.04",
+                "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/37a337b2cec40256389a0c342b1a7727d2c7159f"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "C++ SDK",
+                "version": "2.3.8",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-cpp-sdk/tree/307b7cc64425a78a5e43c1f935fac2d21b86d772"
+              },
+              {
+                "name": "Python SDK",
+                "version": "2.2.8",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-python-sdk/tree/563ae32bb3348585c28cf870e293acf7ba6bb286"
+              }
+            ],
+            "note": "",
+            "sources": [
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino_hardware_v3_9_8"
+            ]
+          },
+          {
+            "robot_software": [
+              "3.9.7"
+            ],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": "fairino_hardware_v3_9_7",
+                "version": "V3.0.0.1_RobotV4.0.2",
+                "ros_distribution": "Humble",
+                "ubuntu": "22.04",
+                "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/37a337b2cec40256389a0c342b1a7727d2c7159f"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "C++ SDK",
+                "version": "2.3.7",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-cpp-sdk/tree/0553c35d760a4e76c9b8d2fc0208ca83e6d731cd"
+              },
+              {
+                "name": "Python SDK",
+                "version": "2.2.7",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-python-sdk/tree/d3c93a79d92d73fc276d0ab9d62a27b3d44d08cc"
+              }
+            ],
+            "note": "",
+            "sources": [
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino_hardware_v3_9_7"
+            ]
+          },
+          {
+            "robot_software": [
+              "3.9.6"
+            ],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": "fairino_hardware_v3_9_6",
+                "version": "V3.0.0.1_RobotV4.0.2",
+                "ros_distribution": "Humble",
+                "ubuntu": "22.04",
+                "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/37a337b2cec40256389a0c342b1a7727d2c7159f"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "C++ SDK",
+                "version": "2.3.6",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-cpp-sdk/tree/01f9ce7e178747b16ff1ff79afd24c14f5c8d454"
+              },
+              {
+                "name": "Python SDK",
+                "version": "2.2.6",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-python-sdk/tree/2e2c6c2220bbdcc5c116b2c831ee70a0ca1c0a8a"
+              }
+            ],
+            "note": "",
+            "sources": [
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino_hardware_v3_9_6"
+            ]
+          },
+          {
+            "robot_software": [
+              "3.9.5"
+            ],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": "fairino_hardware_v3_9_5",
+                "version": "V3.0.0.1_RobotV4.0.2",
+                "ros_distribution": "Humble",
+                "ubuntu": "22.04",
+                "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/37a337b2cec40256389a0c342b1a7727d2c7159f"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "C++ SDK",
+                "version": "2.3.5",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-cpp-sdk/tree/9cf2d84fbc8c5b4f3677c7fd647a241f41229701"
+              },
+              {
+                "name": "Python SDK",
+                "version": "2.2.5",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-python-sdk/tree/be272581c2ab65f6577f13ee7d0f676c89ab7a25"
+              }
+            ],
+            "note": "",
+            "sources": [
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino_hardware_v3_9_5"
+            ]
+          },
+          {
+            "robot_software": [
+              "3.9.4"
+            ],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": "fairino_hardware_v3_9_4",
+                "version": "V3.0.0.1_RobotV4.0.2",
+                "ros_distribution": "Humble",
+                "ubuntu": "22.04",
+                "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/37a337b2cec40256389a0c342b1a7727d2c7159f"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "C++ SDK",
+                "version": "2.3.4",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-cpp-sdk/tree/c8eeb10fef04ebfca29eb066aaf40e68ea908c01"
+              },
+              {
+                "name": "Python SDK",
+                "version": "2.2.4",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-python-sdk/tree/d509a2df89050607bc828993b2633923c0c546a3"
+              }
+            ],
+            "note": "",
+            "sources": [
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino_hardware_v3_9_4"
+            ]
+          },
+          {
+            "robot_software": [
+              "3.9.3"
+            ],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": "fairino_hardware",
+                "version": "V3.0.0_RobotV3.9.3",
+                "ros_distribution": null,
+                "ubuntu": null,
+                "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/564d011cecfe9d707a315052fcf46714a5eee8c0"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "C++ SDK",
+                "version": "2.3.3",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-cpp-sdk/tree/98b89845fac6e8607de3bc69aa59971050231f65"
+              },
+              {
+                "name": "Python SDK",
+                "version": "2.2.3",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-python-sdk/tree/71ffb0c43356679efc6b1608c0c448d67a7e04d0"
+              }
+            ],
+            "note": "",
+            "sources": [
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/564d011cecfe9d707a315052fcf46714a5eee8c0/fairino_hardware"
+            ]
+          },
+          {
+            "robot_software": [
+              "3.9.2"
+            ],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": "fairino_hardware",
+                "version": "V3.0.0_RobotV3.9.2",
+                "ros_distribution": null,
+                "ubuntu": null,
+                "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/b6de550dd695ab15c56c1ae5f700f499202a80d2"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "C++ SDK",
+                "version": "2.3.2",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-cpp-sdk/tree/2ba16e2373a541d4880cb970f421bbd249a749c1"
+              },
+              {
+                "name": "Python SDK",
+                "version": "2.2.2",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-python-sdk/tree/6471a3728dc08abe896372da841f158ac0e2abf7"
+              }
+            ],
+            "note": "",
+            "sources": [
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/b6de550dd695ab15c56c1ae5f700f499202a80d2/fairino_hardware"
+            ]
+          },
+          {
+            "robot_software": [
+              "3.9.1"
+            ],
+            "status": "none",
+            "drivers": [],
+            "sdks": [
+              {
+                "name": "Python SDK",
+                "version": "2.2.1",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-python-sdk/tree/060c68bb85f05d0097cc5efa360ddc61d6bb72e0"
+              }
+            ],
+            "note": "No ROS 2 package or tag names this version.",
+            "sources": [
+              "https://github.com/FAIR-INNOVATION/fairino-python-sdk/tree/060c68bb85f05d0097cc5efa360ddc61d6bb72e0"
+            ]
+          },
+          {
+            "robot_software": [
+              "3.9.0.1"
+            ],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": "fairino_hardware_v3_9_0_1",
+                "version": "V3.0.0.1_RobotV4.0.2",
+                "ros_distribution": "Humble",
+                "ubuntu": "22.04",
+                "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/37a337b2cec40256389a0c342b1a7727d2c7159f"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "C++ SDK",
+                "version": "2.3.0",
+                "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/blob/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino_hardware_v3_9_0_1/libfairino/lib/libfairino.so.2.3.0"
+              }
+            ],
+            "note": "",
+            "sources": [
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino_hardware_v3_9_0_1"
+            ]
+          },
+          {
+            "robot_software": [
+              "3.9.0"
+            ],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": "fairino_hardware_v3_9_0",
+                "version": "V3.0.0.1_RobotV4.0.2",
+                "ros_distribution": "Humble",
+                "ubuntu": "22.04",
+                "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/37a337b2cec40256389a0c342b1a7727d2c7159f"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "C++ SDK",
+                "version": "2.3.0",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-cpp-sdk/tree/8226ada21d3a64f3ee1ef4f2bdd50691bfe7348e"
+              },
+              {
+                "name": "Python SDK",
+                "version": "2.2.0",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-python-sdk/tree/8479c9d19f432cee5a63219d8d4234066a9deb2f"
+              }
+            ],
+            "note": "",
+            "sources": [
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino_hardware_v3_9_0"
+            ]
+          },
+          {
+            "robot_software": [
+              "3.8.7.1"
+            ],
+            "status": "none",
+            "drivers": [],
+            "sdks": [
+              {
+                "name": "C++ SDK",
+                "version": "2.2.7",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-cpp-sdk/tree/42b60281239123e0b3d4ea38f989159244879b34"
+              },
+              {
+                "name": "Python SDK",
+                "version": "2.1.7.1",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-python-sdk/tree/55bcce6e7eab6a3ae45ddb0391e580ee06892248"
+              }
+            ],
+            "note": "No ROS 2 package or tag names this version.",
+            "sources": [
+              "https://github.com/FAIR-INNOVATION/fairino-cpp-sdk/tree/42b60281239123e0b3d4ea38f989159244879b34"
+            ]
+          },
+          {
+            "robot_software": [
+              "3.8.7"
+            ],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": "fairino_hardware",
+                "version": "V3.0.0_RobotV3.8.7",
+                "ros_distribution": null,
+                "ubuntu": null,
+                "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/be9ef42c932bc60af6ce51922a39fc8e4230cf84"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "C++ SDK",
+                "version": "2.2.7",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-cpp-sdk/tree/cd0716b6f10941cb9e1c19f643b8774c87045e61"
+              },
+              {
+                "name": "Python SDK",
+                "version": "2.1.7",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-python-sdk/tree/df8089c1d9e4035e9b3c82cf13935330a64b9c57"
+              }
+            ],
+            "note": "",
+            "sources": [
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/be9ef42c932bc60af6ce51922a39fc8e4230cf84/fairino_hardware"
+            ]
+          },
+          {
+            "robot_software": [
+              "3.8.6"
+            ],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": "fairino_hardware",
+                "version": "V3.0.0_RobotV3.8.6",
+                "ros_distribution": null,
+                "ubuntu": null,
+                "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/3bad0abdf991194fde160f950c7f28d3412520c8"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "C++ SDK",
+                "version": "2.2.6",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-cpp-sdk/tree/d56029212732999a2643d7bc077eaf5de1ddb858"
+              },
+              {
+                "name": "Python SDK",
+                "version": "2.1.6",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-python-sdk/tree/c956ecb01b9f875325c9b42ce70b381875ac2afe"
+              }
+            ],
+            "note": "",
+            "sources": [
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/3bad0abdf991194fde160f950c7f28d3412520c8/fairino_hardware"
+            ]
+          },
+          {
+            "robot_software": [
+              "3.8.5"
+            ],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": "fairino_hardware",
+                "version": "V3.0.0_RobotV3.8.5",
+                "ros_distribution": null,
+                "ubuntu": null,
+                "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/f92265472a241996ef2baa76dfc6a6d68cb5571b"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "C++ SDK",
+                "version": "2.2.5",
+                "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/blob/f92265472a241996ef2baa76dfc6a6d68cb5571b/fairino_hardware/libfairino/lib/libfairino.so.2.2.5"
+              },
+              {
+                "name": "Python SDK",
+                "version": "2.1.5",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-python-sdk/tree/f2d762e37f0e9c18d63340eba5972bdb81159276"
+              }
+            ],
+            "note": "",
+            "sources": [
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/f92265472a241996ef2baa76dfc6a6d68cb5571b/fairino_hardware"
+            ]
+          },
+          {
+            "robot_software": [
+              "3.8.4"
+            ],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": "fairino_hardware",
+                "version": "V3.0.0_RobotV3.8.4",
+                "ros_distribution": null,
+                "ubuntu": null,
+                "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/319777cda34ecfd9d86b7b427d8b5a69fde25929"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "C++ SDK",
+                "version": "2.2.4",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-cpp-sdk/tree/9543a2d9abd0c8804317af2b1055519769d93c8e"
+              },
+              {
+                "name": "Python SDK",
+                "version": "2.1.4",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-python-sdk/tree/dc55385ae889696d90cd01236f873b5ad1271aea"
+              }
+            ],
+            "note": "",
+            "sources": [
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/319777cda34ecfd9d86b7b427d8b5a69fde25929/fairino_hardware"
+            ]
+          },
+          {
+            "robot_software": [
+              "3.8.3"
+            ],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": "fairino_hardware",
+                "version": "V3.0.0_RobotV3.8.3",
+                "ros_distribution": null,
+                "ubuntu": null,
+                "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/c6c7c82a1180e6bb8c7a15e03c0f21910c6a3dea"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "C++ SDK",
+                "version": "2.2.3",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-cpp-sdk/tree/86a399ead31aa6571e38e89890c35051f7c087b1"
+              },
+              {
+                "name": "Python SDK",
+                "version": "2.1.3",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-python-sdk/tree/50e883421eb55fa019f154567e68ac5358cbb426"
+              }
+            ],
+            "note": "",
+            "sources": [
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/c6c7c82a1180e6bb8c7a15e03c0f21910c6a3dea/fairino_hardware"
+            ]
+          },
+          {
+            "robot_software": [
+              "3.8.2.11"
+            ],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": "fairino_hardware_v3_8_2_11",
+                "version": "V3.0.0.1_RobotV4.0.2",
+                "ros_distribution": "Humble",
+                "ubuntu": "22.04",
+                "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/37a337b2cec40256389a0c342b1a7727d2c7159f"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "C++ SDK",
+                "version": "2.2.2",
+                "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/blob/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino_hardware_v3_8_2_11/libfairino/lib/libfairino.so.2.2.2"
+              }
+            ],
+            "note": "",
+            "sources": [
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino_hardware_v3_8_2_11"
+            ]
+          },
+          {
+            "robot_software": [
+              "3.8.2"
+            ],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": "fairino_hardware",
+                "version": "V3.0.0_RobotV3.8.2",
+                "ros_distribution": null,
+                "ubuntu": null,
+                "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/b2b072192dea21cc0d2108810c43c5355504ef01"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "C++ SDK",
+                "version": "2.2.2",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-cpp-sdk/tree/5a973ec9afdade8ebeb05ba2f20856afaaf31036"
+              },
+              {
+                "name": "Python SDK",
+                "version": "2.1.2",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-python-sdk/tree/1bb03c78707a3337cf1b6d7dad44cc23d093e2d1"
+              }
+            ],
+            "note": "",
+            "sources": [
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/b2b072192dea21cc0d2108810c43c5355504ef01/fairino_hardware"
+            ]
+          },
+          {
+            "robot_software": [
+              "3.8.1"
+            ],
+            "status": "none",
+            "drivers": [],
+            "sdks": [
+              {
+                "name": "C++ SDK",
+                "version": "2.2.1",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-cpp-sdk/tree/16999e9a8250da2439d5a92211e3a07945ec52d1"
+              },
+              {
+                "name": "Python SDK",
+                "version": "2.1.1",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-python-sdk/tree/de4da275c62e52c22ed1f1b5874f8baf3820201f"
+              }
+            ],
+            "note": "No ROS 2 package or tag names this version.",
+            "sources": [
+              "https://github.com/FAIR-INNOVATION/fairino-cpp-sdk/tree/16999e9a8250da2439d5a92211e3a07945ec52d1"
+            ]
+          },
+          {
+            "robot_software": [
+              "3.8.0"
+            ],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": "fairino_hardware",
+                "version": "V3.0.0_RobotV3.8.0",
+                "ros_distribution": null,
+                "ubuntu": null,
+                "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/7c683cf63f2c94587a5197c67fd0a80dc886b7ad"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "C++ SDK",
+                "version": "2.2.0",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-cpp-sdk/tree/4977c70cd62055a69b1cc1a387bc9ed85baacce0"
+              },
+              {
+                "name": "Python SDK",
+                "version": "2.1.0",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-python-sdk/tree/ce3e2aa46dddec21a7e366d2ed92b90f27ab036e"
+              }
+            ],
+            "note": "The driver itself contains C++ SDK 2.1.7.",
+            "sources": [
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/7c683cf63f2c94587a5197c67fd0a80dc886b7ad/fairino_hardware"
+            ]
+          },
+          {
+            "robot_software": [
+              "3.7.8"
+            ],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": "fairino_hardware",
+                "version": "V3.0.0_RobotV3.7.8",
+                "ros_distribution": null,
+                "ubuntu": null,
+                "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/3389e77a40116147b3eb904ec9580c93a11ffdd1"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "C++ SDK",
+                "version": "2.1.8",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-cpp-sdk/tree/721134ab7d09df58c4856109b7494923521a15ab"
+              },
+              {
+                "name": "Python SDK",
+                "version": "2.0.8",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-python-sdk/tree/6565f333619c5cbf55855bb88463ecebbd98598c"
+              }
+            ],
+            "note": "The driver itself contains C++ SDK 2.1.4.",
+            "sources": [
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/3389e77a40116147b3eb904ec9580c93a11ffdd1/fairino_hardware"
+            ]
+          },
+          {
+            "robot_software": [
+              "3.7.7"
+            ],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": "fairino_hardware",
+                "version": "V3.0.0_RobotV3.7.7",
+                "ros_distribution": null,
+                "ubuntu": null,
+                "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/f28356b9f9cdf680c3f64bdc8a6a8d2fd5e901e6"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "C++ SDK",
+                "version": "2.1.7",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-cpp-sdk/tree/4d99addf3dccf5895ca4fb9f24a583cc291961c7"
+              }
+            ],
+            "note": "The driver itself contains C++ SDK 2.1.4.",
+            "sources": [
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/f28356b9f9cdf680c3f64bdc8a6a8d2fd5e901e6/fairino_hardware"
+            ]
+          },
+          {
+            "robot_software": [
+              "3.7.6"
+            ],
+            "status": "listed",
+            "drivers": [
+              {
+                "package": "fairino_hardware",
+                "version": "V3.0.0_RobotV3.7.6",
+                "ros_distribution": null,
+                "ubuntu": null,
+                "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/f706004627556fff8869dbb365f52132245a451e"
+              }
+            ],
+            "sdks": [
+              {
+                "name": "C++ SDK",
+                "version": "2.1.6",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-cpp-sdk/tree/e78dca752a631833974708681c90367ee77f7f00"
+              },
+              {
+                "name": "Python SDK",
+                "version": "2.0.6",
+                "url": "https://github.com/FAIR-INNOVATION/fairino-python-sdk/tree/62add0e6b7c7d2e157beaaa4485042c9d54e1f84"
+              }
+            ],
+            "note": "The driver itself contains C++ SDK 2.1.4.",
+            "sources": [
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/f706004627556fff8869dbb365f52132245a451e/fairino_hardware"
+            ]
+          }
+        ],
+        "commands": [
+          {
+            "label": "Current release, Ubuntu 22.04",
+            "command": "git clone --branch V3.0.0.1_RobotV4.0.2 --depth 1 https://github.com/FAIR-INNOVATION/frcobot_ros2.git",
+            "source": null
+          },
+          {
+            "label": "Current release, Ubuntu 24.04",
+            "command": "git clone --branch V3.0.0.1_RobotV4.0.2_ubuntu24.04 --depth 1 https://github.com/FAIR-INNOVATION/frcobot_ros2.git",
+            "source": null
+          },
+          {
+            "label": "Older release, here for robot software 3.9.2",
+            "command": "git clone --branch V3.0.0_RobotV3.9.2 --depth 1 https://github.com/FAIR-INNOVATION/frcobot_ros2.git",
+            "source": null
+          }
+        ],
+        "guide": "https://fairino-doc-en.readthedocs.io/latest/ROSGuide/ros2guide.html",
+        "functions": [],
+        "notes": [
+          {
+            "title": "Software 4.0.1 is blocked",
+            "message": "检测到版本 4.0.1，已屏蔽启动（仅支持 4.0.1.1）",
+            "text": "In English: version 4.0.1 detected, start blocked, only 4.0.1.1 is supported. The driver has this message only in Chinese. The block is in every release since V3.0.0_RobotV4.0.1.1, for Ubuntu 22.04 and 24.04. The release has packages for 4.0.1.1 and 4.0.2.",
+            "sources": [
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/blob/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino_hardware/src/fairino_version.cpp#L334-L346",
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/blob/1bc65b3138e7e2a064bc75649cb50152b668268c/fairino_hardware/src/fairino_version.cpp#L334-L346",
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/blob/eb6d7ce40071aeb1a0c06e40e95f3be46bd7594e/fairino_hardware/src/fairino_version.cpp#L334-L337"
+            ]
+          },
+          {
+            "title": "No package for your version",
+            "message": "错误：未找到与当前机械臂软件版本号匹配的 fairino_hardware",
+            "text": "In English: No fairino_hardware found that matches the current robot arm software version number. The English text is in the code, but the default build prints the Chinese one. Use the release that the table lists for your robot.",
+            "sources": [
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/blob/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino_hardware/src/fairino_version.cpp#L463-L477",
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/blob/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino_hardware/src/fairino_version.cpp#L53",
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/blob/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino_hardware/include/fairino_version_pkg/fairino_version.hpp#L73-L74"
+            ]
+          },
+          {
+            "title": "How the driver picks the package",
+            "message": null,
+            "text": "The node ros2_cmd_server in fairino_hardware asks the robot for its software version and starts the package with that number. If a version with four parts has no package, it uses the first three parts. So 4.0.1.1 runs fairino_hardware_v4_0_1.",
+            "sources": [
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/blob/37a337b2cec40256389a0c342b1a7727d2c7159f/fairino_hardware/src/fairino_version.cpp#L348-L366"
+            ]
+          },
+          {
+            "title": "Ubuntu 24.04 covers four versions",
+            "message": null,
+            "text": "The release for Ubuntu 24.04 has packages for 3.9.9, 4.0.0, 4.0.1.1 and 4.0.2. Its README names no ROS 2 distribution. For Ubuntu 22.04 the manual recommends Humble.",
+            "sources": [
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/1bc65b3138e7e2a064bc75649cb50152b668268c",
+              "https://github.com/FAIR-INNOVATION/frcobot_ros2/blob/1bc65b3138e7e2a064bc75649cb50152b668268c/README.md?plain=1#L3",
+              "https://fairino-doc-en.readthedocs.io/latest/ROSGuide/ros2guide.html"
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "TurtleBot3",
+      "slug": "turtlebot3",
       "repo": "ROBOTIS-GIT/turtlebot3",
       "url": "https://github.com/ROBOTIS-GIT/turtlebot3",
       "category": "mobile-bases-and-robots",
@@ -564,6 +2230,7 @@
     },
     {
       "name": "Clearpath Common",
+      "slug": "clearpath-common",
       "repo": "clearpathrobotics/clearpath_common",
       "url": "https://github.com/clearpathrobotics/clearpath_common",
       "category": "mobile-bases-and-robots",
@@ -606,6 +2273,7 @@
     },
     {
       "name": "Clearpath Robot",
+      "slug": "clearpath-robot",
       "repo": "clearpathrobotics/clearpath_robot",
       "url": "https://github.com/clearpathrobotics/clearpath_robot",
       "category": "mobile-bases-and-robots",
@@ -648,6 +2316,7 @@
     },
     {
       "name": "TurtleBot 4 Robot",
+      "slug": "turtlebot4",
       "repo": "turtlebot/turtlebot4_robot",
       "url": "https://github.com/turtlebot/turtlebot4_robot",
       "category": "mobile-bases-and-robots",
@@ -690,6 +2359,7 @@
     },
     {
       "name": "LinoRobot 2",
+      "slug": "linorobot2",
       "repo": "linorobot/linorobot2",
       "url": "https://github.com/linorobot/linorobot2",
       "category": "mobile-bases-and-robots",
@@ -734,6 +2404,7 @@
     },
     {
       "name": "ROSbot ROS",
+      "slug": "husarion-rosbot",
       "repo": "husarion/rosbot_ros",
       "url": "https://github.com/husarion/rosbot_ros",
       "category": "mobile-bases-and-robots",
@@ -778,6 +2449,7 @@
     },
     {
       "name": "Scout ROS 2",
+      "slug": "agilex-scout",
       "repo": "agilexrobotics/scout_ros2",
       "url": "https://github.com/agilexrobotics/scout_ros2",
       "category": "mobile-bases-and-robots",
@@ -820,6 +2492,7 @@
     },
     {
       "name": "Hunter ROS 2",
+      "slug": "agilex-hunter",
       "repo": "agilexrobotics/hunter_ros2",
       "url": "https://github.com/agilexrobotics/hunter_ros2",
       "category": "mobile-bases-and-robots",
@@ -858,6 +2531,7 @@
     },
     {
       "name": "RealSense ROS",
+      "slug": "realsense",
       "repo": "realsenseai/realsense-ros",
       "url": "https://github.com/realsenseai/realsense-ros",
       "category": "cameras-and-rgb-d",
@@ -906,6 +2580,7 @@
     },
     {
       "name": "ZED ROS 2 Wrapper",
+      "slug": "zed",
       "repo": "stereolabs/zed-ros2-wrapper",
       "url": "https://github.com/stereolabs/zed-ros2-wrapper",
       "category": "cameras-and-rgb-d",
@@ -948,6 +2623,7 @@
     },
     {
       "name": "DepthAI ROS",
+      "slug": "depthai",
       "repo": "luxonis/depthai-ros",
       "url": "https://github.com/luxonis/depthai-ros",
       "category": "cameras-and-rgb-d",
@@ -987,6 +2663,7 @@
     },
     {
       "name": "Zivid ROS",
+      "slug": "zivid",
       "repo": "zivid/zivid-ros",
       "url": "https://github.com/zivid/zivid-ros",
       "category": "cameras-and-rgb-d",
@@ -1029,6 +2706,7 @@
     },
     {
       "name": "Orbbec SDK ROS 2",
+      "slug": "orbbec",
       "repo": "orbbec/OrbbecSDK_ROS2",
       "url": "https://github.com/orbbec/OrbbecSDK_ROS2",
       "category": "cameras-and-rgb-d",
@@ -1071,6 +2749,7 @@
     },
     {
       "name": "USB Cam",
+      "slug": "usb-cam",
       "repo": "ros-drivers/usb_cam",
       "url": "https://github.com/ros-drivers/usb_cam",
       "category": "cameras-and-rgb-d",
@@ -1105,6 +2784,7 @@
     },
     {
       "name": "Image Pipeline",
+      "slug": "image-pipeline",
       "repo": "ros-perception/image_pipeline",
       "url": "https://github.com/ros-perception/image_pipeline",
       "category": "cameras-and-rgb-d",
@@ -1151,6 +2831,7 @@
     },
     {
       "name": "Velodyne",
+      "slug": "velodyne",
       "repo": "ros-drivers/velodyne",
       "url": "https://github.com/ros-drivers/velodyne",
       "category": "lidar",
@@ -1193,6 +2874,7 @@
     },
     {
       "name": "Hokuyo URG Node",
+      "slug": "hokuyo-urg",
       "repo": "ros-drivers/urg_node",
       "url": "https://github.com/ros-drivers/urg_node",
       "category": "lidar",
@@ -1227,6 +2909,7 @@
     },
     {
       "name": "YDLIDAR ROS 2 Driver",
+      "slug": "ydlidar",
       "repo": "YDLIDAR/ydlidar_ros2_driver",
       "url": "https://github.com/YDLIDAR/ydlidar_ros2_driver",
       "category": "lidar",
@@ -1257,6 +2940,7 @@
     },
     {
       "name": "SICK Scan XD",
+      "slug": "sick",
       "repo": "SICKAG/sick_scan_xd",
       "url": "https://github.com/SICKAG/sick_scan_xd",
       "category": "lidar",
@@ -1296,6 +2980,7 @@
     },
     {
       "name": "SLLIDAR ROS 2",
+      "slug": "slamtec",
       "repo": "Slamtec/sllidar_ros2",
       "url": "https://github.com/Slamtec/sllidar_ros2",
       "category": "lidar",
@@ -1331,6 +3016,7 @@
     },
     {
       "name": "Livox ROS Driver 2",
+      "slug": "livox",
       "repo": "Livox-SDK/livox_ros_driver2",
       "url": "https://github.com/Livox-SDK/livox_ros_driver2",
       "category": "lidar",
@@ -1365,6 +3051,7 @@
     },
     {
       "name": "Ouster ROS",
+      "slug": "ouster",
       "repo": "ouster-lidar/ouster-ros",
       "url": "https://github.com/ouster-lidar/ouster-ros",
       "category": "lidar",
@@ -1402,6 +3089,7 @@
     },
     {
       "name": "RoboSense LiDAR SDK",
+      "slug": "robosense",
       "repo": "RoboSense-LiDAR/rslidar_sdk",
       "url": "https://github.com/RoboSense-LiDAR/rslidar_sdk",
       "category": "lidar",
@@ -1436,6 +3124,7 @@
     },
     {
       "name": "ROS 2 Ouster Drivers",
+      "slug": "ouster-community",
       "repo": "ros-drivers/ros2_ouster_drivers",
       "url": "https://github.com/ros-drivers/ros2_ouster_drivers",
       "category": "lidar",
@@ -1474,6 +3163,7 @@
     },
     {
       "name": "ERDI ROS 2 Rangefinder",
+      "slug": "erdi",
       "repo": "ErdiTech/erdi_lrf_driver",
       "url": "https://github.com/ErdiTech/erdi_lrf_driver",
       "category": "lidar",
@@ -1516,6 +3206,7 @@
     },
     {
       "name": "MicroStrain Inertial",
+      "slug": "microstrain",
       "repo": "LORD-MicroStrain/microstrain_inertial",
       "url": "https://github.com/LORD-MicroStrain/microstrain_inertial",
       "category": "imu-and-positioning",
@@ -1563,6 +3254,7 @@
     },
     {
       "name": "NMEA NavSat Driver",
+      "slug": "nmea-navsat",
       "repo": "ros-drivers/nmea_navsat_driver",
       "url": "https://github.com/ros-drivers/nmea_navsat_driver",
       "category": "imu-and-positioning",
@@ -1598,6 +3290,7 @@
     },
     {
       "name": "SBG ROS 2 Driver",
+      "slug": "sbg",
       "repo": "SBG-Systems/sbg_ros2_driver",
       "url": "https://github.com/SBG-Systems/sbg_ros2_driver",
       "category": "imu-and-positioning",
@@ -1634,6 +3327,7 @@
     },
     {
       "name": "Fixposition Driver",
+      "slug": "fixposition",
       "repo": "fixposition/fixposition_driver",
       "url": "https://github.com/fixposition/fixposition_driver",
       "category": "imu-and-positioning",
@@ -1676,6 +3370,7 @@
     },
     {
       "name": "Robotiq ROS 2 Grippers",
+      "slug": "robotiq",
       "repo": "robotiq/robotiq-ros",
       "url": "https://github.com/robotiq/robotiq-ros",
       "category": "grippers-and-end-effectors",
@@ -1721,6 +3416,7 @@
     },
     {
       "name": "PickNik Robotiq Gripper",
+      "slug": "robotiq-picknik",
       "repo": "PickNikRobotics/ros2_robotiq_gripper",
       "url": "https://github.com/PickNikRobotics/ros2_robotiq_gripper",
       "category": "grippers-and-end-effectors",
@@ -1763,6 +3459,7 @@
     },
     {
       "name": "Robotiq Hand-E Driver",
+      "slug": "robotiq-hand-e",
       "repo": "AGH-CEAI/robotiq_hande_driver",
       "url": "https://github.com/AGH-CEAI/robotiq_hande_driver",
       "category": "grippers-and-end-effectors",
@@ -1797,6 +3494,7 @@
     },
     {
       "name": "DH AG95 Gripper ROS 2",
+      "slug": "dh-ag95",
       "repo": "ian-chuang/dh_ag95_gripper_ros2",
       "url": "https://github.com/ian-chuang/dh_ag95_gripper_ros2",
       "category": "grippers-and-end-effectors",
@@ -1835,6 +3533,7 @@
     },
     {
       "name": "DYNAMIXEL Hardware Interface",
+      "slug": "dynamixel-hardware-interface",
       "repo": "ROBOTIS-GIT/dynamixel_hardware_interface",
       "url": "https://github.com/ROBOTIS-GIT/dynamixel_hardware_interface",
       "category": "actuators-and-motor-controllers",
@@ -1869,6 +3568,7 @@
     },
     {
       "name": "DYNAMIXEL SDK",
+      "slug": "dynamixel-sdk",
       "repo": "ROBOTIS-GIT/DynamixelSDK",
       "url": "https://github.com/ROBOTIS-GIT/DynamixelSDK",
       "category": "actuators-and-motor-controllers",
@@ -1903,6 +3603,7 @@
     },
     {
       "name": "ODrive ros2_control",
+      "slug": "odrive",
       "repo": "Factor-Robotics/odrive_ros2_control",
       "url": "https://github.com/Factor-Robotics/odrive_ros2_control",
       "category": "actuators-and-motor-controllers",
@@ -1945,6 +3646,7 @@
     },
     {
       "name": "ros2_control",
+      "slug": "ros2-control",
       "repo": "ros-controls/ros2_control",
       "url": "https://github.com/ros-controls/ros2_control",
       "category": "control-and-hardware-interfaces",
@@ -1987,6 +3689,7 @@
     },
     {
       "name": "ros2_controllers",
+      "slug": "ros2-controllers",
       "repo": "ros-controls/ros2_controllers",
       "url": "https://github.com/ros-controls/ros2_controllers",
       "category": "control-and-hardware-interfaces",
@@ -2029,6 +3732,7 @@
     },
     {
       "name": "gz_ros2_control",
+      "slug": "gz-ros2-control",
       "repo": "ros-controls/gz_ros2_control",
       "url": "https://github.com/ros-controls/gz_ros2_control",
       "category": "control-and-hardware-interfaces",
@@ -2071,6 +3775,7 @@
     },
     {
       "name": "ROS 2 CANopen",
+      "slug": "canopen",
       "repo": "ros-industrial/ros2_canopen",
       "url": "https://github.com/ros-industrial/ros2_canopen",
       "category": "control-and-hardware-interfaces",

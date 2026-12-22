@@ -28,15 +28,22 @@ ${entries.map(renderEntry).join("\n")}
 export function renderReadme(data) {
   const sections = data.categories.map((category) =>
     renderCategory(category, data.entries.filter((entry) => entry.category === category.id)));
-  const legacy = data.entries.filter((entry) => entry.review_status === "legacy").length;
+  const tables = data.entries.filter((entry) => entry.compatibility && entry.slug !== "fairino")
+    .map((entry) => `[${entry.compatibility.vendor}](${directory}drivers/${entry.slug}/)`);
   return `<h1><a href="${directory}"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="site/readme-dark.png">
   <img alt="Awesome ROS 2 Robot Drivers by EXOKERN" src="site/readme-light.png" width="100%">
 </picture></a></h1>
 
-Find a ROS 2 driver for your robot, gripper or sensor. Browse ${data.entries.length} repositories, including ${legacy} legacy entries.
+**Which ROS 2 driver fits your robot, and which version of it?** Search ${data.entries.length} drivers for arms, mobile bases, cameras, LiDAR and grippers. Every entry shows its source, license and the date of the last check.
 
-**[Search drivers ↗](${directory})** · [JSON](dist/index.json) · [CSV](dist/entries.csv) · [Suggest a driver](https://github.com/Exokern/awesome-ros2-robot-drivers/issues/new?template=suggest-driver.md)
+**[Search by model ↗](${directory})** · [JSON](dist/index.json) · [CSV](dist/entries.csv) · [Suggest a driver](https://github.com/Exokern/awesome-ros2-robot-drivers/issues/new?template=suggest-driver.md)
+
+### Versions matter
+
+FAIRINO arms with software 4.0.1 are refused by the current driver. The message appears only in Chinese and asks for 4.0.1.1. [See the full table](${directory}drivers/fairino/)
+
+More version tables: ${tables.join(" · ")}
 
 ## Hardware
 

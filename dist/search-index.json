@@ -3,26 +3,41 @@
     "name": "Universal Robots ROS 2 Driver",
     "repo": "UniversalRobots/Universal_Robots_ROS2_Driver",
     "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/universal-robots/",
     "category": "industrial-manipulators",
     "hardware": [
       "Universal Robots CB3",
       "Universal Robots e-Series",
+      "Universal Robots PolyScope X",
+      "UR3",
+      "UR5",
+      "UR10",
+      "UR3e",
       "UR5e",
+      "UR7e",
       "UR10e",
-      "Universal Robots PolyScope X"
+      "UR12e",
+      "UR16e",
+      "UR8 Long",
+      "UR15",
+      "UR18",
+      "UR20",
+      "UR30"
     ],
     "ros2_native": true,
     "source_status": "official",
     "review_status": "curated",
     "license": "BSD-3-Clause",
     "last_checked": "2026-12-14",
+    "version_table_checked": "2026-12-21",
     "evidence_count": 7,
-    "search_text": "universal robots ros 2 driver universalrobots universal robots ros2 driver industrial-manipulators official universal robots driver for cb3 polyscope 5 and polyscope x controllers. universal robots cb3 universal robots e-series ur5e ur10e universal robots polyscope x official curated bsd-3-clause match the controller generation and polyscope version to the selected ros 2 branch. check the robot-side prerequisites for that configuration."
+    "search_text": "universal robots ros 2 driver universalrobots universal robots ros2 driver industrial-manipulators official universal robots driver for cb3 polyscope 5 and polyscope x controllers. universal robots cb3 universal robots e-series universal robots polyscope x ur3 ur5 ur10 ur3e ur5e ur7e ur10e ur12e ur16e ur8 long ur15 ur18 ur20 ur30 official curated bsd-3-clause match the controller generation and polyscope version to the selected ros 2 branch. check the robot-side prerequisites for that configuration. universal robots polyscope x 10.7.0 or newer e-series 5.9.4 or newer cb3 3.14.3 or newer 2.17.0 humble 22.04 3.11.0 jazzy 24.04 6.3.1 lyrical 26.04 7.3.0 rolling client library 2.18.0 or newer e-series 5.5.1 to below 5.9.4 cb3 3.12.3 to below 3.14.3 1.3.1 or older e-series below 5.5.1 cb3 below 3.12.3 1.1.0 or older"
   },
   {
     "name": "Franka ROS 2",
     "repo": "frankarobotics/franka_ros2",
     "url": "https://github.com/frankarobotics/franka_ros2",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/franka/",
     "category": "industrial-manipulators",
     "hardware": [
       "Franka research robots",
@@ -33,13 +48,15 @@
     "review_status": "curated",
     "license": "Apache-2.0",
     "last_checked": "2026-12-14",
+    "version_table_checked": "2026-12-21",
     "evidence_count": 7,
-    "search_text": "franka ros 2 frankarobotics franka ros2 industrial-manipulators ros 2 integration packages for franka research robots. franka research robots franka research 3 fr3 official curated apache-2.0 the cited jazzy configuration includes fr3. match the robot generation system version and libfranka release before choosing a branch."
+    "search_text": "franka ros 2 frankarobotics franka ros2 industrial-manipulators ros 2 integration packages for franka research robots. franka research robots franka research 3 fr3 official curated apache-2.0 the cited jazzy configuration includes fr3. match the robot generation system version and libfranka release before choosing a branch. franka 5.9.0 or newer v2.1.0 or newer humble 22.04 v3.1.0 or newer jazzy 24.04 libfranka 0.18.0 or newer 5.7.2 to below 5.9.0 v1.0.0 to below v2.1.0 v2.0.2 or v3.0.0 0.15.0 to below 0.18.0 5.7.0 to below 5.7.2 v0.1.11 to v0.1.15 0.14.1 to below 0.15.0 5.5.0 to below 5.7.0 0.13.3 to below 0.14.0 5.2.0 to below 5.5.0 v0.1.0 to v0.1.15 0.10.0 to below 0.13.3 below 5.2.0 first generation arm fer or panda below 0.10.0 libfranka incompatible library version server version 9 library version 10"
   },
   {
     "name": "FANUC ROS 2 Driver",
     "repo": "FANUC-CORPORATION/fanuc_driver",
     "url": "https://github.com/FANUC-CORPORATION/fanuc_driver",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/fanuc/",
     "category": "industrial-manipulators",
     "hardware": [
       "FANUC robots"
@@ -49,6 +66,7 @@
     "review_status": "curated",
     "license": "Apache-2.0",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 5,
     "search_text": "fanuc ros 2 driver fanuc-corporation fanuc driver industrial-manipulators fanuc ros2 control streaming driver for real and virtual robots. fanuc robots official curated apache-2.0 the main branch targets jazzy. use the separate humble branch for humble and check controller options for the exact arm."
   },
@@ -56,6 +74,7 @@
     "name": "Kinova ROS 2 Kortex",
     "repo": "Kinovarobotics/ros2_kortex",
     "url": "https://github.com/Kinovarobotics/ros2_kortex",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/kinova/",
     "category": "industrial-manipulators",
     "hardware": [
       "Kinova Gen3"
@@ -65,6 +84,7 @@
     "review_status": "curated",
     "license": "BSD-3-Clause",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 6,
     "search_text": "kinova ros 2 kortex kinovarobotics ros2 kortex industrial-manipulators ros 2 driver packages for kinova gen3 arms using the kortex api. kinova gen3 official curated bsd-3-clause match ros 2 and kortex firmware versions. check the distro branch if the application depends on gazebo classic which was removed from main."
   },
@@ -72,38 +92,58 @@
     "name": "xArm ROS 2",
     "repo": "xArm-Developer/xarm_ros2",
     "url": "https://github.com/xArm-Developer/xarm_ros2",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/ufactory/",
     "category": "industrial-manipulators",
     "hardware": [
-      "UFACTORY xArm"
+      "UFACTORY xArm",
+      "xArm5",
+      "xArm6",
+      "xArm7",
+      "Lite6",
+      "UF850"
     ],
     "ros2_native": true,
     "source_status": "official",
     "review_status": "curated",
     "license": "BSD-3-Clause",
     "last_checked": "2026-12-14",
+    "version_table_checked": "2026-12-21",
     "evidence_count": 6,
-    "search_text": "xarm ros 2 xarm-developer xarm ros2 industrial-manipulators ros 2 packages for ufactory xarm robot arms. ufactory xarm official curated bsd-3-clause check the ufactory model and firmware against the selected branch. the mbot demo manifest still has a license placeholder."
+    "search_text": "xarm ros 2 xarm-developer xarm ros2 industrial-manipulators ros 2 packages for ufactory xarm robot arms. ufactory xarm xarm5 xarm6 xarm7 lite6 uf850 official curated bsd-3-clause check the ufactory model and firmware against the selected branch. the mbot demo manifest still has a license placeholder. ufactory xarm branch jazzy jazzy 24.04 branch humble humble 22.04 branch rolling rolling branch galactic galactic 20.04 branch foxy foxy xarm c++ sdk 1.18.2"
   },
   {
     "name": "Doosan Robot 2",
     "repo": "DoosanRobotics/doosan-robot2",
     "url": "https://github.com/DoosanRobotics/doosan-robot2",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/doosan/",
     "category": "industrial-manipulators",
     "hardware": [
-      "Doosan robots"
+      "Doosan robots",
+      "A0509",
+      "A0912",
+      "E0509",
+      "H2017",
+      "H2515",
+      "M0609",
+      "M0617",
+      "M1013",
+      "M1509",
+      "P3020"
     ],
     "ros2_native": true,
     "source_status": "official",
     "review_status": "curated",
     "license": "Apache-2.0",
     "last_checked": "2026-12-14",
-    "evidence_count": 7,
-    "search_text": "doosan robot 2 doosanrobotics doosan-robot2 industrial-manipulators ros 2 packages for doosan robot arms. doosan robots official curated apache-2.0 jazzy uses apache-2.0. the humble root license is bsd-3-clause but its dsr controller2 package declares apache 2.0. check the selected package and branch."
+    "version_table_checked": "2026-12-21",
+    "evidence_count": 8,
+    "search_text": "doosan robot 2 doosanrobotics doosan-robot2 industrial-manipulators ros 2 packages for doosan robot arms. doosan robots a0509 a0912 e0509 h2017 h2515 m0609 m0617 m1013 m1509 p3020 official curated apache-2.0 jazzy uses apache-2.0. the humble root license is bsd-3-clause but its dsr controller2 package declares apache 2.0. check the selected package and branch. doosan 3.4 or newer branch humble drcf ver 3 humble 22.04 branch jazzy drcf ver 3 jazzy 24.04 branch lyrical drcf ver 3 lyrical 26.04 drfl library 3.0 to 3.3 2.x branch humble default build branch jazzy default build branch lyrical default build drcf version drfl version"
   },
   {
     "name": "MotoROS2",
     "repo": "Yaskawa-Global/motoros2",
     "url": "https://github.com/Yaskawa-Global/motoros2",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/yaskawa/",
     "category": "industrial-manipulators",
     "hardware": [
       "Yaskawa Motoman controllers"
@@ -113,6 +153,7 @@
     "review_status": "curated",
     "license": "Apache-2.0",
     "last_checked": "2026-12-16",
+    "version_table_checked": null,
     "evidence_count": 4,
     "search_text": "motoros2 yaskawa-global motoros2 industrial-manipulators ros 2 node for motoplus-compatible yaskawa motoman robot controllers. yaskawa motoman controllers official curated apache-2.0 check controller generation and motoplus requirements. apache-2.0 covers motoros2 itself. check licenses for separate terms on bundled components and documentation."
   },
@@ -120,6 +161,7 @@
     "name": "KUKA RSI Driver",
     "repo": "fzi-forschungszentrum-informatik/kuka_rsi_driver",
     "url": "https://github.com/fzi-forschungszentrum-informatik/kuka_rsi_driver",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/kuka-rsi/",
     "category": "industrial-manipulators",
     "hardware": [
       "KUKA industrial arms"
@@ -129,6 +171,7 @@
     "review_status": "curated",
     "license": "BSD-3-Clause",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 6,
     "search_text": "kuka rsi driver fzi-forschungszentrum-informatik kuka rsi driver industrial-manipulators ros2 control driver for kuka arms using the robot sensor interface. kuka industrial arms community curated bsd-3-clause fzi describes this driver as experimental and reports limited robot coverage. check the tested models and availability of the kuka rsi option."
   },
@@ -136,6 +179,7 @@
     "name": "TM ROS 2",
     "repo": "TechmanRobotInc/tmr_ros2",
     "url": "https://github.com/TechmanRobotInc/tmr_ros2",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/techman/",
     "category": "industrial-manipulators",
     "hardware": [
       "Techman TM robots"
@@ -145,6 +189,7 @@
     "review_status": "curated",
     "license": "BSD-3-Clause",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 6,
     "search_text": "tm ros 2 techmanrobotinc tmr ros2 industrial-manipulators techman ros 2 driver and vision integration for tmflow. techman tm robots official curated bsd-3-clause this humble branch covers tmflow with tm robots. for tmflow 2 and s-series consult the separate tm2 ros2 project and its support matrix."
   },
@@ -152,6 +197,7 @@
     "name": "AUBO ROS 2 Driver",
     "repo": "AuboRobot/aubo_ros2_driver",
     "url": "https://github.com/AuboRobot/aubo_ros2_driver",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/aubo/",
     "category": "industrial-manipulators",
     "hardware": [
       "AUBO robot arms"
@@ -161,6 +207,7 @@
     "review_status": "curated",
     "license": "NOASSERTION",
     "last_checked": "2026-12-16",
+    "version_table_checked": null,
     "evidence_count": 7,
     "search_text": "aubo ros 2 driver auborobot aubo ros2 driver industrial-manipulators ros 2 driver repository for aubo robot arms. aubo robot arms official curated noassertion check the model submodule and controller profile. the driver and message manifests declare bsd-3-clause. the ros joints plan manifest still says todo. confirm its license with aubo before including that package."
   },
@@ -168,23 +215,31 @@
     "name": "FAIRINO ROS 2 Driver",
     "repo": "FAIR-INNOVATION/frcobot_ros2",
     "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/fairino/",
     "category": "industrial-manipulators",
     "hardware": [
       "FAIRINO collaborative robot arms",
-      "FAIRINO FR5"
+      "FAIRINO FR3",
+      "FAIRINO FR5",
+      "FAIRINO FR10",
+      "FAIRINO FR16",
+      "FAIRINO FR20",
+      "FAIRINO FR30"
     ],
     "ros2_native": true,
     "source_status": "official",
     "review_status": "needs-review",
     "license": "NOASSERTION",
     "last_checked": "2026-12-21",
-    "evidence_count": 7,
-    "search_text": "fairino ros 2 driver fair-innovation frcobot ros2 industrial-manipulators ros 2 services and a ros2 control hardware interface for fairino collaborative arms. fairino collaborative robot arms fairino fr5 official needs-review noassertion match the versioned hardware package to the controller software and ros distribution. hardware and message manifests list todo for the license. the fr5 moveit configuration lists bsd. confirm separate terms for the driver and bundled sdk library before reuse or redistribution."
+    "version_table_checked": "2026-12-21",
+    "evidence_count": 8,
+    "search_text": "fairino ros 2 driver fair-innovation frcobot ros2 industrial-manipulators ros 2 services and a ros2 control hardware interface for fairino collaborative arms. fairino collaborative robot arms fairino fr3 fairino fr5 fairino fr10 fairino fr16 fairino fr20 fairino fr30 official needs-review noassertion match the versioned hardware package to the controller software and ros distribution. hardware and message manifests list todo for the license. the fr5 moveit configuration lists bsd. confirm separate terms for the driver and bundled sdk library before reuse or redistribution. fairino 4.0.2 fairino hardware v4 0 2 v3.0.0.1 robotv4.0.2 humble 22.04 v3.0.0.1 robotv4.0.2 ubuntu24.04 24.04 c++ sdk 2.4.2 python sdk 2.3.2 4.0.1.1 fairino hardware v4 0 1 2.4.1 2.3.1 4.0.1 4.0.0 fairino hardware v4 0 0 2.4.0 2.3.0 3.9.9 fairino hardware v3 9 9 2.3.9 2.2.9 3.9.8 fairino hardware v3 9 8 2.3.8 2.2.8 3.9.7 fairino hardware v3 9 7 2.3.7 2.2.7 3.9.6 fairino hardware v3 9 6 2.3.6 2.2.6 3.9.5 fairino hardware v3 9 5 2.3.5 2.2.5 3.9.4 fairino hardware v3 9 4 2.3.4 2.2.4 3.9.3 fairino hardware v3.0.0 robotv3.9.3 2.3.3 2.2.3 3.9.2 v3.0.0 robotv3.9.2 2.2.2 3.9.1 2.2.1 3.9.0.1 fairino hardware v3 9 0 1 3.9.0 fairino hardware v3 9 0 2.2.0 3.8.7.1 2.1.7.1 3.8.7 v3.0.0 robotv3.8.7 2.1.7 3.8.6 v3.0.0 robotv3.8.6 2.1.6 3.8.5 v3.0.0 robotv3.8.5 2.1.5 3.8.4 v3.0.0 robotv3.8.4 2.1.4 3.8.3 v3.0.0 robotv3.8.3 2.1.3 3.8.2.11 fairino hardware v3 8 2 11 3.8.2 v3.0.0 robotv3.8.2 2.1.2 3.8.1 2.1.1 3.8.0 v3.0.0 robotv3.8.0 2.1.0 3.7.8 v3.0.0 robotv3.7.8 2.1.8 2.0.8 3.7.7 v3.0.0 robotv3.7.7 3.7.6 v3.0.0 robotv3.7.6 2.0.6 检测到版本 4.0.1 已屏蔽启动 仅支持 4.0.1.1 错误 未找到与当前机械臂软件版本号匹配的 fairino hardware"
   },
   {
     "name": "TurtleBot3",
     "repo": "ROBOTIS-GIT/turtlebot3",
     "url": "https://github.com/ROBOTIS-GIT/turtlebot3",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/turtlebot3/",
     "category": "mobile-bases-and-robots",
     "hardware": [
       "TurtleBot3"
@@ -194,6 +249,7 @@
     "review_status": "curated",
     "license": "Apache-2.0",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 6,
     "search_text": "turtlebot3 robotis-git turtlebot3 mobile-bases-and-robots ros packages for turtlebot3 mobile robots including ros 2 branches and platform bringup. turtlebot3 official curated apache-2.0 match the turtlebot3 model opencr firmware and installed lidar to the packages for your ros 2 distribution."
   },
@@ -201,6 +257,7 @@
     "name": "Clearpath Common",
     "repo": "clearpathrobotics/clearpath_common",
     "url": "https://github.com/clearpathrobotics/clearpath_common",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/clearpath-common/",
     "category": "mobile-bases-and-robots",
     "hardware": [
       "Clearpath robot platforms"
@@ -210,6 +267,7 @@
     "review_status": "curated",
     "license": "BSD-3-Clause",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 6,
     "search_text": "clearpath common clearpathrobotics clearpath common mobile-bases-and-robots shared ros 2 packages used across clearpath robot platforms. clearpath robot platforms official curated bsd-3-clause map the generated platform configuration to the robot. the repository uses bsd-3-clause while clearpath bms broadcaster declares apache 2.0."
   },
@@ -217,6 +275,7 @@
     "name": "Clearpath Robot",
     "repo": "clearpathrobotics/clearpath_robot",
     "url": "https://github.com/clearpathrobotics/clearpath_robot",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/clearpath-robot/",
     "category": "mobile-bases-and-robots",
     "hardware": [
       "Clearpath robot platforms"
@@ -226,6 +285,7 @@
     "review_status": "curated",
     "license": "BSD-3-Clause",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 6,
     "search_text": "clearpath robot clearpathrobotics clearpath robot mobile-bases-and-robots ros 2 platform stack for clearpath robots paired with clearpath configuration and common packages. clearpath robot platforms official curated bsd-3-clause check which motor driver the platform configuration selects. clearpath distinguishes current lynx hardware from the legacy puma driver."
   },
@@ -233,6 +293,7 @@
     "name": "TurtleBot 4 Robot",
     "repo": "turtlebot/turtlebot4_robot",
     "url": "https://github.com/turtlebot/turtlebot4_robot",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/turtlebot4/",
     "category": "mobile-bases-and-robots",
     "hardware": [
       "TurtleBot 4"
@@ -242,6 +303,7 @@
     "review_status": "curated",
     "license": "Apache-2.0",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 6,
     "search_text": "turtlebot 4 robot turtlebot turtlebot4 robot mobile-bases-and-robots ros 2 robot packages for turtlebot 4 platform bringup. turtlebot 4 official curated apache-2.0 match the turtlebot 4 robot image and create 3 firmware to the ros 2 release. this entry covers the robot-side packages."
   },
@@ -249,6 +311,7 @@
     "name": "LinoRobot 2",
     "repo": "linorobot/linorobot2",
     "url": "https://github.com/linorobot/linorobot2",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/linorobot2/",
     "category": "mobile-bases-and-robots",
     "hardware": [
       "2WD mobile robots",
@@ -260,6 +323,7 @@
     "review_status": "curated",
     "license": "Apache-2.0",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 6,
     "search_text": "linorobot 2 linorobot linorobot2 mobile-bases-and-robots ros 2 platform packages for custom 2wd 4wd and mecanum mobile robots. 2wd mobile robots 4wd mobile robots mecanum mobile robots community curated apache-2.0 check wheel geometry and sensor positions against the provided robot model. select the branch for the target ros 2 distribution."
   },
@@ -267,6 +331,7 @@
     "name": "ROSbot ROS",
     "repo": "husarion/rosbot_ros",
     "url": "https://github.com/husarion/rosbot_ros",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/husarion-rosbot/",
     "category": "mobile-bases-and-robots",
     "hardware": [
       "Husarion ROSbot XL",
@@ -278,6 +343,7 @@
     "review_status": "curated",
     "license": "Apache-2.0",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 6,
     "search_text": "rosbot ros husarion rosbot ros mobile-bases-and-robots ros packages for husarion rosbot mobile robots. husarion rosbot xl husarion rosbot 3 husarion rosbot 2 official curated apache-2.0 on jazzy husarion switched the mcu link to mavlink with firmware v2.2.0-jazzy. older micro-ros configurations require a matching release."
   },
@@ -285,6 +351,7 @@
     "name": "Scout ROS 2",
     "repo": "agilexrobotics/scout_ros2",
     "url": "https://github.com/agilexrobotics/scout_ros2",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/agilex-scout/",
     "category": "mobile-bases-and-robots",
     "hardware": [
       "AgileX Scout"
@@ -294,6 +361,7 @@
     "review_status": "curated",
     "license": "Apache-2.0",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 6,
     "search_text": "scout ros 2 agilexrobotics scout ros2 mobile-bases-and-robots ros 2 support package for agilex scout ugv platforms. agilex scout official curated apache-2.0 check the can connection and scout protocol generation. the repository uses apache-2.0 while the three linked ros packages declare bsd."
   },
@@ -301,6 +369,7 @@
     "name": "Hunter ROS 2",
     "repo": "agilexrobotics/hunter_ros2",
     "url": "https://github.com/agilexrobotics/hunter_ros2",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/agilex-hunter/",
     "category": "mobile-bases-and-robots",
     "hardware": [
       "AgileX Hunter"
@@ -310,6 +379,7 @@
     "review_status": "curated",
     "license": "Apache-2.0",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 5,
     "search_text": "hunter ros 2 agilexrobotics hunter ros2 mobile-bases-and-robots ros 2 support package for agilex hunter ugv platforms. agilex hunter official curated apache-2.0 match the hunter variant and ugv sdk version. the repository uses apache-2.0 while both linked ros packages declare bsd."
   },
@@ -317,6 +387,7 @@
     "name": "RealSense ROS",
     "repo": "realsenseai/realsense-ros",
     "url": "https://github.com/realsenseai/realsense-ros",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/realsense/",
     "category": "cameras-and-rgb-d",
     "hardware": [
       "RealSense cameras",
@@ -328,6 +399,7 @@
     "review_status": "curated",
     "license": "Apache-2.0",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 7,
     "search_text": "realsense ros realsenseai realsense-ros cameras-and-rgb-d ros 2 wrapper for realsense cameras. realsense cameras realsense d435 realsense d455 official curated apache-2.0 check the camera firmware librealsense version and stream profiles. d435 and d455 have different calibration and sensing characteristics."
   },
@@ -335,6 +407,7 @@
     "name": "ZED ROS 2 Wrapper",
     "repo": "stereolabs/zed-ros2-wrapper",
     "url": "https://github.com/stereolabs/zed-ros2-wrapper",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/zed/",
     "category": "cameras-and-rgb-d",
     "hardware": [
       "Stereolabs ZED cameras"
@@ -344,6 +417,7 @@
     "review_status": "curated",
     "license": "Apache-2.0",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 6,
     "search_text": "zed ros 2 wrapper stereolabs zed-ros2-wrapper cameras-and-rgb-d ros 2 wrapper for stereolabs zed cameras and the zed sdk. stereolabs zed cameras official curated apache-2.0 check the zed sdk and cuda requirements for your camera and host. the zed msgs interfaces are a separate dependency."
   },
@@ -351,6 +425,7 @@
     "name": "DepthAI ROS",
     "repo": "luxonis/depthai-ros",
     "url": "https://github.com/luxonis/depthai-ros",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/depthai/",
     "category": "cameras-and-rgb-d",
     "hardware": [
       "Luxonis DepthAI sensors",
@@ -361,6 +436,7 @@
     "review_status": "curated",
     "license": "MIT",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 5,
     "search_text": "depthai ros luxonis depthai-ros cameras-and-rgb-d official ros driver packages for luxonis depthai and oak sensors. luxonis depthai sensors luxonis oak cameras official curated mit choose a release for the target oak device and depthai generation. check the upstream telemetry settings before use on a restricted network."
   },
@@ -368,6 +444,7 @@
     "name": "Zivid ROS",
     "repo": "zivid/zivid-ros",
     "url": "https://github.com/zivid/zivid-ros",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/zivid/",
     "category": "cameras-and-rgb-d",
     "hardware": [
       "Zivid 3D cameras"
@@ -377,6 +454,7 @@
     "review_status": "curated",
     "license": "BSD-3-Clause",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 6,
     "search_text": "zivid ros zivid zivid-ros cameras-and-rgb-d official ros driver for zivid 3d cameras. zivid 3d cameras official curated bsd-3-clause check the zivid sdk and operating system requirements alongside the supported camera model and ros 2 distribution."
   },
@@ -384,6 +462,7 @@
     "name": "Orbbec SDK ROS 2",
     "repo": "orbbec/OrbbecSDK_ROS2",
     "url": "https://github.com/orbbec/OrbbecSDK_ROS2",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/orbbec/",
     "category": "cameras-and-rgb-d",
     "hardware": [
       "Orbbec depth cameras"
@@ -393,6 +472,7 @@
     "review_status": "curated",
     "license": "Apache-2.0",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 6,
     "search_text": "orbbec sdk ros 2 orbbec orbbecsdk ros2 cameras-and-rgb-d ros 2 wrapper for orbbec depth cameras using the orbbec sdk. orbbec depth cameras official curated apache-2.0 use v2-main as the starting point for current devices. orbbec directs legacy openni devices to main instead."
   },
@@ -400,6 +480,7 @@
     "name": "USB Cam",
     "repo": "ros-drivers/usb_cam",
     "url": "https://github.com/ros-drivers/usb_cam",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/usb-cam/",
     "category": "cameras-and-rgb-d",
     "hardware": [
       "V4L2 USB cameras"
@@ -409,6 +490,7 @@
     "review_status": "curated",
     "license": "BSD-3-Clause",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 4,
     "search_text": "usb cam ros-drivers usb cam cameras-and-rgb-d ros driver for video4linux usb cameras. v4l2 usb cameras community curated bsd-3-clause check which v4l2 formats resolutions and frame rates the camera actually exposes on the target linux host."
   },
@@ -416,6 +498,7 @@
     "name": "Image Pipeline",
     "repo": "ros-perception/image_pipeline",
     "url": "https://github.com/ros-perception/image_pipeline",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/image-pipeline/",
     "category": "cameras-and-rgb-d",
     "hardware": [
       "camera pipelines"
@@ -425,6 +508,7 @@
     "review_status": "curated",
     "license": "BSD-3-Clause AND Apache-2.0",
     "last_checked": "2026-12-16",
+    "version_table_checked": null,
     "evidence_count": 7,
     "search_text": "image pipeline ros-perception image pipeline cameras-and-rgb-d ros 2 pipeline for calibration and image processing downstream of camera drivers. camera pipelines community curated bsd-3-clause and apache-2.0 check image encodings and calibration inputs. the repository license file covers separate components. the image pipeline manifest declares bsd with three clauses in the license file. tracetools image pipeline declares apache-2.0."
   },
@@ -432,6 +516,7 @@
     "name": "Velodyne",
     "repo": "ros-drivers/velodyne",
     "url": "https://github.com/ros-drivers/velodyne",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/velodyne/",
     "category": "lidar",
     "hardware": [
       "Velodyne 3D LiDAR"
@@ -441,6 +526,7 @@
     "review_status": "curated",
     "license": "BSD-3-Clause",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 6,
     "search_text": "velodyne ros-drivers velodyne lidar ros support for velodyne 3d lidars. velodyne 3d lidar community curated bsd-3-clause check the model-specific calibration and packet format against the selected ros 2 release tag."
   },
@@ -448,6 +534,7 @@
     "name": "Hokuyo URG Node",
     "repo": "ros-drivers/urg_node",
     "url": "https://github.com/ros-drivers/urg_node",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/hokuyo-urg/",
     "category": "lidar",
     "hardware": [
       "Hokuyo URG LiDAR"
@@ -457,6 +544,7 @@
     "review_status": "curated",
     "license": "BSD-3-Clause",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 4,
     "search_text": "hokuyo urg node ros-drivers urg node lidar ros wrapper for the hokuyo urg c library and hokuyo urg lidar devices. hokuyo urg lidar community curated bsd-3-clause the ros2-devel branch points humble and jazzy users to the jazzy branch. check the urg c dependency and the laser frame for your sensor."
   },
@@ -464,6 +552,7 @@
     "name": "YDLIDAR ROS 2 Driver",
     "repo": "YDLIDAR/ydlidar_ros2_driver",
     "url": "https://github.com/YDLIDAR/ydlidar_ros2_driver",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/ydlidar/",
     "category": "lidar",
     "hardware": [
       "YDLIDAR 2D LiDAR sensors"
@@ -473,6 +562,7 @@
     "review_status": "curated",
     "license": "MIT",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 3,
     "search_text": "ydlidar ros 2 driver ydlidar ydlidar ros2 driver lidar ros 2 driver package for ydlidar 2d lidar sensors. ydlidar 2d lidar sensors official curated mit the package manifest declares mit. the upstream license.txt file was empty at review. check the required ydlidar sdk version and the sensor model."
   },
@@ -480,6 +570,7 @@
     "name": "SICK Scan XD",
     "repo": "SICKAG/sick_scan_xd",
     "url": "https://github.com/SICKAG/sick_scan_xd",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/sick/",
     "category": "lidar",
     "hardware": [
       "SICK LiDAR sensors",
@@ -490,6 +581,7 @@
     "review_status": "curated",
     "license": "Apache-2.0",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 5,
     "search_text": "sick scan xd sickag sick scan xd lidar driver for a broad range of sick lidar and radar devices with ros support. sick lidar sensors sick radar devices official curated apache-2.0 sick ended maintenance after v3.9 for several product lines including tim5xx and lms1xx. check the full device list before selecting a sensor."
   },
@@ -497,6 +589,7 @@
     "name": "SLLIDAR ROS 2",
     "repo": "Slamtec/sllidar_ros2",
     "url": "https://github.com/Slamtec/sllidar_ros2",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/slamtec/",
     "category": "lidar",
     "hardware": [
       "Slamtec SLLIDAR",
@@ -507,6 +600,7 @@
     "review_status": "curated",
     "license": "BSD-2-Clause",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 4,
     "search_text": "sllidar ros 2 slamtec sllidar ros2 lidar ros 2 driver repository for slamtec sllidar rplidar sensors. slamtec sllidar slamtec rplidar official curated bsd-2-clause choose the launch file for the exact model and confirm whether the sensor requires a serial or network interface."
   },
@@ -514,6 +608,7 @@
     "name": "Livox ROS Driver 2",
     "repo": "Livox-SDK/livox_ros_driver2",
     "url": "https://github.com/Livox-SDK/livox_ros_driver2",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/livox/",
     "category": "lidar",
     "hardware": [
       "Livox LiDAR sensors"
@@ -523,6 +618,7 @@
     "review_status": "curated",
     "license": "MIT",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 4,
     "search_text": "livox ros driver 2 livox-sdk livox ros driver2 lidar ros and ros 2 driver repository for livox lidar devices. livox lidar sensors official curated mit livox limits its recommendation to testing and debugging and advises against use in mass production. check the matching sdk and device model."
   },
@@ -530,6 +626,7 @@
     "name": "Ouster ROS",
     "repo": "ouster-lidar/ouster-ros",
     "url": "https://github.com/ouster-lidar/ouster-ros",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/ouster/",
     "category": "lidar",
     "hardware": [
       "Ouster OS0",
@@ -542,6 +639,7 @@
     "review_status": "curated",
     "license": "BSD-3-Clause",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 4,
     "search_text": "ouster ros ouster-lidar ouster-ros lidar official ros drivers for ouster os and osdome sensors. ouster os0 ouster os1 ouster os2 ouster osdome official curated bsd-3-clause use the ros2 branch for current ros 2 packages. the root license assigns bsd-3-clause to the main code and bsl-1.0 to optional-lite. check sensor firmware."
   },
@@ -549,6 +647,7 @@
     "name": "RoboSense LiDAR SDK",
     "repo": "RoboSense-LiDAR/rslidar_sdk",
     "url": "https://github.com/RoboSense-LiDAR/rslidar_sdk",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/robosense/",
     "category": "lidar",
     "hardware": [
       "RoboSense LiDAR sensors"
@@ -558,6 +657,7 @@
     "review_status": "curated",
     "license": "BSD-3-Clause",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 4,
     "search_text": "robosense lidar sdk robosense-lidar rslidar sdk lidar sdk repository for robosense lidar devices with ros and ros 2 support. robosense lidar sensors official curated bsd-3-clause the manifest selects dependencies by ros version. check the ros 2 message package device model and packet source before choosing a build."
   },
@@ -565,6 +665,7 @@
     "name": "ROS 2 Ouster Drivers",
     "repo": "ros-drivers/ros2_ouster_drivers",
     "url": "https://github.com/ros-drivers/ros2_ouster_drivers",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/ouster-community/",
     "category": "lidar",
     "hardware": [
       "Ouster OS-series LiDAR"
@@ -574,6 +675,7 @@
     "review_status": "legacy",
     "license": "Apache-2.0",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 5,
     "search_text": "ros 2 ouster drivers ros-drivers ros2 ouster drivers lidar legacy community driver for ouster os-series lidar sensors. ouster os-series lidar community legacy apache-2.0 the maintainers describe this as a legacy driver for firmware 2.2 2.4 and recommend the official ouster-lidar ouster-ros project for new applications."
   },
@@ -581,6 +683,7 @@
     "name": "ERDI ROS 2 Rangefinder",
     "repo": "ErdiTech/erdi_lrf_driver",
     "url": "https://github.com/ErdiTech/erdi_lrf_driver",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/erdi/",
     "category": "lidar",
     "hardware": [
       "ERDI rangefinder modules"
@@ -590,6 +693,7 @@
     "review_status": "curated",
     "license": "MIT",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 6,
     "search_text": "erdi ros 2 rangefinder erditech erdi lrf driver lidar standalone ros 2 package publishing single-point measurements as sensor msgs msg range. erdi rangefinder modules official curated mit the standalone package supersedes erdi lrf ros2. upstream ci passed on humble and jazzy using simulated serial input. exokern has not verified physical hardware."
   },
@@ -597,6 +701,7 @@
     "name": "MicroStrain Inertial",
     "repo": "LORD-MicroStrain/microstrain_inertial",
     "url": "https://github.com/LORD-MicroStrain/microstrain_inertial",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/microstrain/",
     "category": "imu-and-positioning",
     "hardware": [
       "MicroStrain inertial sensors",
@@ -607,6 +712,7 @@
     "review_status": "curated",
     "license": "MIT",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 7,
     "search_text": "microstrain inertial lord-microstrain microstrain inertial imu-and-positioning ros driver for microstrain inertial and positioning products. microstrain inertial sensors microstrain gq7 official curated mit use the ros2 branch. the driver and message packages use mit while the rqt plugin has its own bsd license. check the device model and required ports."
   },
@@ -614,6 +720,7 @@
     "name": "NMEA NavSat Driver",
     "repo": "ros-drivers/nmea_navsat_driver",
     "url": "https://github.com/ros-drivers/nmea_navsat_driver",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/nmea-navsat/",
     "category": "imu-and-positioning",
     "hardware": [
       "NMEA GPS receivers",
@@ -624,6 +731,7 @@
     "review_status": "curated",
     "license": "BSD-3-Clause",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 4,
     "search_text": "nmea navsat driver ros-drivers nmea navsat driver imu-and-positioning ros driver for nmea gps and gnss devices that output satellite navigation data. nmea gps receivers nmea gnss receivers community curated bsd-3-clause choose the ros2 branch for the ament python package and check the receiver sentences. bsd-3-clause is the repository signal on master. the ros 2 manifest declares bsd."
   },
@@ -631,6 +739,7 @@
     "name": "SBG ROS 2 Driver",
     "repo": "SBG-Systems/sbg_ros2_driver",
     "url": "https://github.com/SBG-Systems/sbg_ros2_driver",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/sbg/",
     "category": "imu-and-positioning",
     "hardware": [
       "SBG Systems Ellipse",
@@ -642,6 +751,7 @@
     "review_status": "curated",
     "license": "MIT",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 4,
     "search_text": "sbg ros 2 driver sbg-systems sbg ros2 driver imu-and-positioning ros 2 driver for sbg systems imu ahrs and ins products. sbg systems ellipse sbg systems quanta sbg systems imu ahrs ins units official curated mit available configuration options vary by sbg product. confirm which outputs and transport the selected sensor supports."
   },
@@ -649,6 +759,7 @@
     "name": "Fixposition Driver",
     "repo": "fixposition/fixposition_driver",
     "url": "https://github.com/fixposition/fixposition_driver",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/fixposition/",
     "category": "imu-and-positioning",
     "hardware": [
       "Fixposition Vision-RTK 2"
@@ -658,6 +769,7 @@
     "review_status": "curated",
     "license": "MIT",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 6,
     "search_text": "fixposition driver fixposition fixposition driver imu-and-positioning ros driver for fixposition vision-rtk visual inertial gnss positioning sensors with ros 2 support. fixposition vision-rtk 2 official curated mit use fixposition driver ros2 for vision-rtk 2 on linux. the same repository also contains a separate ros 1 node."
   },
@@ -665,6 +777,7 @@
     "name": "Robotiq ROS 2 Grippers",
     "repo": "robotiq/robotiq-ros",
     "url": "https://github.com/robotiq/robotiq-ros",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/robotiq/",
     "category": "grippers-and-end-effectors",
     "hardware": [
       "Robotiq 2F-85",
@@ -677,6 +790,7 @@
     "review_status": "curated",
     "license": "BSD-3-Clause",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 6,
     "search_text": "robotiq ros 2 grippers robotiq robotiq-ros grippers-and-end-effectors official ros2 control integration for robotiq adaptive grippers. robotiq 2f-85 robotiq 2f-140 robotiq hand-e robotiq hand-e c10 official curated bsd-3-clause the gripper action type differs between humble and jazzy or lyrical. check the upstream migration guide when replacing the picknik packages."
   },
@@ -684,6 +798,7 @@
     "name": "PickNik Robotiq Gripper",
     "repo": "PickNikRobotics/ros2_robotiq_gripper",
     "url": "https://github.com/PickNikRobotics/ros2_robotiq_gripper",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/robotiq-picknik/",
     "category": "grippers-and-end-effectors",
     "hardware": [
       "Robotiq grippers"
@@ -693,6 +808,7 @@
     "review_status": "legacy",
     "license": "BSD-3-Clause",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 6,
     "search_text": "picknik robotiq gripper picknikrobotics ros2 robotiq gripper grippers-and-end-effectors legacy community integration for robotiq grippers. robotiq grippers community legacy bsd-3-clause picknik has stopped maintaining this driver. check the migration guide in robotiq robotiq-ros before moving an existing installation."
   },
@@ -700,6 +816,7 @@
     "name": "Robotiq Hand-E Driver",
     "repo": "AGH-CEAI/robotiq_hande_driver",
     "url": "https://github.com/AGH-CEAI/robotiq_hande_driver",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/robotiq-hand-e/",
     "category": "grippers-and-end-effectors",
     "hardware": [
       "Robotiq Hand-E"
@@ -709,6 +826,7 @@
     "review_status": "curated",
     "license": "Apache-2.0",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 4,
     "search_text": "robotiq hand-e driver agh-ceai robotiq hande driver grippers-and-end-effectors ros 2 driver for the robotiq hand-e gripper. robotiq hand-e community curated apache-2.0 check the hand-e serial connection and the separate description package. the upstream example targets humble with a universal robots e-series arm."
   },
@@ -716,6 +834,7 @@
     "name": "DH AG95 Gripper ROS 2",
     "repo": "ian-chuang/dh_ag95_gripper_ros2",
     "url": "https://github.com/ian-chuang/dh_ag95_gripper_ros2",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/dh-ag95/",
     "category": "grippers-and-end-effectors",
     "hardware": [
       "DH Robotics AG95"
@@ -725,6 +844,7 @@
     "review_status": "curated",
     "license": "MIT",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 5,
     "search_text": "dh ag95 gripper ros 2 ian-chuang dh ag95 gripper ros2 grippers-and-end-effectors ros 2 driver for the dh robotics ag95 gripper. dh robotics ag95 community curated mit the repository license is mit while both linked ros packages declare apache-2.0. check package terms and hardware revision before reuse."
   },
@@ -732,6 +852,7 @@
     "name": "DYNAMIXEL Hardware Interface",
     "repo": "ROBOTIS-GIT/dynamixel_hardware_interface",
     "url": "https://github.com/ROBOTIS-GIT/dynamixel_hardware_interface",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/dynamixel-hardware-interface/",
     "category": "actuators-and-motor-controllers",
     "hardware": [
       "ROBOTIS DYNAMIXEL smart servos"
@@ -741,6 +862,7 @@
     "review_status": "curated",
     "license": "Apache-2.0",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 4,
     "search_text": "dynamixel hardware interface robotis-git dynamixel hardware interface actuators-and-motor-controllers ros 2 hardware interface for controlling robotis dynamixel motors through ros2 control. robotis dynamixel smart servos official curated apache-2.0 check actuator control tables and transport for the exact dynamixel series. this interface is designed for ros2 control."
   },
@@ -748,6 +870,7 @@
     "name": "DYNAMIXEL SDK",
     "repo": "ROBOTIS-GIT/DynamixelSDK",
     "url": "https://github.com/ROBOTIS-GIT/DynamixelSDK",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/dynamixel-sdk/",
     "category": "actuators-and-motor-controllers",
     "hardware": [
       "ROBOTIS DYNAMIXEL smart servos"
@@ -757,6 +880,7 @@
     "review_status": "curated",
     "license": "Apache-2.0",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 4,
     "search_text": "dynamixel sdk robotis-git dynamixelsdk actuators-and-motor-controllers ros 2 wrapper for robotis dynamixel sdk packet communication and actuator control. robotis dynamixel smart servos official curated apache-2.0 the sdk exposes packet communication. for ros2 control integration check dynamixel hardware interface. confirm your actuator protocol and transport."
   },
@@ -764,6 +888,7 @@
     "name": "ODrive ros2_control",
     "repo": "Factor-Robotics/odrive_ros2_control",
     "url": "https://github.com/Factor-Robotics/odrive_ros2_control",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/odrive/",
     "category": "actuators-and-motor-controllers",
     "hardware": [
       "ODrive motor controllers"
@@ -773,6 +898,7 @@
     "review_status": "curated",
     "license": "Apache-2.0",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 6,
     "search_text": "odrive ros2 control factor-robotics odrive ros2 control actuators-and-motor-controllers ros2 control hardware interface for odrive motor controllers. odrive motor controllers community curated apache-2.0 the upstream branch matrix pairs ros distributions with specific firmware versions including v0.5.1 and v0.5.3. verify the exact pair."
   },
@@ -780,6 +906,7 @@
     "name": "ros2_control",
     "repo": "ros-controls/ros2_control",
     "url": "https://github.com/ros-controls/ros2_control",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/ros2-control/",
     "category": "control-and-hardware-interfaces",
     "hardware": [
       "generic hardware interfaces"
@@ -789,6 +916,7 @@
     "review_status": "curated",
     "license": "Apache-2.0",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 6,
     "search_text": "ros2 control ros-controls ros2 control control-and-hardware-interfaces generic framework for ros 2 controllers and hardware interfaces. generic hardware interfaces community curated apache-2.0 select a hardware plugin and framework release compatible with your ros distribution. the controller manager msgs manifest declares bsd alongside the apache-2.0 repository license."
   },
@@ -796,6 +924,7 @@
     "name": "ros2_controllers",
     "repo": "ros-controls/ros2_controllers",
     "url": "https://github.com/ros-controls/ros2_controllers",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/ros2-controllers/",
     "category": "control-and-hardware-interfaces",
     "hardware": [
       "generic ROS 2 controllers"
@@ -805,6 +934,7 @@
     "review_status": "curated",
     "license": "Apache-2.0",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 6,
     "search_text": "ros2 controllers ros-controls ros2 controllers control-and-hardware-interfaces generic controller packages that accompany ros2 control. generic ros 2 controllers community curated apache-2.0 match the controller to the command and state interfaces exported by the hardware plugin and to the installed ros2 control release."
   },
@@ -812,6 +942,7 @@
     "name": "gz_ros2_control",
     "repo": "ros-controls/gz_ros2_control",
     "url": "https://github.com/ros-controls/gz_ros2_control",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/gz-ros2-control/",
     "category": "control-and-hardware-interfaces",
     "hardware": [
       "Gazebo simulated hardware interfaces"
@@ -821,6 +952,7 @@
     "review_status": "curated",
     "license": "Apache-2.0",
     "last_checked": "2026-12-14",
+    "version_table_checked": null,
     "evidence_count": 6,
     "search_text": "gz ros2 control ros-controls gz ros2 control control-and-hardware-interfaces gazebo integration layer that exposes simulated hardware to ros2 control. gazebo simulated hardware interfaces community curated apache-2.0 this is a simulation bridge. confirm the ros and gazebo pairing such as jazzy with harmonic. physical bringup needs a separate hardware interface."
   },
@@ -828,6 +960,7 @@
     "name": "ROS 2 CANopen",
     "repo": "ros-industrial/ros2_canopen",
     "url": "https://github.com/ros-industrial/ros2_canopen",
+    "page": "https://exokern.github.io/awesome-ros2-robot-drivers/drivers/canopen/",
     "category": "control-and-hardware-interfaces",
     "hardware": [
       "CANopen devices",
@@ -838,6 +971,7 @@
     "review_status": "needs-review",
     "license": "NOASSERTION",
     "last_checked": "2026-12-16",
+    "version_table_checked": null,
     "evidence_count": 10,
     "search_text": "ros 2 canopen ros-industrial ros2 canopen control-and-hardware-interfaces canopen driver framework and ros2 control integration for ros 2 hardware bringup. canopen devices canopen motor controllers community needs-review noassertion ros-industrial describes the stack as under development and unsuitable for production. canopen core declares apache-2.0. for canopen 402 driver the manifest and license indicate lgplv3 while cia402 driver.hpp states gplv3 or later. check upstream issue #443 before using that package."
   }

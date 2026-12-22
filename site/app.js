@@ -1,54 +1,5 @@
-const themeButtons = document.querySelectorAll("[data-theme-option]");
-const scheme = matchMedia("(prefers-color-scheme: dark)");
-
-function applyTheme(choice) {
-  const dark = choice === "system" ? scheme.matches : choice === "dark";
-  document.documentElement.dataset.theme = dark ? "dark" : "light";
-  document.documentElement.dataset.themePreference = choice;
-  document.querySelector('meta[name="theme-color"]').content = dark ? "#171717" : "#ffffff";
-  for (const button of themeButtons) {
-    button.setAttribute("aria-pressed", String(button.dataset.themeOption === choice));
-  }
-}
-
-for (const button of themeButtons) {
-  button.addEventListener("click", () => {
-    const choice = button.dataset.themeOption;
-    applyTheme(choice);
-    try {
-      localStorage.setItem("exokern-theme", choice);
-    } catch {
-      // The selection still works for this page.
-    }
-  });
-}
-scheme.addEventListener("change", () => {
-  if (document.documentElement.dataset.themePreference === "system") applyTheme("system");
-});
-applyTheme(document.documentElement.dataset.themePreference || "system");
-
-const menu = document.querySelector(".menu-toggle");
-const projects = document.querySelector("#projects");
-function setMenu(open) {
-  projects.classList.toggle("is-open", open);
-  menu.setAttribute("aria-expanded", String(open));
-}
-menu.addEventListener("click", () => {
-  setMenu(!projects.classList.contains("is-open"));
-  if (projects.classList.contains("is-open")) projects.querySelector("a").focus();
-});
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && projects.classList.contains("is-open")) {
-    setMenu(false);
-    menu.focus();
-  }
-});
-for (const type of ["click", "focusin"]) {
-  document.addEventListener(type, (event) => {
-    if (!menu.contains(event.target) && !projects.contains(event.target)) setMenu(false);
-  });
-}
-matchMedia("(min-width: 48rem)").addEventListener("change", () => setMenu(false));
+import { compatibilityTerms, rowAnchor, rowForSearch } from "./compatibility.js?v=3";
+import { replacements, skillExamples } from "./links.js?v=3";
 
 function icon(id) {
   const ns = "http://www.w3.org/2000/svg";
@@ -60,7 +11,6 @@ function icon(id) {
   svg.append(use);
   return svg;
 }
-
 
 const elements = {
   search: document.querySelector("#search"),
@@ -83,7 +33,7 @@ function normalize(value) {
   return String(value ?? "")
     .toLowerCase()
     .normalize("NFKD")
-    .replace(/[^a-z0-9.+#-]+/g, " ")
+    .replace(/[^\p{L}\p{N}.+#-]+/gu, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -163,6 +113,7 @@ function entryText(entry) {
     entry.review_status,
     entry.license,
     entry.notes,
+    ...compatibilityTerms(entry),
   ].join(" "));
 }
 
@@ -183,8 +134,10 @@ function score(entry, terms) {
   return result;
 }
 
+const searchWords = (state) => normalize(state.query).split(" ").filter(Boolean);
+
 function findEntries(state) {
-  const terms = normalize(state.query).split(" ").filter(Boolean);
+  const terms = searchWords(state);
   // Show one entry from each category first when browsing the full index.
   const all = !terms.length && !state.category;
   return indexData.entries
@@ -199,6 +152,7 @@ function findEntries(state) {
     .sort((left, right) => (
       Number(left.entry.review_status === "legacy") - Number(right.entry.review_status === "legacy")
       || right.score - left.score
+      || (terms.length && Number(right.entry.review_status === "curated") - Number(left.entry.review_status === "curated"))
       || (terms.length && Number(right.entry.source_status === "official") - Number(left.entry.source_status === "official"))
       || (all && browseOrder.get(left.entry) - browseOrder.get(right.entry))
       || categoryNames.get(left.entry.category).localeCompare(categoryNames.get(right.entry.category))
@@ -230,16 +184,6 @@ function isOverdue(entry) {
   return (Date.parse(now) - Date.parse(entry.last_checked)) / 86_400_000 > reviewWindowDays;
 }
 
-const replacements = new Map([
-  ["PickNikRobotics/ros2_robotiq_gripper", "https://github.com/robotiq/robotiq-ros#migrating-from-pickniks-ros2_robotiq_gripper"],
-  ["ros-drivers/ros2_ouster_drivers", "https://github.com/ouster-lidar/ouster-ros/tree/ros2"],
-]);
-
-const skillExamples = new Map([
-  ["UniversalRobots/Universal_Robots_ROS2_Driver", "universal-robots-ros2-driver"],
-  ["realsenseai/realsense-ros", "realsense-ros2-camera"],
-]);
-
 const browseOrder = new Map();
 function orderCategories() {
   const positions = new Map(indexData.categories.map(({ id }, position) => [id, position]));
@@ -266,7 +210,7 @@ function createSources(entry) {
   const list = document.createElement("ul");
   for (const item of items) {
     const row = document.createElement("li");
-    const path = new URL(item.url).pathname.split("/blob/")[1]?.replace(/^([a-f0-9]{8})[a-f0-9]{32}\//, "$1/");
+    const path = new URL(item.url).pathname.split(/\/(?:blob|tree)\//)[1]?.replace(/^([a-f0-9]{8})[a-f0-9]{32}\//, "$1/");
     row.append(externalLink(`${item.type} · ${path || item.url}`, item.url));
     list.append(row);
   }
@@ -314,8 +258,14 @@ function createResult(entry) {
 
   const links = textNode("div", "links", "");
   const replacement = replacements.get(entry.repo);
+  const page = textNode("a", entry.compatibility ? "button" : "", entry.compatibility ? "Find your version" : "Driver page");
+  const versionRow = rowForSearch(entry, searchWords(getControlState()));
+  page.href = `drivers/${entry.slug}/${versionRow ? `#${rowAnchor(versionRow)}` : ""}`;
+  page.append(icon("arrow"));
   if (replacement) links.append(externalLink("Maintained alternative", replacement, "button"));
-  links.append(externalLink("Open repository", entry.url, replacement ? "" : "button"));
+  if (entry.compatibility) links.append(page);
+  links.append(externalLink("Open repository", entry.url, replacement || entry.compatibility ? "" : "button"));
+  if (!entry.compatibility) links.append(page);
   const example = skillExamples.get(entry.repo);
   if (example) {
     links.append(externalLink("Review skill manifest",
@@ -392,7 +342,7 @@ function bindEvents() {
 
 async function start() {
   try {
-    const response = await fetch("data/index.json");
+    const response = await fetch("data/index.json?v=3");
     if (!response.ok) throw new Error(`Index request failed with HTTP ${response.status}`);
     indexData = await response.json();
     populateFilters(indexData);

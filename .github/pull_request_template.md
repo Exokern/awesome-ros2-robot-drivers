@@ -25,6 +25,7 @@ What will a robotics user be able to decide, verify, or avoid because of this ch
 - [ ] `evidence` links include the repository and at least one supporting upstream source
 - [ ] License evidence was checked using GitHub metadata, `LICENSE`/`COPYING`, or `package.xml`
 - [ ] Caveat explains what a user still needs to verify
+- [ ] Every version table row matches the lines it links to, and unknown values stay empty
 - [ ] No compatibility, safety, or hardware-test claim is made without upstream evidence
 
 ## Evidence

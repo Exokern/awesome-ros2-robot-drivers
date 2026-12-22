@@ -1,6 +1,8 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
+import { compatibilityTerms } from "./compatibility.mjs";
+import { driverPageUrl } from "./render-driver-pages.mjs";
 import { buildQualityMetrics, evaluateQualityGates } from "./quality-gates.mjs";
 
 const indexPath = new URL("../data/index.json", import.meta.url);
@@ -29,7 +31,7 @@ function renderJson(value) {
 function normalizeSearchText(value) {
   return String(value ?? "")
     .toLowerCase()
-    .replace(/[^a-z0-9.+#-]+/g, " ")
+    .replace(/[^\p{L}\p{N}.+#-]+/gu, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -63,12 +65,14 @@ function buildSearchIndex(data) {
       entry.review_status,
       entry.license,
       entry.notes,
+      ...compatibilityTerms(entry),
     ];
 
     return {
       name: entry.name,
       repo: entry.repo,
       url: entry.url,
+      page: driverPageUrl(entry),
       category: entry.category,
       hardware: entry.hardware,
       ros2_native: entry.ros2_native,
@@ -76,6 +80,7 @@ function buildSearchIndex(data) {
       review_status: entry.review_status,
       license: entry.license,
       last_checked: entry.last_checked,
+      version_table_checked: entry.compatibility?.checked_at ?? null,
       evidence_count: entry.evidence.length,
       search_text: normalizeSearchText(searchParts.join(" ")),
     };
@@ -146,9 +151,11 @@ function renderEntriesCsv(data) {
     "last_checked",
     "evidence",
     "notes",
+    "page",
   ];
   const header = fields.join(",");
-  const rows = data.entries.map((entry) => fields.map((field) => csvEscape(entry[field])).join(","));
+  const rows = data.entries.map((entry) => ({ ...entry, page: driverPageUrl(entry) }))
+    .map((entry) => fields.map((field) => csvEscape(entry[field])).join(","));
   return `${[header, ...rows].join("\n")}\n`;
 }
 

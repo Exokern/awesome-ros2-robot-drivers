@@ -3,9 +3,15 @@
   <img alt="Awesome ROS 2 Robot Drivers by EXOKERN" src="site/readme-light.png" width="100%">
 </picture></a></h1>
 
-Find a ROS 2 driver for your robot, gripper or sensor. Browse 51 repositories, including 2 legacy entries.
+**Which ROS 2 driver fits your robot, and which version of it?** Search 51 drivers for arms, mobile bases, cameras, LiDAR and grippers. Every entry shows its source, license and the date of the last check.
 
-**[Search drivers ↗](https://exokern.github.io/awesome-ros2-robot-drivers/)** · [JSON](dist/index.json) · [CSV](dist/entries.csv) · [Suggest a driver](https://github.com/Exokern/awesome-ros2-robot-drivers/issues/new?template=suggest-driver.md)
+**[Search by model ↗](https://exokern.github.io/awesome-ros2-robot-drivers/)** · [JSON](dist/index.json) · [CSV](dist/entries.csv) · [Suggest a driver](https://github.com/Exokern/awesome-ros2-robot-drivers/issues/new?template=suggest-driver.md)
+
+### Versions matter
+
+FAIRINO arms with software 4.0.1 are refused by the current driver. The message appears only in Chinese and asks for 4.0.1.1. [See the full table](https://exokern.github.io/awesome-ros2-robot-drivers/drivers/fairino/)
+
+More version tables: [Universal Robots](https://exokern.github.io/awesome-ros2-robot-drivers/drivers/universal-robots/) · [Franka](https://exokern.github.io/awesome-ros2-robot-drivers/drivers/franka/) · [UFACTORY xArm](https://exokern.github.io/awesome-ros2-robot-drivers/drivers/ufactory/) · [Doosan](https://exokern.github.io/awesome-ros2-robot-drivers/drivers/doosan/)
 
 ## Hardware
 

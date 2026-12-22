@@ -59,8 +59,9 @@ export function buildQualityMetrics(data, asOf = data.reviewed_at) {
   const curatedCountsByCategory = categoryCounts(data, (entry) => entry.review_status === "curated");
   const licenseFollowUps = (data.entries || []).filter((entry) => entry.license === "NOASSERTION");
   const evidenceFollowUps = (data.entries || []).filter((entry) => !hasRequiredEvidence(entry));
+  const isStale = (date) => daysBetween(date, asOf) > QUALITY_GATE_THRESHOLDS.maximumLastCheckedAgeDays;
   const staleEntries = (data.entries || []).filter((entry) => (
-    daysBetween(entry.last_checked, asOf) > QUALITY_GATE_THRESHOLDS.maximumLastCheckedAgeDays
+    isStale(entry.last_checked) || (entry.compatibility && isStale(entry.compatibility.checked_at))
   ));
   const lowCoverageCategories = (data.categories || []).filter((category) => (
     curatedCountsByCategory[category.id] < QUALITY_GATE_THRESHOLDS.minimumEntriesPerCategory

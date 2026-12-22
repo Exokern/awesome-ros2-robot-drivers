@@ -24,6 +24,30 @@
     ]
   },
   {
+    "hardware": "A0509",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "Doosan Robot 2",
+        "repo": "DoosanRobotics/doosan-robot2",
+        "url": "https://github.com/DoosanRobotics/doosan-robot2",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
+    "hardware": "A0912",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "Doosan Robot 2",
+        "repo": "DoosanRobotics/doosan-robot2",
+        "url": "https://github.com/DoosanRobotics/doosan-robot2",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
     "hardware": "AgileX Hunter",
     "entry_count": 1,
     "entries": [
@@ -138,6 +162,18 @@
     ]
   },
   {
+    "hardware": "E0509",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "Doosan Robot 2",
+        "repo": "DoosanRobotics/doosan-robot2",
+        "url": "https://github.com/DoosanRobotics/doosan-robot2",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
     "hardware": "ERDI rangefinder modules",
     "entry_count": 1,
     "entries": [
@@ -151,6 +187,66 @@
   },
   {
     "hardware": "FAIRINO collaborative robot arms",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "FAIRINO ROS 2 Driver",
+        "repo": "FAIR-INNOVATION/frcobot_ros2",
+        "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
+    "hardware": "FAIRINO FR10",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "FAIRINO ROS 2 Driver",
+        "repo": "FAIR-INNOVATION/frcobot_ros2",
+        "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
+    "hardware": "FAIRINO FR16",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "FAIRINO ROS 2 Driver",
+        "repo": "FAIR-INNOVATION/frcobot_ros2",
+        "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
+    "hardware": "FAIRINO FR20",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "FAIRINO ROS 2 Driver",
+        "repo": "FAIR-INNOVATION/frcobot_ros2",
+        "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
+    "hardware": "FAIRINO FR3",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "FAIRINO ROS 2 Driver",
+        "repo": "FAIR-INNOVATION/frcobot_ros2",
+        "url": "https://github.com/FAIR-INNOVATION/frcobot_ros2",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
+    "hardware": "FAIRINO FR30",
     "entry_count": 1,
     "entries": [
       {
@@ -258,6 +354,30 @@
     ]
   },
   {
+    "hardware": "H2017",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "Doosan Robot 2",
+        "repo": "DoosanRobotics/doosan-robot2",
+        "url": "https://github.com/DoosanRobotics/doosan-robot2",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
+    "hardware": "H2515",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "Doosan Robot 2",
+        "repo": "DoosanRobotics/doosan-robot2",
+        "url": "https://github.com/DoosanRobotics/doosan-robot2",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
     "hardware": "Hokuyo URG LiDAR",
     "entry_count": 1,
     "entries": [
@@ -330,6 +450,18 @@
     ]
   },
   {
+    "hardware": "Lite6",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "xArm ROS 2",
+        "repo": "xArm-Developer/xarm_ros2",
+        "url": "https://github.com/xArm-Developer/xarm_ros2",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
     "hardware": "Livox LiDAR sensors",
     "entry_count": 1,
     "entries": [
@@ -362,6 +494,54 @@
         "repo": "luxonis/depthai-ros",
         "url": "https://github.com/luxonis/depthai-ros",
         "category": "cameras-and-rgb-d"
+      }
+    ]
+  },
+  {
+    "hardware": "M0609",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "Doosan Robot 2",
+        "repo": "DoosanRobotics/doosan-robot2",
+        "url": "https://github.com/DoosanRobotics/doosan-robot2",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
+    "hardware": "M0617",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "Doosan Robot 2",
+        "repo": "DoosanRobotics/doosan-robot2",
+        "url": "https://github.com/DoosanRobotics/doosan-robot2",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
+    "hardware": "M1013",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "Doosan Robot 2",
+        "repo": "DoosanRobotics/doosan-robot2",
+        "url": "https://github.com/DoosanRobotics/doosan-robot2",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
+    "hardware": "M1509",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "Doosan Robot 2",
+        "repo": "DoosanRobotics/doosan-robot2",
+        "url": "https://github.com/DoosanRobotics/doosan-robot2",
+        "category": "industrial-manipulators"
       }
     ]
   },
@@ -506,6 +686,18 @@
         "repo": "ouster-lidar/ouster-ros",
         "url": "https://github.com/ouster-lidar/ouster-ros",
         "category": "lidar"
+      }
+    ]
+  },
+  {
+    "hardware": "P3020",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "Doosan Robot 2",
+        "repo": "DoosanRobotics/doosan-robot2",
+        "url": "https://github.com/DoosanRobotics/doosan-robot2",
+        "category": "industrial-manipulators"
       }
     ]
   },
@@ -774,6 +966,18 @@
     ]
   },
   {
+    "hardware": "UF850",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "xArm ROS 2",
+        "repo": "xArm-Developer/xarm_ros2",
+        "url": "https://github.com/xArm-Developer/xarm_ros2",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
     "hardware": "UFACTORY xArm",
     "entry_count": 1,
     "entries": [
@@ -822,6 +1026,18 @@
     ]
   },
   {
+    "hardware": "UR10",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "Universal Robots ROS 2 Driver",
+        "repo": "UniversalRobots/Universal_Robots_ROS2_Driver",
+        "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
     "hardware": "UR10e",
     "entry_count": 1,
     "entries": [
@@ -834,7 +1050,139 @@
     ]
   },
   {
+    "hardware": "UR12e",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "Universal Robots ROS 2 Driver",
+        "repo": "UniversalRobots/Universal_Robots_ROS2_Driver",
+        "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
+    "hardware": "UR15",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "Universal Robots ROS 2 Driver",
+        "repo": "UniversalRobots/Universal_Robots_ROS2_Driver",
+        "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
+    "hardware": "UR16e",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "Universal Robots ROS 2 Driver",
+        "repo": "UniversalRobots/Universal_Robots_ROS2_Driver",
+        "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
+    "hardware": "UR18",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "Universal Robots ROS 2 Driver",
+        "repo": "UniversalRobots/Universal_Robots_ROS2_Driver",
+        "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
+    "hardware": "UR20",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "Universal Robots ROS 2 Driver",
+        "repo": "UniversalRobots/Universal_Robots_ROS2_Driver",
+        "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
+    "hardware": "UR3",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "Universal Robots ROS 2 Driver",
+        "repo": "UniversalRobots/Universal_Robots_ROS2_Driver",
+        "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
+    "hardware": "UR30",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "Universal Robots ROS 2 Driver",
+        "repo": "UniversalRobots/Universal_Robots_ROS2_Driver",
+        "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
+    "hardware": "UR3e",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "Universal Robots ROS 2 Driver",
+        "repo": "UniversalRobots/Universal_Robots_ROS2_Driver",
+        "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
+    "hardware": "UR5",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "Universal Robots ROS 2 Driver",
+        "repo": "UniversalRobots/Universal_Robots_ROS2_Driver",
+        "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
     "hardware": "UR5e",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "Universal Robots ROS 2 Driver",
+        "repo": "UniversalRobots/Universal_Robots_ROS2_Driver",
+        "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
+    "hardware": "UR7e",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "Universal Robots ROS 2 Driver",
+        "repo": "UniversalRobots/Universal_Robots_ROS2_Driver",
+        "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
+    "hardware": "UR8 Long",
     "entry_count": 1,
     "entries": [
       {
@@ -866,6 +1214,42 @@
         "repo": "ros-drivers/velodyne",
         "url": "https://github.com/ros-drivers/velodyne",
         "category": "lidar"
+      }
+    ]
+  },
+  {
+    "hardware": "xArm5",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "xArm ROS 2",
+        "repo": "xArm-Developer/xarm_ros2",
+        "url": "https://github.com/xArm-Developer/xarm_ros2",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
+    "hardware": "xArm6",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "xArm ROS 2",
+        "repo": "xArm-Developer/xarm_ros2",
+        "url": "https://github.com/xArm-Developer/xarm_ros2",
+        "category": "industrial-manipulators"
+      }
+    ]
+  },
+  {
+    "hardware": "xArm7",
+    "entry_count": 1,
+    "entries": [
+      {
+        "name": "xArm ROS 2",
+        "repo": "xArm-Developer/xarm_ros2",
+        "url": "https://github.com/xArm-Developer/xarm_ros2",
+        "category": "industrial-manipulators"
       }
     ]
   },

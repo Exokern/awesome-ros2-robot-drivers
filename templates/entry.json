@@ -1,5 +1,6 @@
 {
   "name": "Driver Name",
+  "slug": "driver-name",
   "repo": "owner/repository",
   "url": "https://github.com/owner/repository",
   "category": "industrial-manipulators",

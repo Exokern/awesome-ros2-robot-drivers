@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { compatibilitySources, linkedLinesProblem, MANUFACTURER_SITES } from "./compatibility.mjs";
 import { evidenceProblem } from "./quality-gates.mjs";
 
 const indexPath = new URL("../data/index.json", import.meta.url);
@@ -7,6 +8,7 @@ const data = JSON.parse(readFileSync(indexPath, "utf8"));
 const token = process.env.GITHUB_TOKEN;
 const failures = [];
 const apiBaseUrl = "https://api.github.com";
+const VERSION_TABLE = "version table";
 
 function parseArgs(args) {
   const options = { outputDir: null, concurrency: 4 };
@@ -117,7 +119,8 @@ function parseEvidenceUrl(entry, evidence, evidenceIndex) {
 
   const parts = url.pathname.split("/").filter(Boolean);
   const [owner, repo, marker, ...rest] = parts;
-  if (url.hostname !== "github.com" || owner === undefined || repo === undefined) {
+  const manual = evidence.type === VERSION_TABLE && MANUFACTURER_SITES.has(url.hostname);
+  if (!manual && (url.hostname !== "github.com" || owner === undefined || repo === undefined)) {
     return {
       entry,
       evidence,
@@ -129,7 +132,23 @@ function parseEvidenceUrl(entry, evidence, evidenceIndex) {
     };
   }
 
-  if (marker === undefined) {
+  // Folders: the API answers faster than the rendered page.
+  if (!manual && marker === "tree") {
+    const [commit, ...folder] = rest;
+    return {
+      entry,
+      evidence,
+      evidenceIndex,
+      requestKind: "tree",
+      requestUrl: githubApiUrl(owner, repo, folder.length
+        ? `/contents/${folder.map(encodeURIComponent).join("/")}?ref=${commit}`
+        : `/git/commits/${commit}`),
+      fallbackUrl: "",
+      error: "",
+    };
+  }
+
+  if (!manual && marker === undefined) {
     return {
       entry,
       evidence,
@@ -226,9 +245,10 @@ async function auditItem(item) {
         const file = await response.json();
         if (file.type !== "file" || file.size === 0) {
           error = "expected a nonempty upstream file";
-        } else if (["manifest", "license"].includes(item.evidence.type)) {
-          error = file.encoding === "base64" && file.content
-            ? evidenceProblem(item.evidence.type, Buffer.from(file.content, "base64").toString("utf8"))
+        } else if (["manifest", "license"].includes(item.evidence.type) || new URL(item.evidence.url).hash) {
+          const text = file.encoding === "base64" && file.content && Buffer.from(file.content, "base64").toString("utf8");
+          error = text
+            ? evidenceProblem(item.evidence.type, text) || linkedLinesProblem(item.evidence.url, text)
             : "file content unavailable for verification";
         }
       } else {
@@ -324,6 +344,9 @@ for (const entry of data.entries) {
   for (const [evidenceIndex, evidence] of entry.evidence.entries()) {
     auditItems.push(parseEvidenceUrl(entry, evidence, evidenceIndex));
   }
+  for (const [index, url] of compatibilitySources(entry).entries()) {
+    auditItems.push(parseEvidenceUrl(entry, { type: VERSION_TABLE, url }, index));
+  }
 }
 
 const results = await runPool(auditItems, options.concurrency, auditItem);
@@ -342,4 +365,5 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log(`Audited ${results.length} evidence links across ${data.entries.length} entries`);
+const tableLinks = results.filter((result) => result.evidence_type === VERSION_TABLE).length;
+console.log(`Audited ${results.length - tableLinks} evidence links and ${tableLinks} version table sources across ${data.entries.length} entries`);

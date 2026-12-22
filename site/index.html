@@ -6,16 +6,16 @@
     <meta name="theme-color" content="#ffffff">
     <title>ROS 2 Robot Drivers · EXOKERN</title>
     <noscript><style>#directory, #quickstart, .themes, .menu-toggle { display: none !important; }</style></noscript>
-    <meta name="description" content="Search ROS 2 drivers by model, vendor or hardware category. Check upstream sources, licenses and integration notes.">
+    <meta name="description" content="Which ROS 2 driver fits your robot, and which version? Search arms, mobile bases, cameras, LiDAR and grippers, with source, license and check date.">
     <link rel="canonical" href="https://exokern.github.io/awesome-ros2-robot-drivers/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="ROS 2 Robot Drivers · EXOKERN">
-    <meta property="og:description" content="Search ROS 2 drivers by model, vendor or hardware category. Check upstream sources, licenses and integration notes.">
+    <meta property="og:description" content="Which ROS 2 driver fits your robot, and which version? Search arms, mobile bases, cameras, LiDAR and grippers, with source, license and check date.">
     <meta property="og:url" content="https://exokern.github.io/awesome-ros2-robot-drivers/">
-    <meta property="og:image" content="https://exokern.github.io/awesome-ros2-robot-drivers/social-preview.png?v=2">
+    <meta property="og:image" content="https://exokern.github.io/awesome-ros2-robot-drivers/social-preview.png?v=3">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="ROS 2 Robot Drivers by EXOKERN">
+    <meta property="og:image:alt" content="Which ROS 2 driver fits your robot, and which version of it?">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="favicon.png" type="image/png">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -36,7 +36,7 @@
         document.querySelector('meta[name="theme-color"]').content = dark ? "#171717" : "#ffffff";
       })();
     </script>
-    <link rel="stylesheet" href="styles.css?v=2">
+    <link rel="stylesheet" href="styles.css?v=3">
   </head>
   <body>
     <a class="skip" href="#directory">Skip to driver search</a>
@@ -51,6 +51,7 @@
     <header class="wrap topbar">
       <a href="https://exokern.com/" class="brand"><img src="exokern.svg" alt="EXOKERN" width="123" height="20"></a>
       <nav id="projects" aria-label="EXOKERN projects">
+        <a href="https://github.com/Exokern/birch">BIRCH</a>
         <a href="https://exokern.github.io/awesome-ros2-robot-drivers/" aria-current="page">ROS 2 Drivers</a>
         <a href="https://exokern.github.io/robot-skill-spec/">Robot Skill Spec</a>
       </nav>
@@ -66,7 +67,9 @@
       <div class="hero">
         <div class="intro">
           <h1>ROS 2 Robot Drivers</h1>
-          <p>Find a driver for your robot, gripper or sensor.</p>
+          <p>Which ROS 2 driver fits your robot, and which version of it?</p>
+          <p class="tables"><span>Version tables:</span>{{versionTables}}
+          </p>
         </div>
         <div class="illustration" aria-hidden="true"><svg width="400" height="240" viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg">
           <g>
@@ -78,7 +81,7 @@
           </g>
           </svg></div>
       </div>
-      <noscript><p>Enable JavaScript for driver search or <a href="https://github.com/Exokern/awesome-ros2-robot-drivers#readme">browse on GitHub</a>.</p></noscript>
+      <noscript><p>Enable JavaScript for driver search, or use the list below.</p></noscript>
       <section id="directory" aria-label="Driver search">
         <div class="tools" role="search">
           <label class="search">
@@ -117,7 +120,7 @@
         <div id="results" aria-busy="true"></div>
         <button type="button" id="more" class="button" hidden>Show more <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></button>
         <div class="notes">
-          <p>Documentation review only. Check compatibility with the maintainer.</p>
+          <p>Read from documentation, not tested on hardware. Confirm with the maintainer before use.</p>
           <div class="links">
             <a href="data/index.json" download>JSON <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
             <a href="data/entries.csv" download>CSV <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -125,12 +128,16 @@
           </div>
         </div>
       </section>
+      <details class="all-drivers">
+        <summary>All {{entryCount}} drivers by category<span class="plus" aria-hidden="true"></span></summary>
+        <div>{{allDrivers}}
+        </div>
+      </details>
     </main>
     <footer>
       <div class="wrap foot">
         <a href="https://github.com/Exokern" class="brand"><img src="exokern.svg" alt="EXOKERN on GitHub" width="123" height="20"></a>
         <div class="links">
-          <a href="https://github.com/Exokern/birch">BIRCH <svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a>
           <a href="https://github.com/Exokern/awesome-ros2-robot-drivers/blob/main/docs/curation-policy.md">Curation policy <svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a>
           <a href="https://github.com/Exokern/awesome-ros2-robot-drivers/blob/main/CONTRIBUTING.md">Contribute <svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a>
           <a href="https://github.com/Exokern/awesome-ros2-robot-drivers/blob/main/LICENSE">Data · CC0 <svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a>
@@ -142,6 +149,7 @@
         </div>
       </div>
     </footer>
-    <script type="module" src="app.js?v=2"></script>
+    <script type="module" src="shell.js?v=3"></script>
+    <script type="module" src="app.js?v=3"></script>
   </body>
 </html>

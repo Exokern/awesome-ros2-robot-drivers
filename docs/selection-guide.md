@@ -22,6 +22,18 @@ npm run find -- --category lidar
 npm run find -- --q ros2_control --json
 ```
 
+## Find The Matching Version
+
+A driver can refuse to start or connect when its release does not fit the software on the robot. Match the versions before you install anything.
+
+1. Read the software version on the robot controller.
+2. Open the [driver page](https://exokern.github.io/awesome-ros2-robot-drivers/) and find the row for that version.
+3. Take the release from that row, on the ROS 2 distribution and Ubuntu version it names.
+4. If the row says Blocked or No matching release, the robot needs other software first. Ask the manufacturer which update fits.
+5. If a field says Not stated, or the page has no table, ask the manufacturer before you buy or update anything.
+
+FAIRINO, Franka, Universal Robots, Doosan and UFACTORY have version tables. They repeat what the manufacturer's files say on the check date. They are not a test on a robot.
+
 ## Build A Shortlist
 
 For hardware selection, start with the category that matches the physical device:

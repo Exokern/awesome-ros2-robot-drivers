@@ -1,12 +1,15 @@
 import { readFileSync } from "node:fs";
 
+import { compatibilityTerms } from "./compatibility.mjs";
+import { driverPageUrl } from "./render-driver-pages.mjs";
+
 const indexPath = new URL("../data/index.json", import.meta.url);
 const data = JSON.parse(readFileSync(indexPath, "utf8"));
 
 function normalize(value) {
   return String(value ?? "")
     .toLowerCase()
-    .replace(/[^a-z0-9.+#-]+/g, " ")
+    .replace(/[^\p{L}\p{N}.+#-]+/gu, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -82,6 +85,7 @@ function searchText(entry) {
     entry.review_status,
     entry.license,
     entry.notes,
+    ...compatibilityTerms(entry),
   ].join(" "));
 }
 
@@ -117,6 +121,7 @@ function resultShape(entry) {
     name: entry.name,
     repo: entry.repo,
     url: entry.url,
+    page: driverPageUrl(entry),
     category: entry.category,
     hardware: entry.hardware,
     source_status: entry.source_status,
@@ -139,6 +144,7 @@ function formatMarkdown(results, options) {
     lines.push(`  - Source: ${entry.source_status}; review: ${entry.review_status}; license: ${entry.license}`);
     lines.push(`  - Caveat: ${entry.notes}`);
     lines.push(`  - URL: ${entry.url}`);
+    lines.push(`  - Page: ${entry.page}`);
   }
 
   return lines.join("\n");
@@ -158,6 +164,7 @@ try {
     .sort((a, b) => (
       Number(a.entry.review_status === "legacy") - Number(b.entry.review_status === "legacy")
       || b.score - a.score
+      || (terms.length && Number(b.entry.review_status === "curated") - Number(a.entry.review_status === "curated"))
       || (terms.length && Number(b.entry.source_status === "official") - Number(a.entry.source_status === "official"))
       || a.entry.category.localeCompare(b.entry.category)
       || a.entry.name.localeCompare(b.entry.name)

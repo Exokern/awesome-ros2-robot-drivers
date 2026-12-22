@@ -1,0 +1,34 @@
+name: Report a mistake
+description: A version, link or note on a driver page is wrong or missing.
+title: "Mistake: "
+labels: [review-needed]
+body:
+  - type: input
+    id: driver
+    attributes:
+      label: Driver
+      placeholder: FAIRINO ROS 2 Driver
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      placeholder: https://exokern.github.io/awesome-ros2-robot-drivers/drivers/fairino/
+  - type: input
+    id: checked
+    attributes:
+      label: Check date on the page
+      placeholder: YYYY-MM-DD
+  - type: textarea
+    id: mistake
+    attributes:
+      label: What is wrong or missing?
+      description: Name the row, and what it should say.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A link to the manufacturer's file, release or manual. It is fine to leave this empty.

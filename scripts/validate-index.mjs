@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 
+import { compatibilityProblems } from "./compatibility.mjs";
 import { evaluateQualityGates } from "./quality-gates.mjs";
 import { renderCurationReport } from "./render-curation-report.mjs";
 import { buildExports } from "./render-exports.mjs";
@@ -46,7 +47,7 @@ function isSpdxish(value) {
   return value === "NOASSERTION" || value === "unknown" || /^[A-Za-z0-9.-]+(\s(AND|OR)\s[A-Za-z0-9.-]+)*$/.test(value);
 }
 
-if (data.schema_version !== "0.3") fail("schema_version must be 0.3");
+if (data.schema_version !== "0.4") fail("schema_version must be 0.4");
 if (!isDate(data.reviewed_at)) fail("reviewed_at must be YYYY-MM-DD");
 if (!Array.isArray(data.categories) || data.categories.length === 0) fail("categories must be a non-empty array");
 if (!Array.isArray(data.entries) || data.entries.length === 0) fail("entries must be a non-empty array");
@@ -63,13 +64,14 @@ for (const [index, category] of (data.categories || []).entries()) {
   categories.set(category?.id, category);
 }
 
+const seenSlugs = new Set();
 const seenRepos = new Set();
 const seenUrls = new Set();
 const entriesByCategory = new Map([...categories.keys()].map((category) => [category, []]));
 
 for (const [index, entry] of (data.entries || []).entries()) {
   const label = entry?.repo || `entry ${index + 1}`;
-  for (const key of ["name", "repo", "url", "category", "description", "source_status", "review_status", "license", "last_checked", "notes"]) {
+  for (const key of ["name", "slug", "repo", "url", "category", "description", "source_status", "review_status", "license", "last_checked", "notes"]) {
     if (!isPlainString(entry?.[key])) fail(`${label}: missing clean string ${key}`);
   }
   if (entry?.url && !/^https:\/\/github\.com\/[^/\s]+\/[^/\s]+$/.test(entry.url)) {
@@ -79,6 +81,10 @@ for (const [index, entry] of (data.entries || []).entries()) {
   if (entry?.repo && entry?.url && entry.url !== `https://github.com/${entry.repo}`) {
     fail(`${label}: url must match repo exactly`);
   }
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(entry?.slug)) fail(`${label}: slug must be lowercase words joined by hyphens`);
+  if (seenSlugs.has(entry?.slug)) fail(`${label}: duplicate slug ${entry.slug}`);
+  seenSlugs.add(entry?.slug);
+  for (const problem of compatibilityProblems(entry, data.reviewed_at)) fail(`${label}: compatibility: ${problem}`);
   if (entry?.category && !categories.has(entry.category)) fail(`${label}: unknown category ${entry.category}`);
   if (entry?.source_status && !sourceStatuses.has(entry.source_status)) fail(`${label}: unknown source_status ${entry.source_status}`);
   if (entry?.review_status && !reviewStatuses.has(entry.review_status)) fail(`${label}: unknown review_status ${entry.review_status}`);

@@ -13,25 +13,27 @@ npm run find -- --category lidar
 
 Update [data/index.json](../data/index.json) according to the [schema](../data/schema.json) and [curation policy](curation-policy.md). Keep branch, package and license caveats in the source entry. The README shows the short description. The [directory](https://exokern.github.io/awesome-ros2-robot-drivers/) shows the full record.
 
+Every entry gets its own page at `/drivers/<slug>/`. An entry with a `compatibility` field gets a version table there. The rules for it are in [CONTRIBUTING.md](../CONTRIBUTING.md#version-tables) and are enforced by [compatibility.mjs](../scripts/compatibility.mjs).
+
 ```bash
 npm run generate
 npm run check
 ```
 
-Generation updates the README, [curation report](curation-report.md) and [exports](../dist/). It preserves the review dates supplied by the reviewer. The README layout lives in [render-readme.mjs](../scripts/render-readme.mjs).
+Generation updates the README, [curation report](curation-report.md) and [exports](../dist/). It preserves the review dates supplied by the reviewer. The README layout lives in [render-readme.mjs](../scripts/render-readme.mjs), the driver pages in [render-driver-pages.mjs](../scripts/render-driver-pages.mjs).
 
 ## Checks
 
 | Command | Scope |
 | --- | --- |
-| `npm run validate` | Source data, duplicate repositories, [quality thresholds](../scripts/quality-gates.mjs) and generated files |
+| `npm run validate` | Source data, version tables, duplicate repositories, [quality thresholds](../scripts/quality-gates.mjs) and generated files |
 | `npm test` | Regression cases for the review tools |
 | `npm run audit:freshness` | Review age against the current UTC date |
 | `npm run smoke` | Package exports, queries and hardware lookup |
 | `npm run lint:awesome` | Local README conformance |
-| `npm run site:check` | Pages build, assets and index data |
+| `npm run site:check` | Pages build, driver pages, links inside the site, sitemap and index data |
 | `npm run audit:github` | Live repository metadata, archive state and licensing signals |
-| `npm run audit:evidence` | Reachability of sources, empty files and catkin-only manifests |
+| `npm run audit:evidence` | Reachability of sources and version table links, missing lines, empty files and catkin-only manifests |
 
 The [weekly audit](../.github/workflows/audit.yml) also runs the live checks. Use `npm run audit:github:artifacts` and `npm run audit:evidence:artifacts` for JSON and CSV snapshots in `audit-results/`. A working link still needs a human review of what it supports.
 
@@ -41,7 +43,8 @@ The [weekly audit](../.github/workflows/audit.yml) also runs the live checks. Us
 
 ## Exports
 
-- [Index](../dist/index.json) and [CSV](../dist/entries.csv) contain the entries and evidence links.
+- [Index](../dist/index.json) contains the entries, evidence links and version tables.
+- [CSV](../dist/entries.csv) contains the entries, evidence links and the address of each driver page.
 - [Category counts](../dist/categories.json) and [summary](../dist/summary.json) capture coverage and license follow-ups.
 - [Search records](../dist/search-index.json) and [hardware map](../dist/hardware-map.json) support lookups.
 
