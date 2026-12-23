@@ -210,7 +210,7 @@ export function renderDriverPage(entry, data, index) {
     <meta property="og:title" content="${pageTitle(entry)}">
     <meta property="og:description" content="${pageDescription(entry)}">
     <meta property="og:url" content="${url}">
-    ${shared('<meta property="og:image" ', '<link rel="stylesheet" href="styles.css?v=3">')}
+    ${shared('<meta property="og:image" ', '<link rel="stylesheet" href="styles.css?v=4">')}
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -232,7 +232,7 @@ ${table ? html`
       </div>
 ` : ""}    </main>
     ${shared("<footer>", "</footer>")}
-    <script type="module" src="../../shell.js?v=3"></script>
+    <script type="module" src="../../shell.js?v=4"></script>
   </body>
 </html>
 `);

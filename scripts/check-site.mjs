@@ -12,6 +12,7 @@ const requiredFiles = [
   "styles.css",
   "app.js",
   "shell.js",
+  "signet.js",
   "links.js",
   "compatibility.js",
   "sitemap.xml",
